@@ -1,4 +1,4 @@
-//package dev.waldq.mipp.item.pospector.utils;
+//package dev.waldq.mipp.item.pospector.util;
 //
 //import aztech.modern_industrialization.MIText;
 //import aztech.modern_industrialization.util.TextHelper;

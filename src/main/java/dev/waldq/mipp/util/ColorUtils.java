@@ -1,4 +1,4 @@
-package dev.waldq.mipp.utils;
+package dev.waldq.mipp.util;
 
 import net.minecraft.world.level.material.MapColor;
 

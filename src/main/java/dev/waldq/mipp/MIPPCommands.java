@@ -1,7 +1,7 @@
 package dev.waldq.mipp;
 
 import com.mojang.authlib.GameProfile;
-import dev.waldq.mipp.blocks.machine.utils.CableTierUtils;
+import dev.waldq.mipp.util.CableTierUtils;
 import dev.waldq.mipp.item.component.BlockTracker;
 import dev.waldq.mipp.item.pospector.ProspectorItemBehavior;
 import dev.waldq.mipp.saveddata.ChunkLoaderSavedData;
@@ -154,8 +154,8 @@ public class MIPPCommands {
 
         for (var info : loaders) {
             source.sendSuccess(() -> MIPP.text().chunkLoader().info(
-                    Component.literal(info.dimension().toString()),
-                    wrap(info.dimension().toString(), info.pos()),
+                    Component.literal(info.pos().dimension().location().toString()),
+                    wrap(info.pos().dimension().location().toString(), info.pos().pos()),
                     Component.literal(info.tier().name),
                     Component.literal(String.valueOf(CableTierUtils.CableNumbers.get(info.tier()).partialChunkAmount()))
             ), false);

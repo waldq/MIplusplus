@@ -69,8 +69,10 @@ public class ChunkLoaderListener {
     @SubscribeEvent
     private static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            ChunkLoaderSavedData data = ChunkLoaderSavedData.get(player.level());
-            data.syncPlayerChunks(player.getServer(), player.getUUID());
+            if (player.level() instanceof ServerLevel level) {
+                ChunkLoaderSavedData data = ChunkLoaderSavedData.get(level);
+                data.syncPlayerChunks(player.getServer(), player.getUUID());
+            }
         }
     }
 

@@ -21,7 +21,7 @@ import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.item.ElectricItem;
 import dev.waldq.mipp.item.IItemUIHolder;
 import dev.waldq.mipp.item.component.BlockTracker;
-import dev.waldq.mipp.item.pospector.gui.MapHelper;
+import dev.waldq.mipp.item.gui.Textures;
 import dev.waldq.mipp.item.pospector.gui.ProspectorMapWidget;
 import dev.waldq.mipp.item.pospector.utils.ScannerLarge;
 import dev.waldq.mipp.item.pospector.utils.ScannerLocal;
@@ -225,7 +225,7 @@ public class ProspectorItemBehavior extends ElectricItem implements IItemUIHolde
                                         .coverChildrenWidth(136)
                                         .expanded()
                                         .widthRel(1f)
-                                        .background(MapHelper.BACKGROUND_INVERSE)
+                                        .background(Textures.BACKGROUND_INVERSE)
                                         .padding(0, 0, 3, 3)
                                         .child(
                                                 searchListWidget

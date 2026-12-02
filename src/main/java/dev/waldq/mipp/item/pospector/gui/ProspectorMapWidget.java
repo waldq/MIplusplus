@@ -19,7 +19,8 @@ import brachy.modularui.widgets.layout.Flow;
 import com.google.common.base.Strings;
 
 import dev.waldq.mipp.MIPP;
-import dev.waldq.mipp.utils.OreVeinDataMapUtils;
+import dev.waldq.mipp.item.gui.Textures;
+import dev.waldq.mipp.util.OreVeinDataMapUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
@@ -81,7 +82,7 @@ public class ProspectorMapWidget extends Widget<ProspectorMapWidget> implements 
 
         if (FMLEnvironment.dist.isClient()) {
             this.mapBack = new ProspectorMapBackground(this);
-            background(MapHelper.BACKGROUND_INVERSE,
+            background(Textures.BACKGROUND_INVERSE,
                     this.mapBack);
             size(this.mapBack.getImageWidth() + this.mapBack.getBorder() * 2,
                     this.mapBack.getImageHeight() + this.mapBack.getBorder() * 2);

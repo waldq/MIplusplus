@@ -6,7 +6,7 @@ import aztech.modern_industrialization.machines.MachineBlockEntity;
 
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.blocks.machine.component.ChunkLoaderComponent;
-import dev.waldq.mipp.blocks.machine.utils.CableTierUtils;
+import dev.waldq.mipp.util.CableTierUtils;
 
 import dev.waldq.mipp.saveddata.ChunkLoaderSavedData;
 import net.minecraft.core.BlockPos;
@@ -36,7 +36,7 @@ public class ChunkLoaderBlock extends MachineBlock {
         if (!state.is(newState.getBlock())) {
             if (level instanceof ServerLevel serverLevel) {
                 ChunkLoaderComponent.setChunks(serverLevel, pos, chunkRadius, false);
-                ChunkLoaderSavedData.get(level).removeLoader(serverLevel, pos);
+                ChunkLoaderSavedData.get(serverLevel).removeLoader(serverLevel, pos);
             }
         }
         super.onRemove(state, level, pos, newState, moved);

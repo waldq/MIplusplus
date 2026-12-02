@@ -1,4 +1,4 @@
-package dev.waldq.mipp.mixins;
+package dev.waldq.mipp.mixin;
 
 import dev.waldq.mipp.item.pipenetworkanalyzer.miaccessors.ItemNetworkNodeItemConnectionAccessor;
 

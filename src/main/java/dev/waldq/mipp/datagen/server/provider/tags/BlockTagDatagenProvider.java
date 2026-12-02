@@ -4,7 +4,7 @@ package dev.waldq.mipp.datagen.server.provider.tags;
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPBlocks;
 import dev.waldq.mipp.MIPPTags;
-import dev.waldq.mipp.utils.ColorUtils;
+import dev.waldq.mipp.util.ColorUtils;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;

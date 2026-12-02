@@ -1,4 +1,4 @@
-package dev.waldq.mipp.mixins;
+package dev.waldq.mipp.mixin;
 
 import aztech.modern_industrialization.pipes.api.PipeNetwork;
 import aztech.modern_industrialization.pipes.api.PipeNetworkNode;

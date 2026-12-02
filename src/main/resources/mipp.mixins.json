@@ -1,14 +1,19 @@
 {
   "required": true,
-  "package": "dev.waldq.mipp.mixins",
+  "package": "dev.waldq.mipp.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AbstractModularCrafterComponentMixin",
+    "CasingComponentMixin",
+    "CrafterComponentMixin",
     "ItemNetworkMixin",
     "ItemNetworkNodeItemConnectionMixin",
     "ItemNetworkNodeMixin",
     "ItemSinkHandlerWrapperMixin",
+    "ModularNetworkSideMixin",
     "OreVeinifierMixin",
-    "PipeNetworkNodeAccessor"
+    "PipeNetworkNodeAccessor",
+    "UpgradeComponentMixin"
   ],
   "injectors": {
     "defaultRequire": 1

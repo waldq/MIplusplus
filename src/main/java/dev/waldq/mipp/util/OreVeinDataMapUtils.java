@@ -1,4 +1,4 @@
-package dev.waldq.mipp.utils;
+package dev.waldq.mipp.util;
 
 import dev.waldq.mipp.MIPPDataMaps;
 import dev.waldq.mipp.datamaps.OreMapData;

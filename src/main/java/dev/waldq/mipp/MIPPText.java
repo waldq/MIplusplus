@@ -13,6 +13,9 @@ public interface MIPPText {
     Binds binds();
 
     @TextSubSection
+    General general();
+
+    @TextSubSection
     ProcessConditions processConditions();
 
     @TextSubSection
@@ -24,12 +27,26 @@ public interface MIPPText {
     @TextSubSection
     Prospector prospector();
 
+    @TextSubSection
+    Journal journal();
+
     interface Binds {
         @LangKey(text = "Alt")
         MutableComponent keyAlt();
 
         @LangKey(text = "Mouse Scroll")
         MutableComponent keyMouseScroll();
+    }
+
+    interface General {
+        @LangKey(text = "Yes")
+        MutableComponent yes();
+
+        @LangKey(text = "No")
+        MutableComponent no();
+
+        @LangKey(text = "Other")
+        MutableComponent other();
     }
 
     interface ProcessConditions {
@@ -158,5 +175,164 @@ public interface MIPPText {
 
         @LangKey(text = "All resources")
         MutableComponent allRes();
+    }
+
+    interface Journal {
+        @TextSubSection
+        State state();
+
+        @TextSubSection
+        FilterMode filterMode();
+
+        @TextSubSection
+        SortMode sortMode();
+
+        @TextSubSection
+        GroupMode groupMode();
+
+        @TextSubSection
+        Expanded expanded();
+
+        @TextSubSection
+        Highlight highlights();
+
+        @TextSubSection
+        Bindings bindings();
+
+        @WithStyle("red")
+        @LangKey(text = "Not enough energy. Requires %s to show data.")
+        MutableComponent energyNotice(Component energy);
+
+        @WithStyle("red")
+        @LangKey(text = "No machines ticked in the world since the server restart.")
+        MutableComponent noMachines();
+
+        @LangKey(text = "Total work time: %ss")
+        MutableComponent workTime(Component time);
+
+        @LangKey(text = "Machines: %s")
+        MutableComponent machinesAmount(Component amount);
+
+        interface State {
+            @LangKey(text = "Tick crafting")
+            MutableComponent tickCrafting();
+
+            @LangKey(text = "Working")
+            MutableComponent working();
+
+            @LangKey(text = "Low energy")
+            MutableComponent lowEnergy();
+
+            @LangKey(text = "Overdriving idle")
+            MutableComponent overdrivingIdle();
+
+            @LangKey(text = "Redstone")
+            MutableComponent redstone();
+
+            @LangKey(text = "Multiple recipes")
+            MutableComponent multipleRecipes();
+
+            @LangKey(text = "No energy")
+            MutableComponent noEnergy();
+
+            @LangKey(text = "No inputs")
+            MutableComponent inputs();
+
+            @LangKey(text = "Output full")
+            MutableComponent outputs();
+
+            @LangKey(text = "Condition(s) not met")
+            MutableComponent conditions();
+
+            @LangKey(text = "No recipe")
+            MutableComponent noRecipe();
+
+            @LangKey(text = "No data")
+            MutableComponent noData();
+        }
+
+        interface FilterMode {
+            @LangKey(text = "All machines")
+            MutableComponent all();
+
+            @LangKey(text = "Working now")
+            MutableComponent working();
+
+            @LangKey(text = "Machines with problems")
+            MutableComponent problems();
+
+            @LangKey(text = "Low or no energy")
+            MutableComponent energy();
+
+            @LangKey(text = "No data")
+            MutableComponent noData();
+        }
+
+        interface SortMode {
+            @LangKey(text = "Default")
+            MutableComponent none();
+
+            @LangKey(text = "Problems first")
+            MutableComponent problemsFirst();
+        }
+
+        interface GroupMode {
+            @LangKey(text = "None")
+            MutableComponent none();
+
+            @LangKey(text = "Dimension")
+            MutableComponent dimension();
+
+            @LangKey(text = "Main state")
+            MutableComponent state();
+
+            @LangKey(text = "Machine type")
+            MutableComponent block();
+
+            @LangKey(text = "Cable tier")
+            MutableComponent cableTier();
+        }
+
+        interface Expanded {
+            @LangKey(text = "XYZ: %s")
+            MutableComponent position(Component position);
+
+            @LangKey(text = "Dimension: %s")
+            MutableComponent dimension(Component dimension);
+
+            @LangKey(text = "Cable tier: %s")
+            MutableComponent cableTier(Component tier);
+
+            @LangKey(text = "Recipe: %s")
+            MutableComponent recipe(Component recipe);
+
+            @LangKey(text = "Upgrades: ")
+            MutableComponent upgrades();
+
+            @LangKey(text = "Overdriving: %s")
+            MutableComponent overdrive(Component status);
+        }
+
+        interface Highlight {
+            @LangKey(text = "Highlight all in the world")
+            MutableComponent highlightAll();
+
+            @LangKey(text = "Highlight in the world")
+            MutableComponent highlight();
+        }
+
+        interface Bindings {
+            @WithStyle("green")
+            @LangKey(text = "Machine bound at %s in %s.")
+            MutableComponent bound(Component pos, Component dim);
+
+            @WithStyle("red")
+            @LangKey(text = "Machine unbound at %s in %s.")
+            MutableComponent unbound(Component pos, Component dim);
+
+            @WithStyle("yellow")
+            @LangKey(text = "Machine bound at %s in %s. Oldest binding removed.")
+            MutableComponent boundAndRemoved(Component pos, Component dim);
+        }
     }
 }
