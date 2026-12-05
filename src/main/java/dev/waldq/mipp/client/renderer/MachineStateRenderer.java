@@ -4,9 +4,7 @@ import aztech.modern_industrialization.client.util.RenderHelper;
 import brachy.modularui.utils.Color;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.ByteBufferBuilder;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexSorting;
+import com.mojang.blaze3d.vertex.*;
 
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPClient;
@@ -15,9 +13,10 @@ import dev.waldq.mipp.client.helper.CubeOverlayRenderHelper;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.phys.Vec3;
+
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -28,7 +27,14 @@ import java.util.*;
 
 @EventBusSubscriber(modid = MIPP.ID, value = Dist.CLIENT)
 public class MachineStateRenderer {
-    private static final MultiBufferSource.BufferSource IMMEDIATE = MultiBufferSource.immediate(new ByteBufferBuilder(256));
+    private static final MultiBufferSource.BufferSource IMMEDIATE = MultiBufferSource.immediateWithBuffers(
+            new LinkedHashMap<>(Map.of(
+                    CubeOverlayRenderHelper.CUBE_OVERLAY, new ByteBufferBuilder(256),
+                    CubeOverlayRenderHelper.CUBE_OUTLINE, new ByteBufferBuilder(256),
+                    CubeOverlayRenderHelper.VANILLA_CUBE_OUTLINE, new ByteBufferBuilder(256)
+            )),
+            new ByteBufferBuilder(256)
+    );
     private static final VertexSorting REVERSE_SORTING = RenderHelper.reverseVertexSorting(VertexSorting.DISTANCE_TO_ORIGIN);
 
     private static final double CAMERA_MOVE_THRESHOLD_SQ = 4.0 * 4.0; // 4 blocks
@@ -100,6 +106,7 @@ public class MachineStateRenderer {
         PoseStack matrices = event.getPoseStack();
         matrices.pushPose();
         matrices.mulPose(event.getModelViewMatrix());
+        var renderType = MIPPClient.config().debugJournal().useFullBlockOverlay() ? CubeOverlayRenderHelper.CUBE_OVERLAY : CubeOverlayRenderHelper.CUBE_OUTLINE;
 
         for (Visible v : visible) {
             var pos = v.overlay().pos;
@@ -117,9 +124,14 @@ public class MachineStateRenderer {
             matrices.translate(0.002, 0.002, 0.002);
             matrices.scale(0.996f, 0.996f, 0.996f);
 
-            var renderType = MIPPClient.config().debugJournal().useFullBlockOverlay() ? CubeOverlayRenderHelper.CUBE_OVERLAY : CubeOverlayRenderHelper.CUBE_OUTLINE;
-
             CubeOverlayRenderHelper.render(matrices, IMMEDIATE, renderType, rf, gf, bf, af, OverlayTexture.NO_OVERLAY);
+            LevelRenderer.renderLineBox(
+                    matrices,
+                    IMMEDIATE.getBuffer(CubeOverlayRenderHelper.VANILLA_CUBE_OUTLINE),
+                    0, 0, 0,
+                    1, 1, 1,
+                    rf, gf, bf, 1f
+            );
 
             matrices.popPose();
         }
@@ -128,7 +140,8 @@ public class MachineStateRenderer {
 
         RenderSystem.backupProjectionMatrix();
         RenderSystem.setProjectionMatrix(RenderSystem.getProjectionMatrix(), REVERSE_SORTING);
-        IMMEDIATE.endBatch();
+        IMMEDIATE.endBatch(renderType);
+        IMMEDIATE.endBatch(CubeOverlayRenderHelper.VANILLA_CUBE_OUTLINE);
         RenderSystem.restoreProjectionMatrix();
     }
 
