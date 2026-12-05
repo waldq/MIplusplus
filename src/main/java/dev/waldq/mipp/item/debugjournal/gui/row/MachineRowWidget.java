@@ -16,6 +16,7 @@ import dev.waldq.mipp.client.ClientMachineOverlays;
 import dev.waldq.mipp.item.debugjournal.MachineState;
 import dev.waldq.mipp.item.debugjournal.gui.row.expanded.ExpandedInfoWidget;
 import dev.waldq.mipp.item.debugjournal.utils.MachineRow;
+import dev.waldq.mipp.item.gui.GuiUtils;
 import dev.waldq.mipp.item.gui.widgets.ClearableParentWidget;
 
 import net.minecraft.network.chat.Component;
@@ -76,7 +77,8 @@ public class MachineRowWidget extends ParentWidget<MachineRowWidget> {
                 () -> {
                     MachineRow r = rowSupplier.get();
                     return r == null ? new short[0] : r.workTicks();
-                }
+                },
+                true
         );
 
         return Flow.row()
@@ -89,16 +91,23 @@ public class MachineRowWidget extends ParentWidget<MachineRowWidget> {
                                         .childPadding(4)
                                         .crossAxisAlignment(Alignment.CrossAxis.CENTER)
                                         .padding(4, 0, 0, 0)
-                                        .child(icon.asWidget().size(16))
-                                        .child(new ScrollingTextWidget(Text.dynamic(() -> {
-                                            MachineRow r = rowSupplier.get();
-                                            return r == null ? Component.empty() : r.machine().getName();
-                                        })).size(140, 16))
-                                        .child(stateSquare.asWidget().size(8))
-                                        .child(new ScrollingTextWidget(Text.dynamic(() -> {
-                                            MachineRow r = rowSupplier.get();
-                                            return r == null ? Component.empty() : MachineState.values[r.state()].text();
-                                        })).size(90, 16))
+                                        .child(GuiUtils.namedItemLikeWidget(
+                                                icon,
+                                                Text.dynamic(() -> {
+                                                    MachineRow r = rowSupplier.get();
+                                                    return r == null ? Component.empty() : r.machine().getName();
+                                                }),
+                                                16
+                                        ).width(160))
+                                        .child(GuiUtils.namedItemLikeWidget(
+                                                stateSquare,
+                                                Text.dynamic(() -> {
+                                                    MachineRow r = rowSupplier.get();
+                                                    return r == null ? Component.empty() : MachineState.values[r.state()].text();
+                                                }),
+                                                8, 16
+                                                ).width(102)
+                                        )
                                         .child(history
                                                 .asWidget()
                                                 .expanded()

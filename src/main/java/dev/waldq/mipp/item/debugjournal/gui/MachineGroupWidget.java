@@ -39,7 +39,9 @@ public class MachineGroupWidget extends ParentWidget<MachineGroupWidget> impleme
     ) {
         widthRel(1f).coverChildrenHeight();
 
-        Widget<Flow> header = groupModeValue.getValue().createGroupHeader(headerKey).size(200, SIZE);
+        Widget<Flow> header = groupModeValue.getValue()
+                .createGroupHeader(headerKey).size(200, SIZE)
+                .padding(4, 0, 0, 0);
 
         content = Flow.col()
                 .widthRel(1f)

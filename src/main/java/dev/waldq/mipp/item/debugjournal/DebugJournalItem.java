@@ -4,6 +4,7 @@ import aztech.modern_industrialization.MIText;
 import aztech.modern_industrialization.api.energy.CableTier;
 import aztech.modern_industrialization.machines.MachineBlockEntity;
 import aztech.modern_industrialization.util.TextHelper;
+
 import brachy.modularui.api.IUIHolder;
 import brachy.modularui.api.drawable.IDrawable;
 import brachy.modularui.api.drawable.Text;
@@ -19,6 +20,7 @@ import brachy.modularui.widget.Widget;
 import brachy.modularui.widgets.*;
 import brachy.modularui.widgets.layout.Flow;
 import brachy.modularui.widgets.menu.DropdownWidget;
+
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.client.ClientMachineOverlays;
@@ -27,6 +29,7 @@ import dev.waldq.mipp.item.IItemUIHolder;
 import dev.waldq.mipp.item.debugjournal.gui.row.HistoryBarDrawable;
 import dev.waldq.mipp.item.debugjournal.gui.JournalWidget;
 import dev.waldq.mipp.item.debugjournal.gui.row.expanded.ExpandedInfoWidget;
+import dev.waldq.mipp.item.gui.GuiUtils;
 import dev.waldq.mipp.item.gui.widgets.ClearableParentWidget;
 import dev.waldq.mipp.item.gui.widgets.TextEnumDropdownWidget;
 import dev.waldq.mipp.item.debugjournal.utils.JournalRef;
@@ -35,6 +38,7 @@ import dev.waldq.mipp.item.debugjournal.utils.session.*;
 import dev.waldq.mipp.saveddata.DebugJournalSavedData;
 import dev.waldq.mipp.util.CableTierUtils;
 import dev.waldq.mipp.util.GeneralUtils;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -51,7 +55,6 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 import java.util.UUID;
-import java.util.function.Supplier;
 
 public class DebugJournalItem extends ElectricItem implements IItemUIHolder {
     private final CableTier tier;
@@ -318,27 +321,28 @@ public class DebugJournalItem extends ElectricItem implements IItemUIHolder {
                 item.item(rowValue.getValue().machine()).draw(ctx, x, y, w, h, theme);
             };
 
-            var name = new ScrollingTextWidget(Text.dynamic(() -> {
+            var name = Text.dynamic(() -> {
                 var row = rowValue.getValue();
                 return row.state() == MachineState.NO_DATA.byteOrdinal()
                         ? MachineState.NO_DATA.text()
                         : row.machine().getName();
-            })).height(16).width(140);
+            });
 
             IDrawable stateSquare = (ctx, x, y, w, h, theme) -> {
                 ctx.getGraphics().fill(x, y, x + w, y + h, MachineState.values[rowValue.getValue().state()].color);
             };
 
-            var state = new ScrollingTextWidget(Text.dynamic(() -> {
+            var state = Text.dynamic(() -> {
                 var row = rowValue.getValue();
                 return row.state() == MachineState.NO_DATA.ordinal()
                         ? Component.empty()
                         : MachineState.values[row.state()].text();
-            })).size(90, 16);
+            });
 
             var history = new HistoryBarDrawable(
                     () -> rowValue.getValue().history(),
-                    () -> rowValue.getValue().workTicks()
+                    () -> rowValue.getValue().workTicks(),
+                    false
             );
 
             return ModularPanel.defaultPanel("single_machine_journal", 400, 140)
@@ -351,11 +355,18 @@ public class DebugJournalItem extends ElectricItem implements IItemUIHolder {
                                     .widthRel(1f)
                                     .childPadding(4)
                                     .crossAxisAlignment(Alignment.CrossAxis.CENTER)
+                                    .mainAxisAlignment(Alignment.MainAxis.SPACE_AROUND)
                                     .padding(4, 0, 0, 0)
-                                    .child(icon.asWidget().size(16))
-                                    .child(name)
-                                    .child(stateSquare.asWidget().size(8))
-                                    .child(state)
+                                    .child(GuiUtils.namedItemLikeWidget(icon, name)
+                                            .size(160, 16))
+                                    .child(GuiUtils.namedItemLikeWidget(stateSquare, state, 8, 16)
+                                            .width(102)))
+                            .child(expanded)
+                            .child(Flow.row()
+                                    .height(20)
+                                    .widthRel(1f)
+                                    .crossAxisAlignment(Alignment.CrossAxis.CENTER)
+                                    .mainAxisAlignment(Alignment.MainAxis.CENTER)
                                     .child(history
                                             .asWidget()
                                             .expanded()
@@ -363,7 +374,6 @@ public class DebugJournalItem extends ElectricItem implements IItemUIHolder {
                                             .tooltipAutoUpdate(true)
                                             .tooltipDynamic(history::tooltip)
                                     ))
-                            .child(expanded)
                     );
         }
 

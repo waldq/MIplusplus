@@ -46,11 +46,11 @@ public enum GroupMode implements ITextHolder {
                 if (key instanceof ResourceKey<?> dimension) {
                     // datamap maybe later TODO
                     if (dimension.equals(Level.OVERWORLD)) {
-                        yield GuiUtils.namedBlockWidget(Blocks.GRASS_BLOCK, Component.literal(Level.OVERWORLD.location().toString()));
+                        yield GuiUtils.namedItemLikeWidget(Blocks.GRASS_BLOCK, Component.literal(Level.OVERWORLD.location().toString()));
                     } else if (dimension.equals(Level.NETHER)) {
-                        yield GuiUtils.namedBlockWidget(Blocks.NETHERRACK, Component.literal(Level.NETHER.location().toString()));
+                        yield GuiUtils.namedItemLikeWidget(Blocks.NETHERRACK, Component.literal(Level.NETHER.location().toString()));
                     } else if (dimension.equals(Level.END)) {
-                        yield GuiUtils.namedBlockWidget(Blocks.END_STONE, Component.literal(Level.END.location().toString()));
+                        yield GuiUtils.namedItemLikeWidget(Blocks.END_STONE, Component.literal(Level.END.location().toString()));
                     }
                 }
                 yield Flow.row().child(Text.comp(Component.literal(String.valueOf(key))).asWidget());
@@ -67,15 +67,15 @@ public enum GroupMode implements ITextHolder {
             }
             case BLOCK -> {
                 var block = (Block) key;
-                yield GuiUtils.namedBlockWidget(block, block.getName());
+                yield GuiUtils.namedItemLikeWidget(block, block.getName());
             }
             case CABLETIER -> {
                 var optional = (Optional<?>) key;
                 var tier = (CableTier) optional.orElse(null);
                 if (tier != null) {
-                    yield GuiUtils.namedBlockWidget(CableTierUtils.casingBlock(tier), tier.shortEnglishName());
+                    yield GuiUtils.namedItemLikeWidget(CableTierUtils.casingBlock(tier), tier.shortEnglishName());
                 } else {
-                    yield GuiUtils.namedBlockWidget(Blocks.AIR, MIPP.text().general().other());
+                    yield GuiUtils.namedItemLikeWidget(Blocks.AIR, MIPP.text().general().other());
                 }
             }
             default -> throw new IllegalArgumentException("GroupMode cannot have a header for " + this.name());

@@ -18,12 +18,10 @@ import brachy.modularui.widgets.ScrollingTextWidget;
 import brachy.modularui.widgets.layout.Flow;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.Arrays;
@@ -152,14 +150,38 @@ public final class GuiUtils {
                 .fluidTooltip(GuiUtils::fluidTooltip);
     }
 
-    public static Widget<Flow> namedBlockWidget(Block block, MutableComponent comp) {
+    public static Widget<Flow> namedItemLikeWidget(ItemLike itemLike, Component comp) {
+        return namedItemLikeWidget(itemLike, comp, 16);
+    }
+
+    public static Widget<Flow> namedItemLikeWidget(ItemLike itemLike, Component comp, int itemSize) {
+        return namedItemLikeWidget(itemLike, comp, itemSize, itemSize);
+    }
+
+    public static Widget<Flow> namedItemLikeWidget(ItemLike itemLike, Component comp, int itemSize, int textHeight) {
         return Flow.row()
                 .sizeRel(1f)
                 .childPadding(4)
                 .crossAxisAlignment(Alignment.CrossAxis.CENTER)
-                .padding(4, 0, 0, 0)
-                .child(new ItemDrawable(block).asWidget().size(16))
-                .child(new ScrollingTextWidget(comp));
+                .child(new ItemDrawable(itemLike).asWidget().size(itemSize))
+                .child(new ScrollingTextWidget(comp).height(textHeight).expanded());
+    }
+
+    public static Widget<Flow> namedItemLikeWidget(IDrawable drawable, Component comp) {
+        return namedItemLikeWidget(drawable, comp, 16);
+    }
+
+    public static Widget<Flow> namedItemLikeWidget(IDrawable drawable, Component comp, int itemSize) {
+        return namedItemLikeWidget(drawable, comp, itemSize, itemSize);
+    }
+
+    public static Widget<Flow> namedItemLikeWidget(IDrawable drawable, Component comp, int itemSize, int textHeight) {
+        return Flow.row()
+                .sizeRel(1f)
+                .childPadding(4)
+                .crossAxisAlignment(Alignment.CrossAxis.CENTER)
+                .child(drawable.asWidget().size(itemSize))
+                .child(new ScrollingTextWidget(comp).height(textHeight).expanded());
     }
 
     public static void fluidTooltip(RichTooltip tooltip, FluidStack stack) {

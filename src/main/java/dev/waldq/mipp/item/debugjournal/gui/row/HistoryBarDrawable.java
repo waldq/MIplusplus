@@ -19,12 +19,18 @@ import java.util.function.Supplier;
 public class HistoryBarDrawable implements IDrawable {
     private final Supplier<byte[]> historySupplier;
     private final Supplier<short[]> workTicksSupplier;
+    private final boolean left;
 
     private final Map<MachineState, Integer> statesWithCounts = new HashMap<>();
 
-    public HistoryBarDrawable(Supplier<byte[]> historySupplier, Supplier<short[]> workTicksSupplier) {
+    public HistoryBarDrawable(
+            Supplier<byte[]> historySupplier,
+            Supplier<short[]> workTicksSupplier,
+            boolean left
+    ) {
         this.historySupplier = historySupplier;
         this.workTicksSupplier = workTicksSupplier;
+        this.left = left;
     }
 
     public void tooltip(RichTooltip tooltip) {
@@ -87,7 +93,8 @@ public class HistoryBarDrawable implements IDrawable {
 
         if (segmentWidth <= 0) return;
 
-        int x0 = x;
+        int drawnWidth = n * segmentWidth + (n - 1) * gap;
+        int x0 = x + (left ? 0 : (width - drawnWidth) / 2);
 
         for (int i = 0; i < n; i++) {
             graphics.fill(
