@@ -21,6 +21,7 @@ import dev.waldq.mipp.item.gui.widgets.ClearableParentWidget;
 
 import net.minecraft.network.chat.Component;
 
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class MachineRowWidget extends ParentWidget<MachineRowWidget> {
@@ -31,7 +32,11 @@ public class MachineRowWidget extends ParentWidget<MachineRowWidget> {
     private final ClearableParentWidget rowExpandedWidget;
     private MachineRow expandedRow;
 
-    public MachineRowWidget(Supplier<MachineRow> rowSupplier) {
+    private final Consumer<Boolean> expandedConsumer;
+
+    public MachineRowWidget(Supplier<MachineRow> rowSupplier, Consumer<Boolean> expandedConsumer) {
+        this.expandedConsumer = expandedConsumer;
+
         widthRel(1f).coverChildrenHeight();
 
         content = Flow.col()
@@ -135,12 +140,17 @@ public class MachineRowWidget extends ParentWidget<MachineRowWidget> {
 
     private void showExpanded(MachineRow row) {
         rowExpandedWidget.clear();
+        var wasExpanded = expandedRow != null;
         expandedRow = row;
         if (row == null) {
             rowExpandedWidget.coverChildrenHeight(-1).height(0);
         } else {
             rowExpandedWidget.child(new ExpandedInfoWidget(row).widthRel(1f));
             rowExpandedWidget.coverChildrenHeight();
+        }
+
+        if (wasExpanded == (row == null)) {
+            expandedConsumer.accept(row != null);
         }
     }
 }

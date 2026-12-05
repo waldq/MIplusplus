@@ -16,6 +16,7 @@ import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public final class JournalListWidget extends ParentWidget<JournalListWidget> {
@@ -23,6 +24,7 @@ public final class JournalListWidget extends ParentWidget<JournalListWidget> {
     private static final int GROUPED_LIST_LENGTH = 8;
     private static final int MIDDLE_ROW_HEIGHT = 18;
 
+    private final Consumer<Boolean> expandedConsumer;
     private final GenericListSyncHandler<RegistryFriendlyByteBuf, MachineRow> rowHandler;
     private final Supplier<List<Integer>> indicesSupplier; // or indexes, me no english sorry
     private int lastIndicesSize;
@@ -33,10 +35,12 @@ public final class JournalListWidget extends ParentWidget<JournalListWidget> {
     private final int visibleListLength;
 
     public JournalListWidget(
+            Consumer<Boolean> expandedConsumer,
             GenericListSyncHandler<RegistryFriendlyByteBuf, MachineRow> rowHandler,
             Supplier<List<Integer>> indicesSupplier,
             boolean expand
     ) {
+        this.expandedConsumer = expandedConsumer;
         this.rowHandler = rowHandler;
         this.indicesSupplier = indicesSupplier;
         this.lastIndicesSize = indicesSupplier.get().size();
@@ -97,7 +101,7 @@ public final class JournalListWidget extends ParentWidget<JournalListWidget> {
         for (int i = 0; i < visibleCount; i++) {
             int ind = i;
             rows.add(row(ind));
-            list.child(new MachineRowWidget(() -> row(ind)));
+            list.child(new MachineRowWidget(() -> row(ind), expandedConsumer));
         }
     }
 

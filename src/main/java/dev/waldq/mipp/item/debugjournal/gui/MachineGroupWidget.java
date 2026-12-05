@@ -20,11 +20,13 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class MachineGroupWidget extends ParentWidget<MachineGroupWidget> implements Interactable {
     private static final int SIZE = 20;
 
+    private final Consumer<Boolean> expandedConsumer;
     private final Flow content;
     private final Widget<Flow> groupHeader;
     private final ClearableParentWidget clearableList;
@@ -32,11 +34,13 @@ public class MachineGroupWidget extends ParentWidget<MachineGroupWidget> impleme
 
 
     MachineGroupWidget(
+            Consumer<Boolean> expandedConsumer,
             EnumSyncValue<GroupMode> groupModeValue,
             Object headerKey,
             GenericListSyncHandler<RegistryFriendlyByteBuf, MachineRow> rowHandler,
             Supplier<List<Integer>> indicesSupplier
     ) {
+        this.expandedConsumer = expandedConsumer;
         widthRel(1f).coverChildrenHeight();
 
         Widget<Flow> header = groupModeValue.getValue()
@@ -81,7 +85,7 @@ public class MachineGroupWidget extends ParentWidget<MachineGroupWidget> impleme
                         )
                         .onMousePressed((ctx, btn) -> {
                             if (list == null) {
-                                list = new JournalListWidget(rowHandler, indicesSupplier, false);
+                                list = new JournalListWidget(expandedConsumer, rowHandler, indicesSupplier, false);
                                 clearableList.child(list.widthRel(0.99f).right(0));
                                 clearableList.coverChildrenHeight();
                             } else {

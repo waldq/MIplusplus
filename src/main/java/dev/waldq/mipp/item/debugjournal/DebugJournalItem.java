@@ -180,6 +180,9 @@ public class DebugJournalItem extends ElectricItem implements IItemUIHolder {
         BooleanSyncValue allMineValue = new BooleanSyncValue(session::isSelectAllMine, session::setSelectAllMine).allowC2S();
         syncManager.syncValue("allMine", allMineValue);
 
+        BooleanSyncValue pausedValue = new BooleanSyncValue(session::isPaused, session::setPaused).allowC2S();
+        syncManager.syncValue("paused", pausedValue);
+
         GenericListSyncHandler<RegistryFriendlyByteBuf, MachineRow> rowHandler = new GenericListSyncHandler<RegistryFriendlyByteBuf, MachineRow>(
                 session::getRows,
                 null,
@@ -201,7 +204,7 @@ public class DebugJournalItem extends ElectricItem implements IItemUIHolder {
         };
         syncManager.syncValue("rowHandler", rowHandler);
 
-        JournalWidget journalWidget = new JournalWidget(rowHandler, groupModeValue).onUpdateListener(JournalWidget::updateGroupMode);
+        JournalWidget journalWidget = new JournalWidget(rowHandler, groupModeValue, pausedValue).onUpdateListener(JournalWidget::updateGroupMode);
 
         return ModularPanel.defaultPanel("electric_debug_journal", 500, 300)
                 .padding(4)
@@ -211,6 +214,7 @@ public class DebugJournalItem extends ElectricItem implements IItemUIHolder {
                                 .widthRel(1f)
                                 .height(18)
                                 .child(createModeButtons(
+                                        journalWidget::resetExpanded,
                                         filterModeValue,
                                         sortModeValue,
                                         groupModeValue
@@ -227,24 +231,26 @@ public class DebugJournalItem extends ElectricItem implements IItemUIHolder {
     }
 
     private Widget<Flow> createModeButtons(
+            Runnable resetExpanded,
             EnumSyncValue<FilterMode> filterValue,
             EnumSyncValue<SortMode> sortValue,
             EnumSyncValue<GroupMode> groupModeValue
     ) {
         return Flow.row()
                 .childPadding(4)
-                .child(createDropDownWidget(FilterMode.class, filterValue, "filterMenu", GuiTextures.FILTER))
-                .child(createDropDownWidget(SortMode.class, sortValue, "sortMenu", GuiTextures.REVERSE))
-                .child(createDropDownWidget(GroupMode.class, groupModeValue, "groupMenu", GuiTextures.FOLDER));
+                .child(createDropDownWidget(FilterMode.class, filterValue, resetExpanded, "filterMenu", GuiTextures.FILTER))
+                .child(createDropDownWidget(SortMode.class, sortValue, resetExpanded, "sortMenu", GuiTextures.REVERSE))
+                .child(createDropDownWidget(GroupMode.class, groupModeValue, resetExpanded, "groupMenu", GuiTextures.FOLDER));
     }
 
     private <T extends Enum<T> & ITextHolder> DropdownWidget createDropDownWidget(
             Class<T> e,
             EnumSyncValue<T> syncValue,
+            Runnable resetExpanded,
             String name,
             IDrawable icon
     ) {
-        return new TextEnumDropdownWidget<>(name, e)
+        return new TextEnumDropdownWidget<>(resetExpanded, name, e)
                 .size(18)
                 .decoration()
                 .options(e.getEnumConstants())

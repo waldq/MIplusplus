@@ -8,8 +8,25 @@ import brachy.modularui.widgets.menu.Menu;
 import dev.waldq.mipp.item.debugjournal.utils.session.ITextHolder;
 
 public class TextEnumDropdownWidget<T extends Enum<T> & ITextHolder, W extends TextEnumDropdownWidget<T, W>> extends DropdownWidget<T, TextEnumDropdownWidget<T, W>> {
-    public TextEnumDropdownWidget(String panelName, Class<T> modeType) {
+    private final Runnable resetExpanded;
+    private T currentMode;
+
+    public TextEnumDropdownWidget(Runnable resetExpanded, String panelName, Class<T> modeType) {
         super(panelName, modeType);
+
+        this.resetExpanded = resetExpanded;
+    }
+
+    @Override
+    protected void setValue(T value, boolean updateValue) {
+        boolean changed = currentMode != value;
+        currentMode = value;
+
+        if (updateValue && changed) {
+            resetExpanded.run();
+        }
+
+        super.setValue(value, updateValue);
     }
 
     @Override

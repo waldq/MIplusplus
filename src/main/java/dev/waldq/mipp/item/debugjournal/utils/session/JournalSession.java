@@ -28,6 +28,7 @@ public final class JournalSession {
     private boolean selectAllMine = false;
     private boolean dirty;
     private long lastUpdated;
+    private boolean paused;
 
     private List<JournalRef> refs;
 
@@ -41,6 +42,7 @@ public final class JournalSession {
         sortMode = SortMode.NONE;
         dirty = true;
         lastUpdated = player.level().getGameTime();
+        paused = false;
         refs = List.of();
     }
 
@@ -48,7 +50,7 @@ public final class JournalSession {
         if (!(player instanceof ServerPlayer serverPlayer)) return List.of();
         var level = serverPlayer.serverLevel();
 
-        if (dirty || level.getGameTime() - lastUpdated >= 200) update(level);
+        if (!paused && (dirty || level.getGameTime() - lastUpdated >= 200)) update(level);
         return refs.stream()
                 .filter(filterMode.predicate)
                 .sorted(sortMode.comparator)
@@ -93,5 +95,14 @@ public final class JournalSession {
     public void setSelectAllMine(boolean selectAllMine) {
         this.selectAllMine = selectAllMine;
         dirty = true;
+    }
+
+    public boolean isPaused() {
+        return paused;
+    }
+
+    public void setPaused(boolean paused) {
+        this.paused = paused;
+        if (!paused) dirty = true;
     }
 }
