@@ -30,7 +30,6 @@ public final class JournalListWidget extends ParentWidget<JournalListWidget> {
     private int lastIndicesSize;
 
     private final MachineListWidget list;
-    private final List<MachineRow> rows = new ArrayList<>();
     private int pageIndex = 0;
     private final int visibleListLength;
 
@@ -95,12 +94,11 @@ public final class JournalListWidget extends ParentWidget<JournalListWidget> {
 
         int visibleCount = Math.min(visibleListLength, indices.size() - pageIndex * visibleListLength);
 
-        rows.clear();
+        closeExpandedRows();
         list.removeAll();
 
         for (int i = 0; i < visibleCount; i++) {
             int ind = i;
-            rows.add(row(ind));
             list.child(new MachineRowWidget(() -> row(ind), expandedConsumer));
         }
     }
@@ -155,8 +153,10 @@ public final class JournalListWidget extends ParentWidget<JournalListWidget> {
                         .excludeAreaInRecipeViewer());
     }
 
-    public List<MachineRow> getRows() {
-        return rows;
+    public void closeExpandedRows() {
+        for (var row : list.getTypeChildren()) {
+            row.closeExpanded();
+        }
     }
 
     private static class MachineListWidget extends ListWidget<MachineRowWidget, MachineListWidget> {

@@ -289,7 +289,7 @@ public class DebugJournalItem extends ElectricItem implements IItemUIHolder {
             var expandedRow = new ExpandedRow();
             var expanded = new ClearableParentWidget()
                     .widthRel(1f)
-                    .coverChildrenHeight();
+                    .coverChildrenHeight(0);
 
             GenericSyncValue<RegistryFriendlyByteBuf, MachineRow> rowValue = GenericSyncValue
                     .<RegistryFriendlyByteBuf, MachineRow>builder(MachineRow.class)
@@ -351,10 +351,13 @@ public class DebugJournalItem extends ElectricItem implements IItemUIHolder {
                     false
             );
 
-            return ModularPanel.defaultPanel("single_machine_journal", 400, 140)
+            return ModularPanel.defaultPanel("single_machine_journal")
+                    .width(400)
+                    .coverChildrenHeight()
                     .padding(8)
                     .child(Flow.col()
-                            .sizeRel(1f)
+                            .widthRel(1f)
+                            .coverChildrenHeight()
                             .childPadding(4)
                             .child(Flow.row()
                                     .height(20)

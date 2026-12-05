@@ -89,6 +89,7 @@ public class MachineGroupWidget extends ParentWidget<MachineGroupWidget> impleme
                                 clearableList.child(list.widthRel(0.99f).right(0));
                                 clearableList.coverChildrenHeight();
                             } else {
+                            closeExpandedRows();
                                 clearableList.clear();
                                 clearableList.coverChildrenHeight(-1).height(0);
                                 list = null;
@@ -107,6 +108,10 @@ public class MachineGroupWidget extends ParentWidget<MachineGroupWidget> impleme
                             return ClientMachineOverlays.addOrRemoveList(group);
                         })
                         .tooltip(r -> r.addLine(MIPP.text().journal().highlights().highlightAll())));
+    }
+
+    void closeExpandedRows() {
+        if (list != null) list.closeExpandedRows();
     }
 
     @Override

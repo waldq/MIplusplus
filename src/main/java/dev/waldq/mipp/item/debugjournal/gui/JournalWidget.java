@@ -113,7 +113,9 @@ public class JournalWidget extends ParentWidget<JournalWidget> implements Intera
             var entry = iterator.next();
 
             if (!nextIndices.containsKey(entry.getKey())) {
-                groupedList.remove(entry.getValue().widget);
+                var w = entry.getValue().widget;
+                w.closeExpandedRows();
+                groupedList.remove(w);
                 iterator.remove();
             }
         }

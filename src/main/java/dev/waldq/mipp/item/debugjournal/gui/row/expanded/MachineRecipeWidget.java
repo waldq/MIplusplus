@@ -4,6 +4,7 @@ import aztech.modern_industrialization.compat.rei.machines.MachineCategoryParams
 import aztech.modern_industrialization.inventory.SlotPositions;
 import aztech.modern_industrialization.machines.recipe.MachineRecipe;
 
+import brachy.modularui.drawable.UITexture;
 import brachy.modularui.widget.ParentWidget;
 import brachy.modularui.widgets.FluidDisplayWidget;
 import brachy.modularui.widgets.ItemDisplayWidget;
@@ -51,6 +52,20 @@ public class MachineRecipeWidget extends ParentWidget<MachineRecipeWidget> {
                 i -> GuiUtils.fluidSlot(recipe.fluidOutputs.get(i)),
                 GuiUtils::emptyFluidSlot
         );
+
+        var bar = params.progressBarParams;
+
+        var texture = UITexture.builder()
+                .location(bar.getTextureId())
+                .imageSize(bar.width(), bar.textureHeight())
+                .subAreaXYWH(0, 0, bar.width(), bar.height())
+                .build();
+
+        child(texture.asWidget()
+                .size(bar.width(), bar.height())
+                .left(bar.renderX() - dimensions.minX())
+                .top(bar.renderY() - dimensions.minY()));
+
         coverChildren();
         scheduleResize();
     }

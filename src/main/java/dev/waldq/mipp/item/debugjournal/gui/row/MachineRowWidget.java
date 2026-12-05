@@ -153,4 +153,8 @@ public class MachineRowWidget extends ParentWidget<MachineRowWidget> {
             expandedConsumer.accept(row != null);
         }
     }
+
+    public void closeExpanded() {
+        if (expandedRow != null) showExpanded(null);
+    }
 }
