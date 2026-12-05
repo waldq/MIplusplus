@@ -167,7 +167,7 @@ public class CrafterComponentMixin {
                     ck -> new LongOpenHashSet()
             );
             set.add(longpos);
-            entry = byPos.get(pos.asLong());
+            entry = byPos.get(longpos);
             if (entry == null || !entry.isValid || entry.machine != block) {
                 ItemStack upgrades = mipp$machine.components.mapOrDefault(
                         UpgradeComponent.class,
@@ -184,7 +184,7 @@ public class CrafterComponentMixin {
                         upgrades.getCount(),
                         currentTick
                 );
-                byPos.put(pos.asLong(), entry);
+                byPos.put(longpos, entry);
             }
             mipp$entry = entry;
         }

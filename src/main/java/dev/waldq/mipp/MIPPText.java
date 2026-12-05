@@ -244,6 +244,15 @@ public interface MIPPText {
             @LangKey(text = "No recipe")
             MutableComponent noRecipe();
 
+            @LangKey(text = "Invalid shape")
+            MutableComponent invalidShape();
+
+            @LangKey(text = "Energy output full")
+            MutableComponent energyOutput();
+
+            @LangKey(text = "Producing energy")
+            MutableComponent producingEnergy();
+
             @LangKey(text = "No data")
             MutableComponent noData();
         }

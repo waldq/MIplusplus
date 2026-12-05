@@ -64,12 +64,16 @@ public class HistoryBarDrawable implements IDrawable {
         var workTicks = workTicksSupplier.get();
         if (history.length != workTicks.length) return;
 
-        var length = history.length;
+        int n = Math.min(history.length, MIPPClient.config().debugJournal().maxBucketsShown());
+        if (n == 0) return;
+
+        int start = history.length - n;
+
         statesWithCounts.clear();
 
-        for (int i = 0; i < length; i++) {
-            var state = MachineState.values[history[i]];
-            statesWithCounts.merge(state, (int) workTicks[i], Integer::sum);
+        for (int i = 0; i < n; i++) {
+            var state = MachineState.values[history[start + i]];
+            statesWithCounts.merge(state, (int) workTicks[start + i], Integer::sum);
         }
     }
 
@@ -87,6 +91,8 @@ public class HistoryBarDrawable implements IDrawable {
         int n = Math.min(history.length, MIPPClient.config().debugJournal().maxBucketsShown());
         if (n == 0) return;
 
+        int start = history.length - n;
+
         GuiGraphics graphics = context.getGraphics();
         int gap = 1;
         int segmentWidth = (width - (n - 1) * gap) / n;
@@ -100,7 +106,7 @@ public class HistoryBarDrawable implements IDrawable {
             graphics.fill(
                     x0, y,
                     x0 + segmentWidth, y + height,
-                    MachineState.values[history[i]].color
+                    MachineState.values[history[start + i]].color
             );
 
             x0 += segmentWidth + gap;

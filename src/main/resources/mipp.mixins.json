@@ -6,6 +6,8 @@
     "AbstractModularCrafterComponentMixin",
     "CasingComponentMixin",
     "CrafterComponentMixin",
+    "GeneratorMachineBlockEntityMixin",
+    "GeneratorMultiblockBlockEntityMixin",
     "ItemNetworkMixin",
     "ItemNetworkNodeItemConnectionMixin",
     "ItemNetworkNodeMixin",

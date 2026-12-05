@@ -6,6 +6,7 @@ import aztech.modern_industrialization.machines.recipe.MachineRecipe;
 import dev.waldq.mipp.MIPP;
 
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
 
@@ -61,6 +62,15 @@ public class JournalEntry {
         Arrays.fill(history, MachineState.NO_DATA.byteOrdinal());
     }
 
+    public JournalEntry(
+            @Nullable UUID owner,
+            Block machine,
+            @Nullable CableTier tier,
+            long currentTick
+    ) {
+        this(owner, machine, tier, false, null, Items.AIR, 0, currentTick);
+    }
+
     public void update(boolean isOverdriving, RecipeHolder<MachineRecipe> recipe, byte state, long currentTick) {
         if (currentTick >= bucketEnd) {
             var elapsed = (currentTick - bucketEnd) / BUCKET_LENGTH + 1;
@@ -85,7 +95,8 @@ public class JournalEntry {
         history[head] = curBucketMainState;
         workTicks[head] = (short) (counts[MachineState.WORKING.ordinal()]
                 + counts[MachineState.LOW_ENERGY.ordinal()]
-                + counts[MachineState.TICK_CRAFTING.ordinal()]);
+                + counts[MachineState.TICK_CRAFTING.ordinal()]
+                + counts[MachineState.PRODUCING_ENERGY.byteOrdinal()]);
         updateHead();
         resetCounts();
         curBucketMainState = MachineState.NO_DATA.byteOrdinal();
