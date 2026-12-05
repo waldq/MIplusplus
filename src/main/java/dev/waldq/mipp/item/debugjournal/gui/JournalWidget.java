@@ -10,7 +10,6 @@ import brachy.modularui.widgets.ListWidget;
 import dev.waldq.mipp.item.debugjournal.utils.MachineRow;
 import dev.waldq.mipp.item.debugjournal.utils.session.GroupMode;
 
-import io.netty.buffer.ByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 
 import java.util.*;

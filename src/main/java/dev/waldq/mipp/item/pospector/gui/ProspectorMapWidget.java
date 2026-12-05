@@ -8,10 +8,7 @@ import brachy.modularui.value.BoolValue;
 import brachy.modularui.value.StringValue;
 import brachy.modularui.value.sync.PanelSyncManager;
 import brachy.modularui.widget.Widget;
-import brachy.modularui.widgets.ButtonWidget;
-import brachy.modularui.widgets.ListWidget;
-import brachy.modularui.widgets.ScrollingTextWidget;
-import brachy.modularui.widgets.ToggleButton;
+import brachy.modularui.widgets.*;
 import brachy.modularui.widgets.dynamic.DynamicHandler;
 import brachy.modularui.widgets.dynamic.DynamicWidget;
 import brachy.modularui.widgets.layout.Flow;
@@ -21,10 +18,12 @@ import com.google.common.base.Strings;
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.item.gui.Textures;
 import dev.waldq.mipp.util.OreVeinDataMapUtils;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
+
 import net.neoforged.fml.loading.FMLEnvironment;
 
 import java.util.*;

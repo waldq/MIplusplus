@@ -8,7 +8,6 @@ import brachy.modularui.utils.Alignment;
 import brachy.modularui.widget.ParentWidget;
 import brachy.modularui.widget.Widget;
 import brachy.modularui.widgets.ButtonWidget;
-import brachy.modularui.widgets.ScrollingTextWidget;
 import brachy.modularui.widgets.layout.Flow;
 
 import dev.waldq.mipp.MIPP;

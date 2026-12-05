@@ -1,22 +1,15 @@
 package dev.waldq.mipp.item.debugjournal.utils.session;
 
-import aztech.modern_industrialization.machines.MachineBlockEntity;
 import dev.waldq.mipp.item.component.DebugJournalPreferences;
-import dev.waldq.mipp.item.debugjournal.GlobalJournal;
-import dev.waldq.mipp.item.debugjournal.JournalEntry;
 import dev.waldq.mipp.item.debugjournal.utils.JournalRef;
 import dev.waldq.mipp.item.debugjournal.utils.MachineRow;
-import dev.waldq.mipp.saveddata.DebugJournalSavedData;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.GlobalPos;
-import net.minecraft.resources.ResourceKey;
+
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
-import org.jspecify.annotations.Nullable;
 
-import java.util.*;
+import java.util.List;
+import java.util.UUID;
 
 public final class JournalSession {
     private final Player player;

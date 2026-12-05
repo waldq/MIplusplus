@@ -3,10 +3,7 @@ package dev.waldq.mipp;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
-import net.swedz.tesseract.neoforge.lang.annotation.LangKey;
-import net.swedz.tesseract.neoforge.lang.annotation.Parsed;
-import net.swedz.tesseract.neoforge.lang.annotation.TextSubSection;
-import net.swedz.tesseract.neoforge.lang.annotation.WithStyle;
+import net.swedz.tesseract.neoforge.lang.annotation.*;
 
 public interface MIPPText {
     @TextSubSection

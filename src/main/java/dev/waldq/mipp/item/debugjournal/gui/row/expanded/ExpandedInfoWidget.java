@@ -2,16 +2,18 @@ package dev.waldq.mipp.item.debugjournal.gui.row.expanded;
 
 import aztech.modern_industrialization.compat.rei.machines.ReiMachineRecipes;
 import aztech.modern_industrialization.machines.recipe.MachineRecipe;
+
 import brachy.modularui.api.GuiAxis;
 import brachy.modularui.api.drawable.Text;
 import brachy.modularui.utils.Alignment;
 import brachy.modularui.widgets.layout.Flow;
+
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.item.debugjournal.utils.MachineRow;
-import dev.waldq.mipp.item.debugjournal.utils.session.GroupMode;
 import dev.waldq.mipp.item.gui.GuiUtils;
 import dev.waldq.mipp.util.CableTierUtils;
 import dev.waldq.mipp.util.GeneralUtils;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;

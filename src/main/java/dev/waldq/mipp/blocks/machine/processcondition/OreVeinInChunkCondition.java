@@ -9,10 +9,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPItems;
-import dev.waldq.mipp.worldgen.veins.OreVeinConfig;
-import dev.waldq.mipp.worldgen.veins.OreVeinConfigLoader;
-import dev.waldq.mipp.worldgen.veins.VeinGenHelpers;
-import dev.waldq.mipp.worldgen.veins.VeinPlacerHelper;
+import dev.waldq.mipp.worldgen.veins.*;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
