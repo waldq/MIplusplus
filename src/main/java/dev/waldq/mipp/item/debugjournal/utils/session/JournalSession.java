@@ -1,6 +1,7 @@
 package dev.waldq.mipp.item.debugjournal.utils.session;
 
 import aztech.modern_industrialization.machines.MachineBlockEntity;
+import dev.waldq.mipp.item.component.DebugJournalPreferences;
 import dev.waldq.mipp.item.debugjournal.GlobalJournal;
 import dev.waldq.mipp.item.debugjournal.JournalEntry;
 import dev.waldq.mipp.item.debugjournal.utils.JournalRef;
@@ -32,7 +33,7 @@ public final class JournalSession {
 
     private List<JournalRef> refs;
 
-    public JournalSession(Player player, UUID journalUUID, boolean allowAllMine) {
+    public JournalSession(Player player, UUID journalUUID, DebugJournalPreferences preferences, boolean allowAllMine) {
         this.player = player;
         this.journalUUID = journalUUID;
         this.allowAllMine = allowAllMine;
@@ -44,6 +45,17 @@ public final class JournalSession {
         lastUpdated = player.level().getGameTime();
         paused = false;
         refs = List.of();
+
+        if (preferences != null) {
+            filterMode = preferences.filterMode();
+            groupMode = preferences.groupMode();
+            sortMode = preferences.sortMode();
+            selectAllMine = preferences.allMine() & allowAllMine;
+        }
+    }
+
+    public DebugJournalPreferences toPreferences() {
+        return new DebugJournalPreferences(filterMode, groupMode, sortMode, selectAllMine);
     }
 
     public List<MachineRow> getRows() {

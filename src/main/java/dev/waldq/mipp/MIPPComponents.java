@@ -2,6 +2,8 @@ package dev.waldq.mipp;
 
 import com.mojang.serialization.Codec;
 import dev.waldq.mipp.item.component.BlockTracker;
+import dev.waldq.mipp.item.component.DebugJournalPreferences;
+
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -30,6 +32,11 @@ public class MIPPComponents {
     public static final Supplier<DataComponentType<UUID>> UUID = COMPONENTS.registerComponentType(
             "uuid",
             builder -> builder.persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC)
+    );
+
+    public static final Supplier<DataComponentType<DebugJournalPreferences>> JOURNAL_PREFERENCES = COMPONENTS.registerComponentType(
+            "journal_preferences",
+            builder -> builder.persistent(DebugJournalPreferences.CODEC).networkSynchronized(DebugJournalPreferences.STREAM_CODEC).cacheEncoding()
     );
 
     public static void init(IEventBus modEventBus) {

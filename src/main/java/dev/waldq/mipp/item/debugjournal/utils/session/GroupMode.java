@@ -21,23 +21,29 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
+import java.util.Arrays;
 import java.util.Optional;
 import java.util.function.Function;
 
 public enum GroupMode implements ITextHolder {
-    NONE       (row -> Boolean.TRUE,  MIPP.text().journal().groupMode().none()),
-    DIMENSION  (MachineRow::dimension,            MIPP.text().journal().groupMode().dimension()),
-    STATE      (MachineRow::getMainHistoryState,  MIPP.text().journal().groupMode().state()),
-    BLOCK      (MachineRow::machine,              MIPP.text().journal().groupMode().block()),
-    CABLETIER  (MachineRow::getOptionalCableTier, MIPP.text().journal().groupMode().cableTier());
+    NONE       (row -> Boolean.TRUE,  MIPP.text().journal().groupMode().none(),      0),
+    DIMENSION  (MachineRow::dimension,            MIPP.text().journal().groupMode().dimension(), 1),
+    STATE      (MachineRow::getMainHistoryState,  MIPP.text().journal().groupMode().state(),     2),
+    BLOCK      (MachineRow::machine,              MIPP.text().journal().groupMode().block(),     3),
+    CABLETIER  (MachineRow::getOptionalCableTier, MIPP.text().journal().groupMode().cableTier(), 4);
 
     public static final GroupMode[] values = GroupMode.values();
 
     public final Function<MachineRow, ?> function;
     public final MutableComponent text;
+    public final int id;
 
     public MutableComponent text() {
         return text;
+    }
+
+    public static GroupMode getById(int id) {
+        return Arrays.stream(values).filter(m -> m.id == id).findFirst().orElse(GroupMode.NONE);
     }
 
     public Widget<Flow> createGroupHeader(Object key) {
@@ -82,8 +88,9 @@ public enum GroupMode implements ITextHolder {
         };
     }
 
-    GroupMode(Function<MachineRow, ?> function, MutableComponent text) {
+    GroupMode(Function<MachineRow, ?> function, MutableComponent text, int id) {
         this.function = function;
         this.text = text;
+        this.id = id;
     }
 }

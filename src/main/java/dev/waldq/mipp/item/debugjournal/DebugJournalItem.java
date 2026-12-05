@@ -157,6 +157,23 @@ public class DebugJournalItem extends ElectricItem implements IItemUIHolder {
     }
 
     @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        if (!slotChanged && oldStack.is(newStack.getItem())) {
+            var oldCopy = oldStack.copy();
+            var newCopy = newStack.copy();
+
+            oldCopy.remove(MIPPComponents.JOURNAL_PREFERENCES.get());
+            newCopy.remove(MIPPComponents.JOURNAL_PREFERENCES.get());
+
+            if (ItemStack.matches(oldCopy, newCopy)) {
+                return false;
+            }
+        }
+
+        return super.shouldCauseReequipAnimation(oldStack, newStack, slotChanged);
+    }
+
+    @Override
     public ModularScreen createScreen(PlayerInventoryGuiData<?> data, ModularPanel<?> panel) {
         return new ModularScreen(MIPP.ID, panel);
     }
@@ -166,7 +183,15 @@ public class DebugJournalItem extends ElectricItem implements IItemUIHolder {
         var player = data.getPlayer();
         var stack = data.getUsedItemStack();
 
-        var session = new JournalSession(player, stack.get(MIPPComponents.UUID), true); // TODO
+        var session = new JournalSession(player, stack.get(MIPPComponents.UUID), stack.get(MIPPComponents.JOURNAL_PREFERENCES), true); // TODO
+
+        if (!syncManager.isClient()) {
+            syncManager.addCloseListener(p -> {
+                if (data.getUsedItemStack() == stack) {
+                    stack.set(MIPPComponents.JOURNAL_PREFERENCES, session.toPreferences());
+                }
+            });
+        }
 
         EnumSyncValue<FilterMode> filterModeValue = new EnumSyncValue<>(FilterMode.class, session::getFilterMode, session::setFilterMode).allowC2S();
         syncManager.syncValue("filterMode", filterModeValue);
