@@ -5,9 +5,12 @@ import brachy.modularui.drawable.Rectangle;
 import brachy.modularui.screen.RichTooltip;
 import brachy.modularui.screen.viewport.GuiContext;
 import brachy.modularui.theme.WidgetTheme;
+
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPClient;
 import dev.waldq.mipp.item.debugjournal.MachineState;
+
+import dev.waldq.mipp.item.debugjournal.gui.JournalPaletteLoader;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
@@ -48,7 +51,7 @@ public class HistoryBarDrawable implements IDrawable {
                     MachineState state = entry.getKey();
 
                     tooltip.addDrawable(new Rectangle()
-                                    .color(entry.getKey().color)
+                                    .color(JournalPaletteLoader.getColorFor(state))
                                     .asIcon()
                                     .size(8)
                             )
@@ -106,7 +109,7 @@ public class HistoryBarDrawable implements IDrawable {
             graphics.fill(
                     x0, y,
                     x0 + segmentWidth, y + height,
-                    MachineState.values[history[start + i]].color
+                    JournalPaletteLoader.getColorFor(history[start + i])
             );
 
             x0 += segmentWidth + gap;

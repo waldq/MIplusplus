@@ -2,6 +2,7 @@ package dev.waldq.mipp.client;
 
 import dev.waldq.mipp.item.debugjournal.MachineState;
 import dev.waldq.mipp.item.debugjournal.utils.MachineRow;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;

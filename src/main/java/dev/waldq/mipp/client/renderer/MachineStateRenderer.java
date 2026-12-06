@@ -14,6 +14,7 @@ import dev.waldq.mipp.MIPPClient;
 import dev.waldq.mipp.client.ClientMachineOverlays;
 import dev.waldq.mipp.client.helper.CubeOverlayRenderHelper;
 
+import dev.waldq.mipp.item.debugjournal.gui.JournalPaletteLoader;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -114,7 +115,7 @@ public class MachineStateRenderer {
 
         for (Visible v : visible) {
             var pos = v.overlay().pos;
-            int color = v.overlay.state.color & 0x80FFFFFF;
+            int color = JournalPaletteLoader.getColorFor(v.overlay.state) & 0x80FFFFFF;
             float af = Color.getAlphaF(color);
             float rf = Color.getRedF(color);
             float gf = Color.getGreenF(color);

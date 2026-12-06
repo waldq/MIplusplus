@@ -201,7 +201,7 @@ public interface MIPPText {
         MutableComponent energyNotice(Component energy);
 
         @WithStyle("red")
-        @LangKey(text = "No machines ticked in the world since the server restart.")
+        @LangKey(text = "No machines to display.")
         MutableComponent noMachines();
 
         @LangKey(text = "Total work time: %ss")
@@ -211,7 +211,7 @@ public interface MIPPText {
         MutableComponent machinesAmount(Component amount);
 
         interface State {
-            @LangKey(text = "Tick crafting")
+            @LangKey(text = "Tick-crafting")
             MutableComponent tickCrafting();
 
             @LangKey(text = "Working")
@@ -220,8 +220,8 @@ public interface MIPPText {
             @LangKey(text = "Low energy")
             MutableComponent lowEnergy();
 
-            @LangKey(text = "Overdriving idle")
-            MutableComponent overdrivingIdle();
+            @LangKey(text = "Idle with overdrive")
+            MutableComponent overdriveIdle();
 
             @LangKey(text = "Redstone")
             MutableComponent redstone();
@@ -275,7 +275,7 @@ public interface MIPPText {
         }
 
         interface SortMode {
-            @LangKey(text = "Default")
+            @LangKey(text = "None")
             MutableComponent none();
 
             @LangKey(text = "Problems first")
@@ -289,7 +289,7 @@ public interface MIPPText {
             @LangKey(text = "Dimension")
             MutableComponent dimension();
 
-            @LangKey(text = "Main state")
+            @LangKey(text = "Most frequent state")
             MutableComponent state();
 
             @LangKey(text = "Machine type")
@@ -309,13 +309,10 @@ public interface MIPPText {
             @LangKey(text = "Cable tier: %s")
             MutableComponent cableTier(Component tier);
 
-            @LangKey(text = "Recipe: %s")
-            MutableComponent recipe(Component recipe);
-
             @LangKey(text = "Upgrades: ")
             MutableComponent upgrades();
 
-            @LangKey(text = "Overdriving: %s")
+            @LangKey(text = "Overdrive: %s")
             MutableComponent overdrive(Component status);
         }
 

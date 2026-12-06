@@ -1,0 +1,17 @@
+{
+  "tick_crafting":      "FF1FD056",
+  "working":            "FF289930",
+  "low_energy":         "FF9ED85B",
+  "overdriving_idle":   "FFE67B0F",
+  "redstone":           "FF870808",
+  "multiple_recipes":   "FFAF60C8",
+  "no_energy":          "FFCC3824",
+  "no_inputs":          "FFCE203A",
+  "output_full":        "FFDEBC01",
+  "condition":          "FFD05310",
+  "no_recipe":          "FF9CA3AA",
+  "invalid_shape":      "FFCA0A87",
+  "energy_output_full": "FFD99842",
+  "producing_energy":   "FF10B56C",
+  "no_data":            "FF5F616B"
+}

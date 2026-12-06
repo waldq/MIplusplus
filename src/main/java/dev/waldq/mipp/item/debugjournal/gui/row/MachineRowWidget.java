@@ -13,6 +13,7 @@ import brachy.modularui.widgets.layout.Flow;
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.client.ClientMachineOverlays;
 import dev.waldq.mipp.item.debugjournal.MachineState;
+import dev.waldq.mipp.item.debugjournal.gui.JournalPaletteLoader;
 import dev.waldq.mipp.item.debugjournal.gui.row.expanded.ExpandedInfoWidget;
 import dev.waldq.mipp.item.debugjournal.utils.MachineRow;
 import dev.waldq.mipp.item.gui.GuiUtils;
@@ -71,7 +72,7 @@ public class MachineRowWidget extends ParentWidget<MachineRowWidget> {
         };
         IDrawable stateSquare = (ctx, x, y, w, h, theme) -> {
             MachineRow r = rowSupplier.get();
-            if (r != null) ctx.getGraphics().fill(x, y, x + w, y + h, MachineState.values[r.state()].color);
+            if (r != null) ctx.getGraphics().fill(x, y, x + w, y + h, JournalPaletteLoader.getColorFor(r.state()));
         };
         HistoryBarDrawable history = new HistoryBarDrawable(
                 () -> {

@@ -27,6 +27,7 @@ import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.client.ClientMachineOverlays;
 import dev.waldq.mipp.item.ElectricItem;
 import dev.waldq.mipp.item.IItemUIHolder;
+import dev.waldq.mipp.item.debugjournal.gui.JournalPaletteLoader;
 import dev.waldq.mipp.item.debugjournal.gui.JournalWidget;
 import dev.waldq.mipp.item.debugjournal.gui.row.HistoryBarDrawable;
 import dev.waldq.mipp.item.debugjournal.gui.row.expanded.ExpandedInfoWidget;
@@ -361,7 +362,7 @@ public class DebugJournalItem extends ElectricItem implements IItemUIHolder {
             });
 
             IDrawable stateSquare = (ctx, x, y, w, h, theme) -> {
-                ctx.getGraphics().fill(x, y, x + w, y + h, MachineState.values[rowValue.getValue().state()].color);
+                ctx.getGraphics().fill(x, y, x + w, y + h, JournalPaletteLoader.getColorFor(rowValue.getValue().state()));
             };
 
             var state = Text.dynamic(() -> {

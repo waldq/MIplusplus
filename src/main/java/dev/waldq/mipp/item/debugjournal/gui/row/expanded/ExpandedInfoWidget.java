@@ -71,7 +71,11 @@ public class ExpandedInfoWidget extends Flow {
                 );
 
         right.child(Text.comp(
-                            exp.overdrive(Component.literal(String.valueOf(row.isOverdriving())))
+                            exp.overdrive(
+                                    row.isOverdriving()
+                                            ? MIPP.text().general().yes()
+                                            : MIPP.text().general().no()
+                            )
                         ).asWidget()
                 );
 
@@ -80,8 +84,6 @@ public class ExpandedInfoWidget extends Flow {
         child(left);
         child(right);
     }
-
-
 
     private static void addRecipe(Consumer<MachineRecipeWidget> consumer, RecipeHolder<MachineRecipe> holder) {
         var recipe = holder.value();

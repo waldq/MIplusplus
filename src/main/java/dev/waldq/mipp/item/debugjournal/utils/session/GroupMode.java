@@ -10,6 +10,7 @@ import brachy.modularui.widgets.layout.Flow;
 
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.item.debugjournal.MachineState;
+import dev.waldq.mipp.item.debugjournal.gui.JournalPaletteLoader;
 import dev.waldq.mipp.item.debugjournal.utils.MachineRow;
 import dev.waldq.mipp.item.gui.GuiUtils;
 import dev.waldq.mipp.util.CableTierUtils;
@@ -68,7 +69,7 @@ public enum GroupMode implements ITextHolder {
                             .childPadding(4)
                             .crossAxisAlignment(Alignment.CrossAxis.CENTER)
                             .padding(4, 0, 0, 0)
-                            .child(new Rectangle().color(state.color).asWidget().size(8))
+                            .child(new Rectangle().color(JournalPaletteLoader.getColorFor(state)).asWidget().size(8))
                             .child(Text.dynamic(state::text).asWidget());
             }
             case BLOCK -> {

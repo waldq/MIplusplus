@@ -9,8 +9,10 @@ import brachy.modularui.widgets.ButtonWidget;
 import brachy.modularui.widgets.ListWidget;
 import brachy.modularui.widgets.TextWidget;
 import brachy.modularui.widgets.layout.Flow;
+
 import dev.waldq.mipp.item.debugjournal.gui.row.MachineRowWidget;
 import dev.waldq.mipp.item.debugjournal.utils.MachineRow;
+
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 
