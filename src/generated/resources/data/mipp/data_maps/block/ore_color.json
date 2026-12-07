@@ -1,91 +1,91 @@
 {
   "values": {
     "#c:ores/antimony": {
-      "color": "DCDCF0",
+      "color": "00DCDCF0",
       "replacement": "modern_industrialization:antimony_ore"
     },
     "#c:ores/bauxite": {
-      "color": "C86400",
+      "color": "00C86400",
       "replacement": "modern_industrialization:bauxite_ore"
     },
     "#c:ores/coal": {
-      "color": "000000",
+      "color": "00000000",
       "replacement": "minecraft:coal_ore"
     },
     "#c:ores/copper": {
-      "color": "E65D0E",
+      "color": "00E65D0E",
       "replacement": "minecraft:copper_ore"
     },
     "#c:ores/diamond": {
-      "color": "10D7DE",
+      "color": "0010D7DE",
       "replacement": "minecraft:diamond_ore"
     },
     "#c:ores/emerald": {
-      "color": "75E069",
+      "color": "0075E069",
       "replacement": "minecraft:emerald_ore"
     },
     "#c:ores/gold": {
-      "color": "D4C00D",
+      "color": "00D4C00D",
       "replacement": "minecraft:gold_ore"
     },
     "#c:ores/iridium": {
-      "color": "E1E6F5",
+      "color": "00E1E6F5",
       "replacement": "modern_industrialization:iridium_ore"
     },
     "#c:ores/iron": {
-      "color": "D4BCA7",
+      "color": "00D4BCA7",
       "replacement": "minecraft:iron_ore"
     },
     "#c:ores/lapis": {
-      "color": "3843E0",
+      "color": "003843E0",
       "replacement": "minecraft:lapis_ore"
     },
     "#c:ores/lead": {
-      "color": "6A76BC",
+      "color": "006A76BC",
       "replacement": "modern_industrialization:lead_ore"
     },
     "#c:ores/lignite_coal": {
-      "color": "644646",
+      "color": "00644646",
       "replacement": "modern_industrialization:lignite_coal_ore"
     },
     "#c:ores/monazite": {
-      "color": "96248E",
+      "color": "0096248E",
       "replacement": "modern_industrialization:monazite_ore"
     },
     "#c:ores/nickel": {
-      "color": "FAFAC8",
+      "color": "00FAFAC8",
       "replacement": "modern_industrialization:nickel_ore"
     },
     "#c:ores/platinum": {
-      "color": "FFE5BA",
+      "color": "00FFE5BA",
       "replacement": "modern_industrialization:platinum_ore"
     },
     "#c:ores/quartz": {
-      "color": "E8C4B5",
+      "color": "00E8C4B5",
       "replacement": "modern_industrialization:quartz_ore"
     },
     "#c:ores/redstone": {
-      "color": "D91A1A",
+      "color": "00D91A1A",
       "replacement": "minecraft:redstone_ore"
     },
     "#c:ores/salt": {
-      "color": "C7D6C5",
+      "color": "00C7D6C5",
       "replacement": "modern_industrialization:salt_ore"
     },
     "#c:ores/tin": {
-      "color": "C0BCD0",
+      "color": "00C0BCD0",
       "replacement": "modern_industrialization:tin_ore"
     },
     "#c:ores/titanium": {
-      "color": "DCA0F0",
+      "color": "00DCA0F0",
       "replacement": "modern_industrialization:titanium_ore"
     },
     "#c:ores/tungsten": {
-      "color": "8760AD",
+      "color": "008760AD",
       "replacement": "modern_industrialization:tungsten_ore"
     },
     "#c:ores/uranium": {
-      "color": "39E600",
+      "color": "0039E600",
       "replacement": "modern_industrialization:uranium_ore"
     }
   }

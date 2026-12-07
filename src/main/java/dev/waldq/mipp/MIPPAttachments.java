@@ -1,17 +1,12 @@
 package dev.waldq.mipp;
 
 import com.mojang.serialization.Codec;
-
 import dev.waldq.mipp.network.PlayerSyncHandler;
-
-import net.minecraft.core.UUIDUtil;
-
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-import java.util.UUID;
 import java.util.function.Supplier;
 
 public class MIPPAttachments {

@@ -5,7 +5,7 @@ import aztech.modern_industrialization.MI;
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPBlocks;
 import dev.waldq.mipp.MIPPItems;
-import dev.waldq.mipp.utils.ColorUtils;
+import dev.waldq.mipp.util.ColorUtils;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeOutput;

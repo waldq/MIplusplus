@@ -5,7 +5,7 @@ import aztech.modern_industrialization.util.TagHelper;
 
 import com.google.common.collect.Sets;
 import dev.waldq.mipp.blocks.samples.SampleBlock;
-import dev.waldq.mipp.utils.ColorUtils;
+import dev.waldq.mipp.util.ColorUtils;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;

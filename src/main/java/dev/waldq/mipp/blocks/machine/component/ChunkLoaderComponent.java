@@ -2,8 +2,11 @@ package dev.waldq.mipp.blocks.machine.component;
 
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.saveddata.ChunkLoaderSavedData;
+
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.server.level.ServerLevel;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.world.chunk.RegisterTicketControllersEvent;
 import net.neoforged.neoforge.common.world.chunk.TicketController;
@@ -34,7 +37,7 @@ public class ChunkLoaderComponent {
         ticketHelper.getBlockTickets().forEach((pos, chunks) -> {
             MIPP.LOGGER.debug("Validating {} ticking chunk tickets for {}", chunks.ticking().size(), pos);
 
-            var key = new ChunkLoaderSavedData.LoaderKey(level.dimension().location(), pos);
+            var key = new GlobalPos(level.dimension(), pos);
             if (!loaders.containsKey(key)) {
                 ticketHelper.removeAllTickets(pos);
                 MIPP.LOGGER.debug("Removed ({}) ticking and ({}) non-ticking chunks for block at pos ({}) in dimension ({})",

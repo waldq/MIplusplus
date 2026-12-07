@@ -1,11 +1,8 @@
-package dev.waldq.mipp.mixins;
+package dev.waldq.mipp.mixin;
 
 import dev.waldq.mipp.MIPP;
 
-import net.minecraft.world.level.levelgen.DensityFunction;
-import net.minecraft.world.level.levelgen.NoiseChunk;
-import net.minecraft.world.level.levelgen.OreVeinifier;
-import net.minecraft.world.level.levelgen.PositionalRandomFactory;
+import net.minecraft.world.level.levelgen.*;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

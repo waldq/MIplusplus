@@ -1,20 +1,20 @@
 package dev.waldq.mipp;
 
 import com.mojang.authlib.GameProfile;
-import dev.waldq.mipp.blocks.machine.utils.CableTierUtils;
+
 import dev.waldq.mipp.item.component.BlockTracker;
 import dev.waldq.mipp.item.pospector.ProspectorItemBehavior;
 import dev.waldq.mipp.saveddata.ChunkLoaderSavedData;
+import dev.waldq.mipp.util.CableTierUtils;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.network.chat.ClickEvent;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.ComponentUtils;
-import net.minecraft.network.chat.HoverEvent;
+import net.minecraft.network.chat.*;
 import net.minecraft.world.item.ItemStack;
+
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -23,10 +23,10 @@ import java.util.*;
 
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
-import static net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos;
-import static net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos;
 import static net.minecraft.commands.arguments.GameProfileArgument.gameProfile;
 import static net.minecraft.commands.arguments.GameProfileArgument.getGameProfiles;
+import static net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos;
+import static net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos;
 
 @EventBusSubscriber(modid = MIPP.ID)
 public class MIPPCommands {
@@ -154,8 +154,8 @@ public class MIPPCommands {
 
         for (var info : loaders) {
             source.sendSuccess(() -> MIPP.text().chunkLoader().info(
-                    Component.literal(info.dimension().toString()),
-                    wrap(info.dimension().toString(), info.pos()),
+                    Component.literal(info.pos().dimension().location().toString()),
+                    wrap(info.pos().dimension().location().toString(), info.pos().pos()),
                     Component.literal(info.tier().name),
                     Component.literal(String.valueOf(CableTierUtils.CableNumbers.get(info.tier()).partialChunkAmount()))
             ), false);

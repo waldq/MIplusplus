@@ -6,6 +6,7 @@ import aztech.modern_industrialization.machines.MachineBlock;
 import aztech.modern_industrialization.machines.multiblocks.MultiblockMachineBlockEntity;
 
 import dev.waldq.mipp.client.MIPPItemProperties;
+import dev.waldq.mipp.item.debugjournal.gui.JournalPaletteLoader;
 import dev.waldq.mipp.item.pipenetworkanalyzer.PipeNetworkAnalyzerItem;
 
 import net.minecraft.client.Minecraft;
@@ -24,8 +25,10 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.swedz.tesseract.api.Assert;
 import net.swedz.tesseract.config.ConfigManager;
 import net.swedz.tesseract.neoforge.config.ModConfigFileAccess;
@@ -33,6 +36,10 @@ import net.swedz.tesseract.neoforge.config.ModConfigFileAccess;
 @Mod(value = MIPP.ID, dist = Dist.CLIENT)
 @EventBusSubscriber(modid = MIPP.ID, value = Dist.CLIENT)
 public final class MIPPClient {
+    private static MIPPClientConfig CONFIG;
+
+    private static final JournalPaletteLoader JOURNAL_PALETTE_LOADER = new JournalPaletteLoader();
+
     public MIPPClient(IEventBus bus, ModContainer container) {
         setupConfig(bus, container);
 
@@ -89,7 +96,10 @@ public final class MIPPClient {
         event.enqueueWork(MIPPItemProperties::register);
     }
 
-    private static MIPPClientConfig CONFIG;
+    @SubscribeEvent
+    public static void registerClientReloadListeners(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener(JOURNAL_PALETTE_LOADER);
+    }
 
     public static MIPPClientConfig config() {
         Assert.notNull(CONFIG, "Config not yet loaded");

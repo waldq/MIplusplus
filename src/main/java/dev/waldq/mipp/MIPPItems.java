@@ -1,7 +1,9 @@
 package dev.waldq.mipp;
 
+import aztech.modern_industrialization.api.energy.CableTier;
 import com.google.common.collect.Sets;
 
+import dev.waldq.mipp.item.debugjournal.DebugJournalItem;
 import dev.waldq.mipp.item.pipenetworkanalyzer.PipeNetworkAnalyzerItem;
 import dev.waldq.mipp.item.pospector.ProspectorItemBehavior;
 
@@ -55,6 +57,11 @@ public final class MIPPItems {
             "pipe_network_analyzer", "Pipe Network Analyzer", PipeNetworkAnalyzerItem::new,
             MIPPCreativeTab.Order.ELECTRIC_PROSPECTOR)
             .withModelBuilder(CommonModelBuilders::generated)
+            .register();
+
+    public static final ItemHolder<DebugJournalItem> DEBUG_JOURNAL = create(
+            "debug_journal", "Debug Journal", p -> new DebugJournalItem(p, CableTier.HV, 12800, 10),
+            MIPPCreativeTab.Order.ELECTRIC_PROSPECTOR)
             .register();
 
     public static final ItemHolder<Item> ENERGY_ZAP = create(

@@ -1,6 +1,9 @@
-package dev.waldq.mipp.blocks.machine.utils;
+package dev.waldq.mipp.util;
 
+import aztech.modern_industrialization.MI;
 import aztech.modern_industrialization.api.energy.CableTier;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.Block;
 
 import java.util.Map;
 
@@ -13,4 +16,7 @@ public class CableTierUtils {
             Map.entry(CableTier.HV, new CableData(512L, 2, 25, 49))
     );
 
+    public static Block casingBlock(CableTier tier) {
+        return BuiltInRegistries.BLOCK.get(tier.itemKey == null ? MI.id("basic_machine_hull") : tier.itemKey);
+    }
 }

@@ -3,11 +3,9 @@ package dev.waldq.mipp.blocks.machine.generator.multiblock;
 import aztech.modern_industrialization.MI;
 import aztech.modern_industrialization.machines.BEP;
 import aztech.modern_industrialization.machines.models.MachineCasings;
-import aztech.modern_industrialization.machines.multiblocks.HatchFlags;
-import aztech.modern_industrialization.machines.multiblocks.HatchTypes;
-import aztech.modern_industrialization.machines.multiblocks.ShapeTemplate;
-import aztech.modern_industrialization.machines.multiblocks.SimpleMember;
+import aztech.modern_industrialization.machines.multiblocks.*;
 import aztech.modern_industrialization.machines.recipe.MachineRecipeType;
+
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.blocks.machine.MIPPMachines;
 

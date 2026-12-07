@@ -1,0 +1,48 @@
+package dev.waldq.mipp.mixin;
+
+import aztech.modern_industrialization.machines.MachineBlockEntity;
+import aztech.modern_industrialization.machines.components.UpgradeComponent;
+
+import dev.waldq.mipp.item.debugjournal.GlobalJournal;
+
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(value = UpgradeComponent.class, remap = false)
+public class UpgradeComponentMixin {
+    @Shadow
+    private ItemStack itemStack;
+
+    @Inject(
+            method = "onUse",
+            at = @At("RETURN"),
+            remap = false
+    )
+    private void mipp$onUpgradesChanged(
+            MachineBlockEntity be,
+            Player player,
+            InteractionHand hand,
+            CallbackInfoReturnable<ItemInteractionResult> cir
+    ) {
+        var level = be.getLevel();
+        if (level == null || level.isClientSide()) return;
+        if (!cir.getReturnValue().consumesAction()) return;
+
+        var byPos = GlobalJournal.JOURNAL.get(level.dimension());
+        if (byPos == null || byPos.isEmpty()) return;
+
+        var entry = byPos.get(be.getBlockPos().asLong());
+        if (entry == null || !entry.isValid) return;
+
+        entry.setUpgrade(itemStack.getItem());
+        entry.setUpgradeCount(itemStack.getCount());
+    }
+}

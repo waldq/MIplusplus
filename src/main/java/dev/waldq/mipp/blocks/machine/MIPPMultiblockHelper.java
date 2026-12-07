@@ -1,9 +1,6 @@
 package dev.waldq.mipp.blocks.machine;
 
-import aztech.modern_industrialization.machines.multiblocks.HatchFlags;
-import aztech.modern_industrialization.machines.multiblocks.HatchTypes;
-import aztech.modern_industrialization.machines.multiblocks.ShapeTemplate;
-import aztech.modern_industrialization.machines.multiblocks.SimpleMember;
+import aztech.modern_industrialization.machines.multiblocks.*;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;

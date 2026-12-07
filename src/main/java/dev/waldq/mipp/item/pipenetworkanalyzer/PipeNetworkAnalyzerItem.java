@@ -10,7 +10,7 @@ import aztech.modern_industrialization.pipes.item.ItemNetworkNode;
 
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.item.pipenetworkanalyzer.helper.PipeScanner;
-import dev.waldq.mipp.mixins.PipeNetworkNodeAccessor;
+import dev.waldq.mipp.mixin.PipeNetworkNodeAccessor;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
