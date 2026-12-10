@@ -66,7 +66,7 @@ public class ProspectorMapWidget extends Widget<ProspectorMapWidget> implements 
             Set<BlockState> uniqueOres,
             StringValue searchValue,
             DynamicWidget<?> searchListWidget,
-            PanelSyncManager panelSyncManager,
+            PanelSyncManager syncManager,
             Player player
     ) {
         this.chunkRadius = chunkRadius;
@@ -79,7 +79,7 @@ public class ProspectorMapWidget extends Widget<ProspectorMapWidget> implements 
 
         this.player = player;
 
-        if (FMLEnvironment.dist.isClient()) {
+        if (syncManager.isClient()) {
             this.mapBack = new ProspectorMapBackground(this);
             background(Textures.BACKGROUND_INVERSE,
                     this.mapBack);
@@ -125,7 +125,7 @@ public class ProspectorMapWidget extends Widget<ProspectorMapWidget> implements 
     private DynamicHandler createListSyncHandler() {
         return new DynamicHandler()
                 .widgetProvider(() -> {
-                    if (FMLEnvironment.dist.isClient() && this.mapBack != null) {
+                    if (this.mapBack != null) {
                         this.mapBack.loadToImage();
                     }
 

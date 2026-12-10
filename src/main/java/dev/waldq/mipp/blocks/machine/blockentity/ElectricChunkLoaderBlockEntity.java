@@ -17,9 +17,11 @@ import aztech.modern_industrialization.machines.guicomponents.EnergyBar;
 import aztech.modern_industrialization.machines.models.MachineModelClientData;
 import aztech.modern_industrialization.util.Simulation;
 import aztech.modern_industrialization.util.Tickable;
+
 import dev.waldq.mipp.blocks.machine.component.ChunkLoaderComponent;
 import dev.waldq.mipp.blocks.machine.component.ElectricChunkLoaderComponent;
 import dev.waldq.mipp.util.CableTierUtils;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -35,7 +37,6 @@ public class ElectricChunkLoaderBlockEntity extends MachineBlockEntity implement
 
     private final long energyCost;
     private final int chunkRadius;
-    private final int chunkAmount;
 
     private final ElectricChunkLoaderComponent loader = new ElectricChunkLoaderComponent();
 
@@ -61,7 +62,6 @@ public class ElectricChunkLoaderBlockEntity extends MachineBlockEntity implement
 
         this.energyCost = data.cost();
         this.chunkRadius = data.chunkRadius();
-        this.chunkAmount = data.fullChunkAmount();
     }
 
     @Override
@@ -82,6 +82,7 @@ public class ElectricChunkLoaderBlockEntity extends MachineBlockEntity implement
                 if (!loader.isEnabled) {
                     loader.isEnabled = true;
                     ChunkLoaderComponent.setChunks(serverLevel, this.getBlockPos(), chunkRadius, true);
+                    setChanged();
                 }
 
             } else {
