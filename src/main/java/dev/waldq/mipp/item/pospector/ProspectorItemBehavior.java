@@ -3,6 +3,7 @@ package dev.waldq.mipp.item.pospector;
 import aztech.modern_industrialization.MIText;
 import aztech.modern_industrialization.util.TextHelper;
 
+import brachy.modularui.api.IUIHolder;
 import brachy.modularui.factory.PlayerInventoryGuiData;
 import brachy.modularui.screen.ModularPanel;
 import brachy.modularui.screen.ModularScreen;
@@ -19,7 +20,6 @@ import brachy.modularui.widgets.textfield.TextFieldWidget;
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.item.ElectricItem;
-import dev.waldq.mipp.item.IItemUIHolder;
 import dev.waldq.mipp.item.component.BlockTracker;
 import dev.waldq.mipp.item.gui.Textures;
 import dev.waldq.mipp.item.pospector.gui.ProspectorMapWidget;
@@ -47,7 +47,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.*;
 
-public class ProspectorItemBehavior extends ElectricItem implements IItemUIHolder {
+public class ProspectorItemBehavior extends ElectricItem implements IUIHolder<PlayerInventoryGuiData<?>> {
 
     private int getEnergyCost() {
         return MIPP.config().prospectorPerameters().prospectorEnergyCost();

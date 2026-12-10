@@ -49,19 +49,20 @@ public final class MIPPItems {
 
     public static final ItemHolder<ProspectorItemBehavior> ELECTRIC_PROSPECTOR = create(
             "electric_prospector", "Electric Prospector", p -> new ProspectorItemBehavior(p, 3200L),
-            MIPPCreativeTab.Order.ELECTRIC_PROSPECTOR)
+            MIPPCreativeTab.Order.TOOLS)
             .withCapabilities(MICommonCapabitilies::simpleEnergyItem)
             .register();
 
     public static final ItemHolder<PipeNetworkAnalyzerItem> PIPE_NETWORK_ANALYZER = create(
             "pipe_network_analyzer", "Pipe Network Analyzer", PipeNetworkAnalyzerItem::new,
-            MIPPCreativeTab.Order.ELECTRIC_PROSPECTOR)
+            MIPPCreativeTab.Order.TOOLS)
             .withModelBuilder(CommonModelBuilders::generated)
             .register();
 
-    public static final ItemHolder<DebugJournalItem> DEBUG_JOURNAL = create(
+    public static final ItemHolder<DebugJournalItem> DEBUG_JOURNAL = create( // TODO
             "debug_journal", "Debug Journal", p -> new DebugJournalItem(p, CableTier.HV, 12800, 10),
-            MIPPCreativeTab.Order.ELECTRIC_PROSPECTOR)
+            MIPPCreativeTab.Order.TOOLS)
+            .withCapabilities(MICommonCapabitilies::simpleEnergyItem)
             .register();
 
     public static final ItemHolder<Item> ENERGY_ZAP = create(

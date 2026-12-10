@@ -82,8 +82,9 @@ public abstract class MIPPGeneratorMultiblockBlockEntity extends AbstractCraftin
         Simulation sim = (simulate) ? Simulation.SIMULATE : Simulation.ACT;
         for (EnergyComponent e : energyOutputs) {
             if (rem >  0) {
-                inserted += e.insertEu(rem, sim);
-                rem -= inserted;
+                var amountInserted = e.insertEu(rem, sim);
+                inserted += amountInserted;
+                rem -= amountInserted;
             }
         }
         return inserted;

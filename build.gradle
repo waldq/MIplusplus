@@ -32,7 +32,7 @@ repositories {
         content {
             includeGroup "aztech" // MI
             includeGroup "dev.technici4n"  // GrandPower
-            includeGroup "net.swedz" // Tesseract
+            includeGroup "net.swedz" // Tesseract, EI
             includeGroup "mezz.jei" // JEI
         }
     }
@@ -116,16 +116,22 @@ dependencies {
     implementation "net.swedz:tesseract-api-neoforge:${tesseract_version}"
     implementation "org.appliedenergistics:guideme:${guideme_version}"
 
-    jarJar(implementation("brachy.modularui:modularui-mc1.21.1:${modularui_version}")) {
-        version {
-            prefer "${modularui_version}"
-        }
+    if (project.runtime_include_ei.toBoolean()) {
+        localImplementation "net.swedz:extended-industrialization:${extended_industrialization_version}-${minecraft_version}"
+    } else {
+        compileOnly "net.swedz:extended-industrialization:${extended_industrialization_version}-${minecraft_version}"
     }
 
     if (project.runtime_include_emi.toBoolean()) {
         localImplementation "dev.emi:emi-neoforge:${emi_version}"
     } else {
         compileOnly "dev.emi:emi-neoforge:${emi_version}"
+    }
+
+    jarJar(implementation("brachy.modularui:modularui-mc1.21.1:${modularui_version}")) {
+        version {
+            prefer "${modularui_version}"
+        }
     }
 }
 
@@ -144,6 +150,7 @@ tasks.withType(ProcessResources).configureEach {
             mod_description        : mod_description,
             modern_industrialization_version_range: modern_industrialization_version_range,
             tesseract_version_range: tesseract_version_range,
+            extended_industrialization_version_range: extended_industrialization_version_range,
             modularui_version_range: modularui_version_range,
 
     ]

@@ -1,7 +1,9 @@
 package dev.waldq.mipp;
 
 import com.mojang.serialization.Codec;
+
 import dev.waldq.mipp.network.PlayerSyncHandler;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -21,6 +23,7 @@ public class MIPPAttachments {
             "chunks_amount", () -> AttachmentType.builder(() -> 0)
                     .serialize(Codec.INT)
                     .sync(new PlayerSyncHandler())
+                    .copyOnDeath()
                     .build()
     );
 }

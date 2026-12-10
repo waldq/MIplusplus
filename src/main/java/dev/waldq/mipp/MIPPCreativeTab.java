@@ -35,7 +35,7 @@ public class MIPPCreativeTab {
 
     public static class Order {
         public static SortOrder GUIDEBOOK = new SortOrder(-1);
-        public static SortOrder ELECTRIC_PROSPECTOR = new SortOrder(0);
+        public static SortOrder TOOLS = new SortOrder(0);
         public static SortOrder MACHINES = new SortOrder(1);
         public static SortOrder BLOCKS = new SortOrder(2);
 

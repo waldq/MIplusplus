@@ -26,7 +26,6 @@ import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.client.ClientMachineOverlays;
 import dev.waldq.mipp.item.ElectricItem;
-import dev.waldq.mipp.item.IItemUIHolder;
 import dev.waldq.mipp.item.debugjournal.gui.JournalPaletteLoader;
 import dev.waldq.mipp.item.debugjournal.gui.JournalWidget;
 import dev.waldq.mipp.item.debugjournal.gui.row.HistoryBarDrawable;
@@ -58,7 +57,7 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 import java.util.UUID;
 
-public class DebugJournalItem extends ElectricItem implements IItemUIHolder {
+public class DebugJournalItem extends ElectricItem implements IUIHolder<PlayerInventoryGuiData<?>> {
     private final CableTier tier;
     private final boolean allowAllMine;
     private final int maxBindings;
