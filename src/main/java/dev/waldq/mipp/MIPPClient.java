@@ -8,12 +8,17 @@ import aztech.modern_industrialization.machines.multiblocks.MultiblockMachineBlo
 import dev.waldq.mipp.client.MIPPItemProperties;
 import dev.waldq.mipp.item.debugjournal.gui.JournalPaletteLoader;
 import dev.waldq.mipp.item.pipenetworkanalyzer.PipeNetworkAnalyzerItem;
+import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.gui.screens.ToolboxInventoryScreen;
+import dev.waldq.mipp.network.packet.ToolboxSelectPacket;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -26,9 +31,9 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.swedz.tesseract.api.Assert;
 import net.swedz.tesseract.config.ConfigManager;
 import net.swedz.tesseract.neoforge.config.ModConfigFileAccess;
@@ -99,6 +104,31 @@ public final class MIPPClient {
     @SubscribeEvent
     public static void registerClientReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener(JOURNAL_PALETTE_LOADER);
+    }
+
+    @SubscribeEvent
+    public static void registerMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(MIPPMenuTypes.TOOLBOX_MENU.get(), ToolboxInventoryScreen::new);
+    }
+
+    @SubscribeEvent
+    public static void onKeyInput(InputEvent.InteractionKeyMappingTriggered event) {
+        if (!event.isPickBlock()) return;
+
+        var mc = Minecraft.getInstance();
+        var player = mc.player;
+        if (player == null) return;
+
+        var stack = ToolboxUtils.getHeldToolboxOrEmpty(player);
+        if (stack.isEmpty()) return;
+
+        event.setCanceled(true);
+
+        var hit = mc.hitResult;
+        if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) return;
+
+        var selected = ToolboxUtils.getPrioritySlotOrSelf(stack, player.level(), blockHit);
+        new ToolboxSelectPacket(selected).sendToServer();
     }
 
     public static MIPPClientConfig config() {

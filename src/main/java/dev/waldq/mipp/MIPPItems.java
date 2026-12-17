@@ -7,15 +7,21 @@ import dev.waldq.mipp.item.debugjournal.DebugJournalItem;
 import dev.waldq.mipp.item.pipenetworkanalyzer.PipeNetworkAnalyzerItem;
 import dev.waldq.mipp.item.pospector.ProspectorItemBehavior;
 
+import dev.waldq.mipp.item.toolbox.ToolboxItem;
+import dev.waldq.mipp.item.toolbox.ToolboxItemHandler;
 import net.minecraft.world.item.Item;
 
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.swedz.tesseract.neoforge.registry.SortOrder;
 import net.swedz.tesseract.neoforge.registry.common.CommonModelBuilders;
 import net.swedz.tesseract.neoforge.registry.common.MICommonCapabitilies;
 import net.swedz.tesseract.neoforge.registry.holder.ItemHolder;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.Unmodifiable;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Set;
 import java.util.function.Function;
@@ -63,6 +69,19 @@ public final class MIPPItems {
             "debug_journal", "Debug Journal", p -> new DebugJournalItem(p, CableTier.HV, 12800, 10),
             MIPPCreativeTab.Order.TOOLS)
             .withCapabilities(MICommonCapabitilies::simpleEnergyItem)
+            .register();
+
+    public static final ItemHolder<ToolboxItem> TOOLBOX = create(
+            "industrialists_toolbox", "Industrialist's Toolbox", ToolboxItem::new,
+            MIPPCreativeTab.Order.TOOLS)
+            .withProperties(p -> p.stacksTo(1))
+            .withCapabilities((toolbox, event) ->
+                    event.registerItem(
+                            Capabilities.ItemHandler.ITEM,
+                            (stack, ctx) -> new ToolboxItemHandler(stack),
+                            toolbox
+                    )
+            )
             .register();
 
     public static final ItemHolder<Item> ENERGY_ZAP = create(

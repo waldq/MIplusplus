@@ -2,6 +2,7 @@ package dev.waldq.mipp.network;
 
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.network.packet.PipeScanPacket;
+import dev.waldq.mipp.network.packet.ToolboxSelectPacket;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -22,6 +23,7 @@ public class MIPPPackets {
 
     static {
         create("pipe_scan", PipeScanPacket.class, PipeScanPacket.STREAM_CODEC);
+        create("toolbox_select_packer", ToolboxSelectPacket.class, ToolboxSelectPacket.STREAM_CODEC);
     }
 
     private static <P extends MIPPCustomPacket> void create(String id, Class<P> packetClass, StreamCodec<? super RegistryFriendlyByteBuf, P> packetCodec) {

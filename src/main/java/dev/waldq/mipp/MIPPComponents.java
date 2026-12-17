@@ -4,6 +4,8 @@ import com.mojang.serialization.Codec;
 import dev.waldq.mipp.item.component.BlockTracker;
 import dev.waldq.mipp.item.component.DebugJournalPreferences;
 
+import dev.waldq.mipp.item.component.ToolboxPriorities;
+import dev.waldq.mipp.item.toolbox.ToolboxUtils;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -37,6 +39,16 @@ public class MIPPComponents {
     public static final Supplier<DataComponentType<DebugJournalPreferences>> JOURNAL_PREFERENCES = COMPONENTS.registerComponentType(
             "journal_preferences",
             builder -> builder.persistent(DebugJournalPreferences.CODEC).networkSynchronized(DebugJournalPreferences.STREAM_CODEC).cacheEncoding()
+    );
+
+    public static final Supplier<DataComponentType<Integer>> TOOLBOX_SELECTED_SLOT = COMPONENTS.registerComponentType(
+            "toolbox_selected_slot",
+            builder -> builder.persistent(Codec.intRange(0, ToolboxUtils.TOTAL_SLOTS - 1)).networkSynchronized(ByteBufCodecs.INT).cacheEncoding()
+    );
+
+    public static final Supplier<DataComponentType<ToolboxPriorities>> TOOLBOX_PRIORITIES = COMPONENTS.registerComponentType(
+            "toolbox_priorities",
+            builder -> builder.persistent(ToolboxPriorities.CODEC).networkSynchronized(ToolboxPriorities.STREAM_CODEC).cacheEncoding()
     );
 
     public static void init(IEventBus modEventBus) {

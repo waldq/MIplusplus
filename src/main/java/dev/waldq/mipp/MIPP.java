@@ -60,7 +60,7 @@ public class MIPP {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public MIPP(IEventBus bus, ModContainer container) {
-        setupText(bus, container);
+        setupText();
         setupConfig(bus, container);
 
         MIPPAttachments.init(bus);
@@ -77,7 +77,7 @@ public class MIPP {
         ChunkLoaderComponent.init(bus);
         NeoForge.EVENT_BUS.register(this);
 
-
+        MIPPMenuTypes.init(bus);
         MIPPCreativeTab.init(bus);
 
         bus.addListener(RegisterDataMapTypesEvent.class, MIPPDataMaps::register);
@@ -119,7 +119,7 @@ public class MIPP {
         return TEXT;
     }
 
-    private void setupText(IEventBus bus, ModContainer container) {
+    private void setupText() {
         var instance = new LangManager(ID)
                 .builtinColorStyles()
                 .style("tooltip", () -> DEFAULT_STYLE)

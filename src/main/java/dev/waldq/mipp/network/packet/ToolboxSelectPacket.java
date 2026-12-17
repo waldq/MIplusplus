@@ -1,0 +1,35 @@
+package dev.waldq.mipp.network.packet;
+
+import dev.waldq.mipp.MIPPComponents;
+import dev.waldq.mipp.item.toolbox.ToolboxItem;
+import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.network.MIPPCustomPacket;
+
+import io.netty.buffer.ByteBuf;
+
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.ItemStack;
+
+import net.swedz.tesseract.neoforge.packet.PacketContext;
+
+public record ToolboxSelectPacket(int slot) implements MIPPCustomPacket {
+    public static final StreamCodec<ByteBuf, ToolboxSelectPacket> STREAM_CODEC = ByteBufCodecs.VAR_INT.map(ToolboxSelectPacket::new, ToolboxSelectPacket::slot);
+
+    @Override
+    public void handle(PacketContext context) {
+        context.assertServerbound();
+        selectOrClear(context.getPlayer().getMainHandItem(), slot);
+        selectOrClear(context.getPlayer().getOffhandItem(), slot);
+    }
+
+    private static void selectOrClear(ItemStack stack, int selected) {
+        if (!stack.isEmpty() && stack.getItem() instanceof ToolboxItem) {
+            if (selected == ToolboxUtils.TOTAL_SLOTS) {
+                stack.remove(MIPPComponents.TOOLBOX_SELECTED_SLOT);
+                return;
+            }
+            stack.set(MIPPComponents.TOOLBOX_SELECTED_SLOT, selected);
+        }
+    }
+}
