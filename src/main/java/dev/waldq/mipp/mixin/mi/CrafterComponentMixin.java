@@ -1,12 +1,12 @@
-package dev.waldq.mipp.mixin;
+package dev.waldq.mipp.mixin.mi;
 
 import aztech.modern_industrialization.api.energy.CableTierHolder;
 import aztech.modern_industrialization.machines.MachineBlockEntity;
 import aztech.modern_industrialization.machines.components.CrafterComponent;
 import aztech.modern_industrialization.machines.components.UpgradeComponent;
 import aztech.modern_industrialization.machines.recipe.MachineRecipe;
-import aztech.modern_industrialization.util.Simulation;
 
+import aztech.modern_industrialization.util.Simulation;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -16,37 +16,33 @@ import dev.waldq.mipp.item.debugjournal.JournalEntry;
 import dev.waldq.mipp.item.debugjournal.MachineState;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
-
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
-
 import net.minecraft.world.level.ChunkPos;
-import net.swedz.tesseract.neoforge.compat.mi.component.craft.AbstractModularCrafterComponent;
-import net.swedz.tesseract.neoforge.compat.mi.component.craft.ModularCrafterAccessBehavior;
+import org.jspecify.annotations.Nullable;
 
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(value = AbstractModularCrafterComponent.class, remap = false)
-public class AbstractModularCrafterComponentMixin {
-
-
-    @Shadow
-    protected Object activeRecipe;
-    @Shadow
-    protected long usedEnergy;
-    @Shadow
-    protected long recipeMaxEu;
+@Mixin(value = CrafterComponent.class, remap = false)
+public class CrafterComponentMixin {
     @Shadow
     @Final
-    protected ModularCrafterAccessBehavior behavior;
+    private CrafterComponent.Behavior behavior;
     @Shadow
-    protected boolean matchesMultipleRecipes;
+    private @Nullable RecipeHolder<MachineRecipe> activeRecipe;
     @Shadow
-    protected boolean finishedRecipe;
+    private long usedEnergy;
+    @Shadow
+    private long recipeMaxEu;
+    @Shadow
+    private boolean matchesMultipleRecipes;
+    @Shadow
+    private boolean finishedRecipe;
+
     @Unique
     private MachineBlockEntity mipp$machine;
     @Unique
@@ -61,6 +57,7 @@ public class AbstractModularCrafterComponentMixin {
     @Unique
     private boolean mipp$conditionsMatch;
 
+
     @Inject(
             method = "<init>",
             at = @At("RETURN"),
@@ -69,7 +66,7 @@ public class AbstractModularCrafterComponentMixin {
     private void mipp$init(
             MachineBlockEntity blockEntity,
             CrafterComponent.Inventory inventory,
-            ModularCrafterAccessBehavior behavior,
+            CrafterComponent.Behavior behavior,
             CallbackInfo ci
     ) {
         mipp$machine = blockEntity;
@@ -77,9 +74,10 @@ public class AbstractModularCrafterComponentMixin {
 
     @ModifyExpressionValue(
             method = "canStartRecipe",
-            at = @At(
+            at =
+            @At(
                     value = "INVOKE",
-                    target = "Lnet/swedz/tesseract/neoforge/compat/mi/component/craft/AbstractModularCrafterComponent;putOutputs(Ljava/lang/Object;ZZ)Z"
+                    target = "Laztech/modern_industrialization/machines/components/CrafterComponent;putItemOutputs(Laztech/modern_industrialization/machines/recipe/MachineRecipe;ZZ)Z"
             ),
             remap = false
     )
@@ -92,7 +90,7 @@ public class AbstractModularCrafterComponentMixin {
             method = "canStartRecipe",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/swedz/tesseract/neoforge/compat/mi/component/craft/AbstractModularCrafterComponent;doConditionsMatchForRecipe(Ljava/lang/Object;)Z"
+                    target = "Laztech/modern_industrialization/machines/recipe/MachineRecipe;conditionsMatch(Laztech/modern_industrialization/machines/recipe/condition/MachineProcessCondition$Context;)Z"
             ),
             remap = false
     )
@@ -131,7 +129,7 @@ public class AbstractModularCrafterComponentMixin {
             method = "tickRecipe",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/swedz/tesseract/neoforge/compat/mi/component/craft/AbstractModularCrafterComponent;doConditionsMatchForRecipe(Ljava/lang/Object;)Z"
+                    target = "Laztech/modern_industrialization/machines/recipe/MachineRecipe;conditionsMatch(Laztech/modern_industrialization/machines/recipe/condition/MachineProcessCondition$Context;)Z"
             ),
             remap = false
     )
@@ -140,6 +138,7 @@ public class AbstractModularCrafterComponentMixin {
         return original;
     }
 
+
     @ModifyReturnValue(
             method = "tickRecipe",
             at = @At("RETURN"),
@@ -147,8 +146,8 @@ public class AbstractModularCrafterComponentMixin {
     )
     private boolean mipp$processFlags(
             boolean original,
-            @Local(name = "enabled") boolean enabled,
-            @Local(name = "started") boolean started,
+            @Local(name = "isEnabled") boolean isEnabled,
+            @Local(name = "recipeStarted") boolean recipeStarted,
             @Local(name = "eu") long eu
     ) {
         var level = mipp$machine.getLevel();
@@ -157,7 +156,6 @@ public class AbstractModularCrafterComponentMixin {
         var pos = mipp$machine.getBlockPos();
         var longpos = pos.asLong();
         var currentTick = level.getGameTime();
-        var recipe = (RecipeHolder<MachineRecipe>) activeRecipe;
 
         JournalEntry entry = mipp$entry;
         if (entry == null || !entry.isValid) {
@@ -170,7 +168,6 @@ public class AbstractModularCrafterComponentMixin {
             );
             set.add(longpos);
             entry = byPos.get(longpos);
-
             if (entry == null || !entry.isValid || entry.machine != block) {
                 ItemStack upgrades = mipp$machine.components.mapOrDefault(
                         UpgradeComponent.class,
@@ -182,7 +179,7 @@ public class AbstractModularCrafterComponentMixin {
                         block,
                         mipp$machine instanceof CableTierHolder h ? h.getCableTier() : null,
                         false,
-                        recipe, // surely no one ever uses this class with other recipe types, right?
+                        activeRecipe,
                         upgrades.getItem(),
                         upgrades.getCount(),
                         currentTick
@@ -193,15 +190,15 @@ public class AbstractModularCrafterComponentMixin {
         }
 
         byte state;
-        if (original && !finishedRecipe && (!enabled || usedEnergy == 0)) {
+        if (original && !finishedRecipe && (!isEnabled || usedEnergy == 0)) {
             state = MachineState.OVERDRIVING_IDLE.byteOrdinal();
         } else if (original && !finishedRecipe && eu < recipeMaxEu) {
             state = MachineState.LOW_ENERGY.byteOrdinal();
-        } else if (started && finishedRecipe) {
+        } else if (recipeStarted && finishedRecipe) {
             state = MachineState.TICK_CRAFTING.byteOrdinal();
         } else if (original) {
             state = MachineState.WORKING.byteOrdinal();
-        } else if (!enabled) {
+        } else if (!isEnabled) {
             state = MachineState.REDSTONE.byteOrdinal();
         } else if (behavior.consumeEu(1, Simulation.SIMULATE) < 1) {
             state = MachineState.NO_ENERGY.byteOrdinal();
@@ -217,7 +214,7 @@ public class AbstractModularCrafterComponentMixin {
             state = MachineState.NO_RECIPE.byteOrdinal();
         }
 
-        entry.update(behavior.isOverdriving(), recipe, state, currentTick);
+        entry.update(behavior.isOverdriving(), activeRecipe, state, currentTick);
         return original;
     }
 }

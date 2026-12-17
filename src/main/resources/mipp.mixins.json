@@ -1,30 +1,32 @@
 {
   "required": true,
   "package": "dev.waldq.mipp.mixin",
+  "plugin": "dev.waldq.mipp.mixin.MIPPMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "AbstractModularCrafterComponentMixin",
-    "CasingComponentMixin",
-    "CrafterComponentMixin",
-    "GeneratorMachineBlockEntityMixin",
-    "GeneratorMultiblockBlockEntityMixin",
-    "ItemNetworkMixin",
-    "ItemNetworkNodeItemConnectionMixin",
-    "ItemNetworkNodeMixin",
-    "ItemSinkHandlerWrapperMixin",
-    "ModularNetworkSideMixin",
-    "OreVeinifierMixin",
-    "PipeNetworkNodeAccessor",
-    "ServerPlayerGameModeMixin",
-    "UpgradeComponentMixin"
+    "mi.CasingComponentMixin",
+    "mi.CrafterComponentMixin",
+    "mi.GeneratorMachineBlockEntityMixin",
+    "mi.GeneratorMultiblockBlockEntityMixin",
+    "mi.ItemNetworkMixin",
+    "mi.ItemNetworkNodeItemConnectionMixin",
+    "mi.ItemNetworkNodeMixin",
+    "mi.ItemSinkHandlerWrapperMixin",
+    "mi.PipeNetworkNodeAccessor",
+    "mi.UpgradeComponentMixin",
+    "mui.ModularNetworkSideMixin",
+    "io.VajraMixin",
+    "tesseract.AbstractModularCrafterComponentMixin",
+    "vanilla.OreVeinifierMixin",
+    "vanilla.ServerPlayerGameModeMixin"
+  ],
+  "client": [
+    "vanilla.ItemInHandRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "overwrites": {
     "requireAnnotations": true
-  },
-  "client": [
-    "ItemInHandRendererMixin"
-  ]
+  }
 }

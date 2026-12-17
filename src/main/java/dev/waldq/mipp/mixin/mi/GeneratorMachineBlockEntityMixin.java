@@ -1,4 +1,4 @@
-package dev.waldq.mipp.mixin;
+package dev.waldq.mipp.mixin.mi;
 
 import aztech.modern_industrialization.inventory.ConfigurableFluidStack;
 import aztech.modern_industrialization.inventory.ConfigurableItemStack;

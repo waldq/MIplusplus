@@ -1,4 +1,4 @@
-package dev.waldq.mipp.mixin;
+package dev.waldq.mipp.mixin.mi;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.waldq.mipp.item.pipenetworkanalyzer.helper.InsertTracker;

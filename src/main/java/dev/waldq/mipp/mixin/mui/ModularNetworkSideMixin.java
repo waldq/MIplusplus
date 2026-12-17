@@ -1,4 +1,4 @@
-package dev.waldq.mipp.mixin;
+package dev.waldq.mipp.mixin.mui;
 
 import brachy.modularui.network.ModularNetworkSide;
 import brachy.modularui.network.packets.SyncHandlerPacket;

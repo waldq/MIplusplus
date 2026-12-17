@@ -1,4 +1,4 @@
-package dev.waldq.mipp.mixin;
+package dev.waldq.mipp.mixin.vanilla;
 
 import dev.waldq.mipp.MIPP;
 
