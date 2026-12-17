@@ -15,6 +15,7 @@
     "ModularNetworkSideMixin",
     "OreVeinifierMixin",
     "PipeNetworkNodeAccessor",
+    "ServerPlayerGameModeMixin",
     "UpgradeComponentMixin"
   ],
   "injectors": {

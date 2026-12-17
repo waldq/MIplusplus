@@ -1,0 +1,223 @@
+package dev.waldq.mipp.item.toolbox.gui.screens;
+
+import aztech.modern_industrialization.MI;
+
+import dev.waldq.mipp.MIPPComponents;
+import dev.waldq.mipp.item.component.ToolboxPriorities;
+import dev.waldq.mipp.item.toolbox.TargetType;
+import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.network.packet.ToolboxUpdatePrioritiesPacket;
+
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.*;
+
+public class ToolboxPriorityScreen extends Screen {
+    private static final ResourceLocation SLOT_ATLAS = MI.id("textures/gui/container/slot_atlas.png");
+    private static final ResourceLocation PANEL = ResourceLocation.withDefaultNamespace("recipe_book/overlay_recipe");
+
+    private int left;
+    private int top;
+
+    private int dragRow = -1;
+    private int dragFrom = -1;
+    private final Set<TargetType> changedRows = EnumSet.noneOf(TargetType.class);
+    private double pressX;
+    private double pressY;
+    private boolean dragging;
+
+    private final ItemStack toolbox;
+    private final List<ItemStack> stacks;
+    private final Map<TargetType, List<PriorityEntry>> priorities;
+
+    public ToolboxPriorityScreen(ItemStack toolbox) {
+        super(toolbox.getHoverName());
+
+        if (toolbox.get(DataComponents.CONTAINER) == null) throw new IllegalStateException("Opened toolbox wheel without a toolbox");
+        var contents = toolbox.get(DataComponents.CONTAINER);
+        this.toolbox = toolbox;
+        this.stacks = contents.stream().limit(ToolboxUtils.TOOL_SLOTS).toList();
+
+        var pr = toolbox.get(MIPPComponents.TOOLBOX_PRIORITIES);
+        Map<TargetType, List<ResourceLocation>> savedByType =
+                pr == null || pr.priorities() == null ? Map.of() : pr.priorities();
+
+        var entries = stacks.stream()
+                .filter(stack -> !stack.isEmpty())
+                .map(stack -> new PriorityEntry(
+                        BuiltInRegistries.ITEM.getKey(stack.getItem()), stack))
+                .toList();
+
+        Map<TargetType, List<PriorityEntry>> temp = new HashMap<>();
+
+        for (var type : TargetType.VALUES) {
+            var saved = savedByType.getOrDefault(type, List.of());
+            var row = new ArrayList<>(entries);
+
+            row.sort(Comparator.comparingInt(entry -> {
+                int position = saved.indexOf(entry.id());
+                return position >= 0 ? position : Integer.MAX_VALUE;
+            }));
+
+            temp.put(type, row);
+        }
+
+        priorities = temp;
+    }
+
+    @Override
+    protected void init() {
+        left = (width - 176) / 2;
+        top = (height - 152) / 2;
+    }
+
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        super.render(graphics, mouseX, mouseY, partialTick);
+
+        graphics.drawString(this.font, this.title, left + 8, top + 6, 0xff404040);
+
+        for (int i = 0; i < TargetType.VALUES.length; i++) {
+            var slotY = slotY(i);
+            var type = TargetType.VALUES[i];
+            graphics.drawString(this.font, type.text, left + 8, labelY(i), 0xff404040, false);
+
+            var list = priorities.get(type);
+            for (int j = 0; j < ToolboxUtils.TOOL_SLOTS; j++) {
+                var slotX = slotX(j);
+                graphics.blit(SLOT_ATLAS, slotX, slotY, 0, 0, 18, 18);
+                if (j >= list.size() || (dragging && i == dragRow && j == dragFrom)) continue;
+                graphics.renderItem(list.get(j).stack, slotX + 1, slotY + 1);
+            }
+        }
+
+        if (dragRow >= 0 && dragging) {
+            var row = priorities.get(TargetType.VALUES[dragRow]);
+            int boundary = insertionAt(mouseX, mouseY, row.size());
+            int y = slotY(dragRow);
+
+            if (boundary >= 0) {
+                int x = slotX(boundary);
+                graphics.fill(x - 1, y - 2, x + 1, y + 20, 0xFFFFFFFF);
+            }
+
+            graphics.pose().pushPose();
+            graphics.pose().translate(0, 0, 100);
+            graphics.renderItem(row.get(dragFrom).stack(), mouseX - 8, mouseY - 8);
+            graphics.pose().popPose();
+        }
+    }
+
+    @Override
+    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        super.renderBackground(graphics, mouseX, mouseY, partialTick);
+        graphics.blitSprite(PANEL, left, top, 176, 152);
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 0 && mouseX >= slotX(0)) {
+            int col = (int) ((mouseX - slotX(0)) / 18);
+            for (int i = 0; i < TargetType.VALUES.length; i++) {
+                var row = priorities.get(TargetType.VALUES[i]);
+                int y = slotY(i);
+                if (mouseY >= y && mouseY < y + 18 && col < row.size()) {
+                    dragRow = i;
+                    dragFrom = col;
+                    pressX = mouseX;
+                    pressY = mouseY;
+                    dragging = false;
+                    return true;
+                }
+            }
+
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        if (button != 0 || dragRow < 0) {
+            return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+        }
+
+        double x = mouseX - pressX;
+        double y = mouseY - pressY;
+        if (x * x + y * y >= 9) {
+            dragging = true;
+        }
+        return true;
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        if (button != 0 || dragRow < 0) {
+            return super.mouseReleased(mouseX, mouseY, button);
+        }
+
+        var type = TargetType.VALUES[dragRow];
+        var row = priorities.get(type);
+        int b = dragging ? insertionAt(mouseX, mouseY, row.size()) : -1;
+        int from = dragFrom;
+        dragRow = -1;
+        dragFrom = -1;
+        dragging = false;
+
+        if (b >= 0) {
+            int to = b > from ? b - 1 : b;
+            if (to != from) {
+                var entry = row.remove(from);
+                row.add(to, entry);
+                changedRows.add(type);
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public void onClose() {
+        if (!changedRows.isEmpty()) {
+            var updates = new EnumMap<TargetType, List<ResourceLocation>>(TargetType.class);
+            for (var type : changedRows) {
+                updates.put(type, priorities.get(type).stream()
+                        .map(PriorityEntry::id)
+                        .toList());
+            }
+            new ToolboxUpdatePrioritiesPacket(new ToolboxPriorities(updates)).sendToServer();
+        }
+
+        super.onClose();
+    }
+
+    private int insertionAt(double mouseX, double mouseY, int size) {
+        int y = slotY(dragRow);
+        if (mouseY < y || mouseY >= y + 18 || mouseX < slotX(0) || mouseX > slotX(ToolboxUtils.TOOL_SLOTS)) {
+            return -1;
+        }
+        return Math.min(size, (int) ((mouseX - slotX(0) + 9) / 18));
+    }
+
+    @Override
+    public boolean isPauseScreen() {
+        return false;
+    }
+
+    private int slotX(int col) {
+        return left + 7 + col * 18;
+    }
+
+    private int slotY(int row) {
+        return top + 31 + row * 32;
+    }
+
+    private int labelY(int row) {
+        return slotY(row) - 11;
+    }
+
+    private record PriorityEntry(ResourceLocation id, ItemStack stack) {}
+}

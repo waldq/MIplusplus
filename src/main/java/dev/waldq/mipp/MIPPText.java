@@ -27,6 +27,9 @@ public interface MIPPText {
     @TextSubSection
     Journal journal();
 
+    @TextSubSection
+    Toolbox toolbox();
+
     interface Binds {
         @LangKey(text = "Alt")
         MutableComponent keyAlt();
@@ -336,6 +339,25 @@ public interface MIPPText {
             @WithStyle("yellow")
             @LangKey(text = "Machine bound at %s in %s. Oldest binding removed.")
             MutableComponent boundAndRemoved(Component pos, Component dim);
+        }
+    }
+
+    interface Toolbox {
+        @TextSubSection
+        Targets targets();
+
+        interface Targets {
+            @LangKey(text = "Block")
+            MutableComponent block();
+
+            @LangKey(text = "Machine")
+            MutableComponent machine();
+
+            @LangKey(text = "Pipe Connection")
+            MutableComponent pipeConnection();
+
+            @LangKey(text = "Pipe Center")
+            MutableComponent pipeCenter();
         }
     }
 }

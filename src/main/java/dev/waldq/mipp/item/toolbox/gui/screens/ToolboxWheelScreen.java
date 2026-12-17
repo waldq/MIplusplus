@@ -8,6 +8,7 @@ import dev.waldq.mipp.network.packet.ToolboxSelectPacket;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
@@ -43,7 +44,9 @@ public class ToolboxWheelScreen extends Screen {
         if (toolbox.get(DataComponents.CONTAINER) == null) throw new IllegalStateException("Opened toolbox wheel without a toolbox");
         var contents = toolbox.get(DataComponents.CONTAINER);
         this.toolbox = toolbox;
-        this.stacks = contents.stream().toList();
+        var slots = NonNullList.withSize(ToolboxUtils.TOTAL_SLOTS, ItemStack.EMPTY);
+        contents.copyInto(slots);
+        this.stacks = slots;
     }
 
     @Override

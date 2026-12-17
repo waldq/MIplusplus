@@ -19,8 +19,11 @@ public record ToolboxSelectPacket(int slot) implements MIPPCustomPacket {
     @Override
     public void handle(PacketContext context) {
         context.assertServerbound();
-        selectOrClear(context.getPlayer().getMainHandItem(), slot);
-        selectOrClear(context.getPlayer().getOffhandItem(), slot);
+        if (slot < 0 || slot > ToolboxUtils.TOTAL_SLOTS) return;
+        var main = context.getPlayer().getMainHandItem();
+        var toolbox = main.getItem() instanceof ToolboxItem ? main : context.getPlayer().getOffhandItem();
+        selectOrClear(toolbox, slot);
+
     }
 
     private static void selectOrClear(ItemStack stack, int selected) {

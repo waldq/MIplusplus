@@ -6,8 +6,10 @@ import aztech.modern_industrialization.pipes.impl.PipeBlockEntity;
 
 import com.mojang.serialization.Codec;
 
+import dev.waldq.mipp.MIPP;
 import io.netty.buffer.ByteBuf;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -15,10 +17,17 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.swedz.tesseract.neoforge.helper.CodecHelper;
 
 public enum TargetType {
-    BLOCK,
-    MACHINE,
-    PIPE_CONNECTION,
-    PIPE_CENTER,;
+    BLOCK           (MIPP.text().toolbox().targets().block()),
+    MACHINE         (MIPP.text().toolbox().targets().machine()),
+    PIPE_CONNECTION (MIPP.text().toolbox().targets().pipeConnection()),
+    PIPE_CENTER     (MIPP.text().toolbox().targets().pipeCenter()),
+    ;
+
+    public final Component text;
+
+    TargetType(Component text) {
+        this.text = text;
+    }
 
     public static final TargetType[]                     VALUES       = values();
     public static final Codec<TargetType>                CODEC        = CodecHelper.forLowercaseEnum(TargetType.class);
