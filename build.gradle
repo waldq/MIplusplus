@@ -48,6 +48,13 @@ repositories {
             includeGroup "dev.emi"
         }
     }
+    maven {
+        name = "Modrinth (IO)"
+        url = "https://api.modrinth.com/maven"
+        content {
+            includeGroup "maven.modrinth"
+        }
+    }
 }
 
 base {
@@ -116,17 +123,9 @@ dependencies {
     implementation "net.swedz:tesseract-api-neoforge:${tesseract_version}"
     implementation "org.appliedenergistics:guideme:${guideme_version}"
 
-    if (project.runtime_include_ei.toBoolean()) {
-        localImplementation "net.swedz:extended-industrialization:${extended_industrialization_version}-${minecraft_version}"
-    } else {
-        compileOnly "net.swedz:extended-industrialization:${extended_industrialization_version}-${minecraft_version}"
-    }
-
-    if (project.runtime_include_emi.toBoolean()) {
-        localImplementation "dev.emi:emi-neoforge:${emi_version}"
-    } else {
-        compileOnly "dev.emi:emi-neoforge:${emi_version}"
-    }
+    localImplementation "net.swedz:extended-industrialization:${extended_industrialization_version}-${minecraft_version}"
+    localImplementation "dev.emi:emi-neoforge:${emi_version}"
+    localImplementation "maven.modrinth:industrialization-overdrive:${industrialization_overdrive_version}+${minecraft_version}"
 
     jarJar(implementation("brachy.modularui:modularui-mc1.21.1:${modularui_version}")) {
         version {
@@ -137,21 +136,22 @@ dependencies {
 
 tasks.withType(ProcessResources).configureEach {
     var replaceProperties = [
-            minecraft_version      : minecraft_version,
-            minecraft_version_range: minecraft_version_range,
-            neo_version            : neo_version,
-            loader_version_range   : loader_version_range,
-            mod_id                 : mod_id,
-            mod_name               : mod_name,
-            mod_license            : mod_license,
-            mod_version            : mod_version,
-            mod_github             : mod_github,
-            mod_authors            : mod_authors,
-            mod_description        : mod_description,
-            modern_industrialization_version_range: modern_industrialization_version_range,
-            tesseract_version_range: tesseract_version_range,
-            extended_industrialization_version_range: extended_industrialization_version_range,
-            modularui_version_range: modularui_version_range,
+            minecraft_version                         : minecraft_version,
+            minecraft_version_range                   : minecraft_version_range,
+            neo_version                               : neo_version,
+            loader_version_range                      : loader_version_range,
+            mod_id                                    : mod_id,
+            mod_name                                  : mod_name,
+            mod_license                               : mod_license,
+            mod_version                               : mod_version,
+            mod_github                                : mod_github,
+            mod_authors                               : mod_authors,
+            mod_description                           : mod_description,
+            modern_industrialization_version_range    : modern_industrialization_version_range,
+            tesseract_version_range                   : tesseract_version_range,
+            extended_industrialization_version_range  : extended_industrialization_version_range,
+            industrialization_overdrive_version_range : industrialization_overdrive_version_range,
+            modularui_version_range                   : modularui_version_range,
 
     ]
     inputs.properties replaceProperties
