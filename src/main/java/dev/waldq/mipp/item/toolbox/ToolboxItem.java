@@ -3,9 +3,15 @@ package dev.waldq.mipp.item.toolbox;
 import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.MIPPTags;
 
+import dev.waldq.mipp.item.toolbox.gui.ToolboxMenu;
+import dev.waldq.mipp.item.toolbox.gui.screens.ToolboxPriorityScreen;
+import dev.waldq.mipp.item.toolbox.gui.screens.ToolboxWheelScreen;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -46,35 +52,6 @@ public class ToolboxItem extends Item {
         if (!entity.level().isClientSide() && entity instanceof Player player) player.getInventory().setChanged();
     }
 
-//    @Override
-//    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
-//        var toolbox = player.getItemInHand(usedHand);
-//
-//        if (player.isShiftKeyDown()) {
-//            if (player instanceof ServerPlayer serverPlayer) {
-//                int slot = serverPlayer.getInventory().getSelectedStackOrEmpty;
-//
-//                serverPlayer.openMenu(new SimpleMenuProvider(
-//                        (id, inv, otherPlayer) -> new ToolboxMenu(
-//                                id, inv, toolbox, slot
-//                        ),
-//                        toolbox.getHoverName()
-//                ), buf -> buf.writeVarInt(slot));
-//            }
-//        } else {
-//            if (level.isClientSide()) {
-//                Screen screen;
-//                if (Screen.hasAltDown()) {
-//                    screen = new ToolboxPriorityScreen(toolbox);
-//                } else {
-//                    screen = new ToolboxWheelScreen(toolbox);
-//                }
-//                Minecraft.getInstance().setScreen(screen);
-//            }
-//        }
-//        return InteractionResultHolder.sidedSuccess(toolbox, level.isClientSide());
-//    }
-//
     @Override
     public float getDestroySpeed(ItemStack stack, BlockState state) {
         var selected = getSelectedStackOrEmpty(stack);

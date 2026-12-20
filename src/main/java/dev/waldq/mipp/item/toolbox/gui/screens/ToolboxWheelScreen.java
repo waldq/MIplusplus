@@ -3,7 +3,7 @@ package dev.waldq.mipp.item.toolbox.gui.screens;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import dev.waldq.mipp.item.toolbox.ToolboxUtils;
-import dev.waldq.mipp.network.packet.ToolboxSelectPacket;
+import dev.waldq.mipp.network.packet.toolbox.ToolboxSelectPacket;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -112,7 +112,10 @@ public class ToolboxWheelScreen extends Screen {
         )
                 + (hovered ? GROW : 0);
 
-        renderAbstractSector(buf, pose, inner, outer, a0, a1, hovered ? HOVERED_COLOR : SECTOR_COLOR, hovered);
+        int color = hovered ? HOVERED_COLOR : SECTOR_COLOR;
+        renderAbstractSector(buf, pose, inner, outer, a0, a1, 0f, 0xFF000000, hovered);
+        renderAbstractSector(buf, pose, inner, outer, a0, a1, 1f, 0xFFEEEEEE, hovered);
+        renderAbstractSector(buf, pose, inner, outer, a0, a1, 3f, color, hovered);
     }
 
     private ItemStack stackForSector(int index) {
@@ -173,8 +176,19 @@ public class ToolboxWheelScreen extends Screen {
         return dist <= OUTER_MIDDLE_RADIUS * OUTER_MIDDLE_RADIUS ? hovered : hovered + 9;
     }
 
-    private void renderAbstractSector(VertexConsumer buf, Matrix4f pose, float r0, float r1, float a0, float a1, int argb, boolean hovered) {
-        float sideInset = GAP / 2 - (hovered ? GROW : 0);
+    private void renderAbstractSector(
+            VertexConsumer buf,
+            Matrix4f pose,
+            float r0, float r1,
+            float a0, float a1,
+            float inset,
+            int argb,
+            boolean hovered
+    ) {
+        r0 += inset;
+        r1 -= inset;
+        float sideInset = GAP / 2 - (hovered ? GROW : 0) + inset;
+
         float d0 = (float) Math.asin(sideInset / r0);
         float d1 = (float) Math.asin(sideInset / r1);
         float step = (a1 - a0) / SEGMENTS;

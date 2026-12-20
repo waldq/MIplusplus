@@ -13,7 +13,7 @@ import net.swedz.tesseract.neoforge.registry.holder.ItemHolder;
 import java.util.Comparator;
 import java.util.function.Supplier;
 
-public class MIPPCreativeTab {
+public final class MIPPCreativeTab {
     private static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TAB = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MIPP.ID);
 
     public static final Supplier<CreativeModeTab> CREATIVE_TAB = CREATIVE_MODE_TAB.register(MIPP.ID, () -> CreativeModeTab.builder()

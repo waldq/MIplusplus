@@ -16,7 +16,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.UUID;
 import java.util.function.Supplier;
 
-public class MIPPComponents {
+public final class MIPPComponents {
     private static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MIPP.ID);
 
     // for compass

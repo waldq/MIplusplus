@@ -1,4 +1,4 @@
-package dev.waldq.mipp.network.packet;
+package dev.waldq.mipp.network.packet.toolbox;
 
 import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.item.toolbox.ToolboxItem;

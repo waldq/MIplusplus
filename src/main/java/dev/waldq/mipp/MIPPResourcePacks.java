@@ -10,7 +10,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 
 @EventBusSubscriber(modid = MIPP.ID)
-public class MIPPResourcePacks {
+public final class MIPPResourcePacks {
     @SubscribeEvent
     public static void registerZedTechFinder(AddPackFindersEvent event) {
         event.addPackFinders(

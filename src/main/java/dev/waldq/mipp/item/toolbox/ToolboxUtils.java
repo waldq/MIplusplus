@@ -4,6 +4,7 @@ import dev.waldq.mipp.MIPPComponents;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -87,25 +88,34 @@ public class ToolboxUtils {
 
             int slot = toolbox.get(MIPPComponents.TOOLBOX_SELECTED_SLOT);
             var before = write ? selected.copy() : ItemStack.EMPTY;
-            stacks.set(index, selected); // replace toolbox with selected item virtually
+
+            var menu = player instanceof ServerPlayer serverPlayer ? serverPlayer.containerMenu : null;
+            boolean paused = menu != null && !menu.suppressRemoteUpdates;
+            if (paused) menu.suppressRemoteUpdates();
 
             try {
-                return action.get();
-            } finally {
-                var after = stacks.set(index, toolbox); // place the toolbox back and update the used item
-                if (write && after != toolbox && !ItemStack.matches(before, after)) {
-                    var handler = new ToolboxItemHandler(toolbox);
-                    if (after.isEmpty() || (handler.isItemValid(slot, after)
-                            && after.getCount() <= Math.min(handler.getSlotLimit(slot), after.getMaxStackSize()))
-                    ) {
-                        saveStackIntoToolbox(toolbox, after, slot);
-                    } else {
-                        saveStackIntoToolbox(toolbox, ItemStack.EMPTY, slot);
-                        if (!player.level().isClientSide()) ItemHandlerHelper.giveItemToPlayer(player, after);
-                    }
+                stacks.set(index, selected); // replace toolbox with selected item virtually
 
-                    if (!player.level().isClientSide()) inventory.setChanged();
+                try {
+                    return action.get();
+                } finally {
+                    var after = stacks.set(index, toolbox); // place the toolbox back and update the used item
+                    if (write && after != toolbox && !ItemStack.matches(before, after)) {
+                        var handler = new ToolboxItemHandler(toolbox);
+                        if (after.isEmpty() || (handler.isItemValid(slot, after)
+                                && after.getCount() <= Math.min(handler.getSlotLimit(slot), after.getMaxStackSize()))
+                        ) {
+                            saveStackIntoToolbox(toolbox, after, slot);
+                        } else {
+                            saveStackIntoToolbox(toolbox, ItemStack.EMPTY, slot);
+                            if (!player.level().isClientSide()) ItemHandlerHelper.giveItemToPlayer(player, after);
+                        }
+
+                        if (!player.level().isClientSide()) inventory.setChanged();
+                    }
                 }
+            } finally {
+                if (paused) menu.resumeRemoteUpdates();
             }
         }
 

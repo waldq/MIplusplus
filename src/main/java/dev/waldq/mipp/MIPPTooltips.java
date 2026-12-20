@@ -17,7 +17,7 @@ import java.util.Optional;
 import static aztech.modern_industrialization.MITooltips.DEFAULT_STYLE;
 import static aztech.modern_industrialization.MITooltips.EU_MAXED_PARSER;
 
-public class MIPPTooltips {
+public final class MIPPTooltips {
 
     public static final Parser<String> KEYBIND_PARSER = (key) ->
     {

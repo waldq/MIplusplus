@@ -10,7 +10,7 @@ import dev.waldq.mipp.item.debugjournal.gui.JournalPaletteLoader;
 import dev.waldq.mipp.item.pipenetworkanalyzer.PipeNetworkAnalyzerItem;
 import dev.waldq.mipp.item.toolbox.ToolboxUtils;
 import dev.waldq.mipp.item.toolbox.gui.screens.ToolboxInventoryScreen;
-import dev.waldq.mipp.network.packet.ToolboxSelectPacket;
+import dev.waldq.mipp.network.packet.toolbox.ToolboxSelectPacket;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -29,9 +29,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.common.NeoForge;
 
 import net.swedz.tesseract.api.Assert;
@@ -48,7 +46,17 @@ public final class MIPPClient {
     public MIPPClient(IEventBus bus, ModContainer container) {
         setupConfig(bus, container);
 
-        NeoForge.EVENT_BUS.addListener(InputEvent.MouseScrollingEvent.class, (event) -> {
+        MIPPKeybinds.init(bus);
+
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> {
+            for (var bind : MIPPKeybinds.Registry.getMappings()) {
+                while (bind.holder().get().consumeClick()) {
+                    bind.action().run();
+                }
+            }
+        });
+
+        NeoForge.EVENT_BUS.addListener(InputEvent.MouseScrollingEvent.class, event -> {
             if(Screen.hasShiftDown()) {
                 Minecraft mc = Minecraft.getInstance();
                 var player = mc.player;

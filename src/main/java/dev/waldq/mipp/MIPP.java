@@ -46,7 +46,7 @@ import static aztech.modern_industrialization.MITooltips.DEFAULT_STYLE;
 import static aztech.modern_industrialization.MITooltips.HIGHLIGHT_STYLE;
 
 @Mod(MIPP.ID)
-public class MIPP {
+public final class MIPP {
     public static final String ID = "mipp";
     public static final String NAME = "MI++";
 

@@ -1,16 +1,21 @@
-package dev.waldq.mipp.network.packet;
+package dev.waldq.mipp.network.packet.toolbox;
 
 import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.item.component.ToolboxPriorities;
+import dev.waldq.mipp.item.toolbox.TargetType;
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
 import dev.waldq.mipp.network.MIPPCustomPacket;
 
 import io.netty.buffer.ByteBuf;
 
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 import net.swedz.tesseract.neoforge.packet.PacketContext;
+
+import java.util.EnumMap;
+import java.util.List;
 
 public record ToolboxUpdatePrioritiesPacket(ToolboxPriorities priorities) implements MIPPCustomPacket {
     public static StreamCodec<ByteBuf, ToolboxUpdatePrioritiesPacket> STREAM_CODEC = ToolboxPriorities.STREAM_CODEC.map(
@@ -26,16 +31,13 @@ public record ToolboxUpdatePrioritiesPacket(ToolboxPriorities priorities) implem
     }
 
     private static void changePriorities(ItemStack stack, ToolboxPriorities priorities) {
-        if (!stack.isEmpty() && stack.getItem() instanceof ToolboxItem) {
-            var previous = stack.get(MIPPComponents.TOOLBOX_PRIORITIES);
-            if (previous == null || previous.priorities() == null || previous.priorities().isEmpty()) {
-                stack.set(MIPPComponents.TOOLBOX_PRIORITIES, priorities);
-                return;
-            }
-            for (var type : previous.priorities().keySet()) {
-                previous.priorities().put(type, priorities.priorities().get(type));
-            }
-            stack.set(MIPPComponents.TOOLBOX_PRIORITIES, previous);
-        }
+        if (stack.isEmpty() || !(stack.getItem() instanceof ToolboxItem)) return;
+
+        var previous = stack.get(MIPPComponents.TOOLBOX_PRIORITIES);
+        var merded = new EnumMap<TargetType, List<ResourceLocation>>(TargetType.class);
+        if (previous != null) merded.putAll(previous.priorities());
+        merded.putAll(priorities.priorities());
+
+        stack.set(MIPPComponents.TOOLBOX_PRIORITIES, new ToolboxPriorities(merded));
     }
 }

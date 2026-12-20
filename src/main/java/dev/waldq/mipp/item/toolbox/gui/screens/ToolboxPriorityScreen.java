@@ -6,7 +6,7 @@ import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.item.component.ToolboxPriorities;
 import dev.waldq.mipp.item.toolbox.TargetType;
 import dev.waldq.mipp.item.toolbox.ToolboxUtils;
-import dev.waldq.mipp.network.packet.ToolboxUpdatePrioritiesPacket;
+import dev.waldq.mipp.network.packet.toolbox.ToolboxUpdatePrioritiesPacket;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
