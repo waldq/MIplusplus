@@ -31,23 +31,20 @@ public class ToolboxPriorityScreen extends Screen {
     private double pressY;
     private boolean dragging;
 
-    private final ItemStack toolbox;
-    private final List<ItemStack> stacks;
     private final Map<TargetType, List<PriorityEntry>> priorities;
 
     public ToolboxPriorityScreen(ItemStack toolbox) {
         super(toolbox.getHoverName());
 
-        if (toolbox.get(DataComponents.CONTAINER) == null) throw new IllegalStateException("Opened toolbox wheel without a toolbox");
+        if (toolbox.get(DataComponents.CONTAINER) == null) throw new IllegalStateException("Opened toolbox priority screen without a toolbox");
         var contents = toolbox.get(DataComponents.CONTAINER);
-        this.toolbox = toolbox;
-        this.stacks = contents.stream().limit(ToolboxUtils.TOOL_SLOTS).toList();
 
         var pr = toolbox.get(MIPPComponents.TOOLBOX_PRIORITIES);
         Map<TargetType, List<ResourceLocation>> savedByType =
                 pr == null || pr.priorities() == null ? Map.of() : pr.priorities();
 
-        var entries = stacks.stream()
+        var entries = contents.stream()
+                .limit(ToolboxUtils.TOOL_SLOTS)
                 .filter(stack -> !stack.isEmpty())
                 .map(stack -> new PriorityEntry(
                         BuiltInRegistries.ITEM.getKey(stack.getItem()), stack))

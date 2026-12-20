@@ -17,11 +17,13 @@
     "mi.UpgradeComponentMixin",
     "mui.ModularNetworkSideMixin",
     "tesseract.AbstractModularCrafterComponentMixin",
+    "vanilla.BlockBehaviourBlockStateBaseMixin",
     "vanilla.OreVeinifierMixin",
     "vanilla.ServerPlayerGameModeMixin"
   ],
   "client": [
     "vanilla.ItemInHandRendererMixin",
+    "vanilla.LevelRendererMixin",
     "vanilla.MultiPlayerGameModeMixin"
   ],
   "injectors": {
