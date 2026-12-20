@@ -1,29 +1,30 @@
 package dev.waldq.mipp.item.toolbox;
 
 import dev.waldq.mipp.MIPPComponents;
-import dev.waldq.mipp.item.toolbox.gui.ToolboxMenu;
-import dev.waldq.mipp.item.toolbox.gui.screens.ToolboxPriorityScreen;
-import dev.waldq.mipp.item.toolbox.gui.screens.ToolboxWheelScreen;
+import dev.waldq.mipp.MIPPTags;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+
+import net.neoforged.neoforge.common.ItemAbility;
+import org.jspecify.annotations.NonNull;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class ToolboxItem extends Item {
     public ToolboxItem(Properties properties) {
@@ -31,98 +32,212 @@ public class ToolboxItem extends Item {
                 .component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
     }
 
-    @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
-        var toolbox = player.getItemInHand(usedHand);
-
-        if (player.isShiftKeyDown()) {
-            if (player instanceof ServerPlayer serverPlayer) {
-                int slot = serverPlayer.getInventory().selected;
-
-                serverPlayer.openMenu(new SimpleMenuProvider(
-                        (id, inv, otherPlayer) -> new ToolboxMenu(
-                                id, inv, toolbox, slot
-                        ),
-                        toolbox.getHoverName()
-                ), buf -> buf.writeVarInt(slot));
-            }
-        } else {
-            if (level.isClientSide()) {
-                Screen screen;
-                if (Screen.hasAltDown()) {
-                    screen = new ToolboxPriorityScreen(toolbox);
-                } else {
-                    screen = new ToolboxWheelScreen(toolbox);
-                }
-                Minecraft.getInstance().setScreen(screen);
-            }
-        }
-        return InteractionResultHolder.sidedSuccess(toolbox, level.isClientSide());
+    private static ItemStack getSelectedStackOrEmpty(ItemStack toolbox) {
+        return ToolboxUtils.getSelectedStackOrEmpty(toolbox);
     }
 
+    private static int getSelectedIndexOrSelf(ItemStack toolbox) {
+        return toolbox.getOrDefault(MIPPComponents.TOOLBOX_SELECTED_SLOT, ToolboxUtils.TOTAL_SLOTS);
+    }
+
+    private static void saveChanged(ItemStack toolbox, int slot, ItemStack before, ItemStack after, Entity entity) {
+        if (ItemStack.matches(before, after)) return;
+        ToolboxUtils.saveStackIntoToolbox(toolbox, after, slot);
+        if (!entity.level().isClientSide() && entity instanceof Player player) player.getInventory().setChanged();
+    }
+
+//    @Override
+//    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
+//        var toolbox = player.getItemInHand(usedHand);
+//
+//        if (player.isShiftKeyDown()) {
+//            if (player instanceof ServerPlayer serverPlayer) {
+//                int slot = serverPlayer.getInventory().getSelectedStackOrEmpty;
+//
+//                serverPlayer.openMenu(new SimpleMenuProvider(
+//                        (id, inv, otherPlayer) -> new ToolboxMenu(
+//                                id, inv, toolbox, slot
+//                        ),
+//                        toolbox.getHoverName()
+//                ), buf -> buf.writeVarInt(slot));
+//            }
+//        } else {
+//            if (level.isClientSide()) {
+//                Screen screen;
+//                if (Screen.hasAltDown()) {
+//                    screen = new ToolboxPriorityScreen(toolbox);
+//                } else {
+//                    screen = new ToolboxWheelScreen(toolbox);
+//                }
+//                Minecraft.getInstance().setScreen(screen);
+//            }
+//        }
+//        return InteractionResultHolder.sidedSuccess(toolbox, level.isClientSide());
+//    }
+//
     @Override
     public float getDestroySpeed(ItemStack stack, BlockState state) {
-        var toolbox = ToolboxUtils.getSelectedStackOrEmpty(stack);
-        if (toolbox.isEmpty()) return super.getDestroySpeed(stack, state);
-
-        return toolbox.getDestroySpeed(state);
+        var selected = getSelectedStackOrEmpty(stack);
+        return selected.isEmpty() ? super.getDestroySpeed(stack, state) : selected.getDestroySpeed(state);
     }
 
     @Override
     public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
-        var toolbox = ToolboxUtils.getSelectedStackOrEmpty(stack);
-        if (toolbox.isEmpty()) return super.isCorrectToolForDrops(stack, state);
-
-        return toolbox.isCorrectToolForDrops(state);
+        var selected = getSelectedStackOrEmpty(stack);
+        return selected.isEmpty() ? super.isCorrectToolForDrops(stack, state) : selected.isCorrectToolForDrops(state);
     }
 
     @Override
-    public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity entity) {
-        var slot = stack.get(MIPPComponents.TOOLBOX_SELECTED_SLOT);
-        var selected = ToolboxUtils.getSelectedStackOrEmpty(stack);
+    public int getEnchantmentLevel(@NonNull ItemStack stack, @NonNull Holder<Enchantment> enchantment) {
+        var selected = getSelectedStackOrEmpty(stack);
+        return selected.isEmpty() ? super.getEnchantmentLevel(stack, enchantment) : selected.getEnchantmentLevel(enchantment);
+    }
 
-        if (slot == null || selected.isEmpty() || !(entity instanceof Player player)) {
-            return super.mineBlock(stack, level, state, pos, entity);
+    @Override
+    @NonNull
+    public ItemEnchantments getAllEnchantments(@NonNull ItemStack stack, HolderLookup.@NonNull RegistryLookup<Enchantment> lookup) {
+        var selected = getSelectedStackOrEmpty(stack);
+        return selected.isEmpty() ? super.getAllEnchantments(stack, lookup) : selected.getAllEnchantments(lookup);
+    }
+
+    @Override
+    public boolean canPerformAction(@NonNull ItemStack stack,@NonNull ItemAbility action) {
+        var selected = getSelectedStackOrEmpty(stack);
+        return selected.isEmpty() ? super.canPerformAction(stack, action) : selected.canPerformAction(action);
+    }
+
+    @Override
+    public int getBarColor(@NonNull ItemStack stack) {
+        var selected = getSelectedStackOrEmpty(stack);
+        return selected.isEmpty() ? super.getBarColor(stack) : selected.getBarColor();
+    }
+
+    @Override
+    public int getBarWidth(@NonNull ItemStack stack) {
+        var selected = getSelectedStackOrEmpty(stack);
+        return selected.isEmpty() ? super.getBarWidth(stack) : selected.getBarWidth();
+    }
+
+    @Override
+    public boolean isBarVisible(@NonNull ItemStack stack) {
+        var selected = getSelectedStackOrEmpty(stack);
+        return !selected.isEmpty() && selected.isBarVisible();
+    }
+
+    @Override
+    public boolean hurtEnemy(@NonNull ItemStack stack, @NonNull LivingEntity target, @NonNull LivingEntity attacker) {
+        var tool = getSelectedStackOrEmpty(stack);
+        if (tool.isEmpty()) return super.hurtEnemy(stack, target, attacker);
+
+        int slot = getSelectedIndexOrSelf(stack);
+        var before = tool.copy();
+        boolean result = tool.getItem().hurtEnemy(tool, target, attacker);
+        saveChanged(stack, slot, before, tool, attacker);
+        return result;
+    }
+
+    @Override
+    public void postHurtEnemy(@NonNull ItemStack stack, @NonNull LivingEntity target, @NonNull LivingEntity attacker) {
+        var tool = getSelectedStackOrEmpty(stack);
+        if (tool.isEmpty()) {
+            super.postHurtEnemy(stack, target, attacker);
+            return;
         }
+        int slot = getSelectedIndexOrSelf(stack);
+        var before = tool.copy();
+        tool.getItem().postHurtEnemy(tool, target, attacker);
+        saveChanged(stack, slot, before, tool, attacker);
+    }
 
-        if (!level.isClientSide()) {
-            selected.mineBlock(level, state, pos, player);
-            ToolboxUtils.saveStackIntoToolbox(stack, selected, slot);
+    @Override
+    @NonNull
+    public InteractionResult interactLivingEntity(@NonNull ItemStack stack, @NonNull Player player, @NonNull LivingEntity target, @NonNull InteractionHand hand) {
+        var tool = getSelectedStackOrEmpty(stack);
+        if (tool.isEmpty()) return super.interactLivingEntity(stack, player, target, hand);
+
+        int slot = getSelectedIndexOrSelf(stack);
+        var before = tool.copy();
+        var result = tool.interactLivingEntity(player, target, hand);
+        saveChanged(stack, slot, before, tool, player);
+        return result;
+    }
+
+    @Override
+    public void inventoryTick(@NonNull ItemStack stack, @NonNull Level level, @NonNull Entity entity, int slot, boolean held) {
+        if (level.isClientSide()) return;
+
+        var contents = stack.get(DataComponents.CONTAINER);
+        if (contents == null) return;
+
+        List<ItemStack> items = null;
+
+        int index = getSelectedIndexOrSelf(stack);
+        int limit = Math.min(contents.getSlots(), ToolboxUtils.TOTAL_SLOTS);
+
+        for (int i = 0; i < limit; i++) {
+            var tool = contents.getStackInSlot(i);
+            if (tool.isEmpty() || !tool.is(MIPPTags.Items.TOOLBOX_TICKING) || tool.getItem() instanceof ToolboxItem) continue;
+
+            var before = tool.copy();
+            tool.inventoryTick(level, entity, slot, held && i == index);
+            if (!ItemStack.matches(before, tool)) {
+                if (items == null) items = contents.stream().collect(Collectors.toCollection(ArrayList::new));
+                items.set(i, tool);
+            }
         }
-        return false;
+        if (items != null) {
+            stack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(items));
+
+            if (index >= 0 && index < items.size() && items.get(index).isEmpty()) {
+                stack.remove(MIPPComponents.TOOLBOX_SELECTED_SLOT);
+            }
+
+            if (entity instanceof Player player) {
+                player.getInventory().setChanged();
+            }
+        }
     }
 
     @Override
-    public int getEnchantmentLevel(ItemStack stack, Holder<Enchantment> enchantment) {
-        var toolbox = ToolboxUtils.getSelectedStackOrEmpty(stack);
-        if (toolbox.isEmpty()) return super.getEnchantmentLevel(stack, enchantment);
-        return toolbox.getEnchantmentLevel(enchantment);
-    }
+    @NonNull
+    public ItemAttributeModifiers getDefaultAttributeModifiers(@NonNull ItemStack stack) {
+        var selected = getSelectedStackOrEmpty(stack);
+        if (selected.isEmpty()) return super.getDefaultAttributeModifiers(stack);
 
-    @Override
-    public ItemEnchantments getAllEnchantments(ItemStack stack, HolderLookup.RegistryLookup<Enchantment> lookup) {
-        var toolbox = ToolboxUtils.getSelectedStackOrEmpty(stack);
-        if (toolbox.isEmpty()) return super.getAllEnchantments(stack, lookup);
-        return toolbox.getAllEnchantments(lookup);
+        var modifiers = selected.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+        return modifiers.modifiers().isEmpty() ? selected.getItem().getDefaultAttributeModifiers(selected) : modifiers;
     }
 
     @Override
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
-        if (!slotChanged && oldStack.is(newStack.getItem())) {
-            var oldCopy = oldStack.copy();
-            var newCopy = newStack.copy();
+        return slotChanged || !oldStack.is(newStack.getItem()) || getSelectedIndexOrSelf(oldStack) != getSelectedIndexOrSelf(newStack);
+    }
 
-            oldCopy.remove(DataComponents.CONTAINER);
-            newCopy.remove(DataComponents.CONTAINER);
+    @Override
+    public boolean shouldCauseBlockBreakReset(ItemStack oldStack, ItemStack newStack) {
+        if (!newStack.is(this)) return super.shouldCauseBlockBreakReset(oldStack, newStack);
 
-            oldCopy.remove(MIPPComponents.TOOLBOX_PRIORITIES);
-            newCopy.remove(MIPPComponents.TOOLBOX_PRIORITIES);
+        if (getSelectedIndexOrSelf(oldStack) != getSelectedIndexOrSelf(newStack)) return true;
 
-            if (ItemStack.matches(oldCopy, newCopy)) {
-                return false;
-            }
-        }
+        var oldSelected = getSelectedStackOrEmpty(oldStack);
+        var newSelected = getSelectedStackOrEmpty(newStack);
+        if (oldSelected.isEmpty() || newSelected.isEmpty()) return oldSelected.isEmpty() != newSelected.isEmpty();
 
-        return super.shouldCauseReequipAnimation(oldStack, newStack, slotChanged);
+        return oldSelected.shouldCauseBlockBreakReset(newSelected);
+    }
+
+    @Override
+    public boolean isEnchantable(@NonNull ItemStack stack) {
+        return false;
+    }
+
+    @Override
+    public boolean isFoil(@NonNull ItemStack stack) {
+        return false;
+    }
+
+    @Override
+    public boolean isNotReplaceableByPickAction(@NonNull ItemStack stack, @NonNull Player player, int inventorySlot) {
+        return true;
     }
 }

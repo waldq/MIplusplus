@@ -4,10 +4,14 @@ import dev.waldq.mipp.MIPPComponents;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+
+import java.util.function.Supplier;
 
 public class ToolboxUtils {
     public static final int TOOL_SLOTS = 9;
@@ -59,6 +63,53 @@ public class ToolboxUtils {
         var handler = new ToolboxItemHandler(toolbox);
         handler.setStackInSlot(index, toSave);
         if (toSave.isEmpty() && toolbox.getOrDefault(MIPPComponents.TOOLBOX_SELECTED_SLOT, -1) == index) toolbox.remove(MIPPComponents.TOOLBOX_SELECTED_SLOT);
+    }
+
+    public static class Actions {
+        public static <T> T runWithSwappedHand(Player player, InteractionHand hand, Supplier<T> action) {
+            return run(player, hand, action, true);
+        }
+
+        public static <T> T runWithSwappedHandReadOnly(Player player, InteractionHand hand, Supplier<T> action) {
+            return run(player, hand, action, false);
+        }
+
+        private static <T> T run(Player player, InteractionHand hand, Supplier<T> action, boolean write) {
+            var inventory = player.getInventory();
+            boolean isMainHand = hand == InteractionHand.MAIN_HAND;
+
+            var stacks = isMainHand ? inventory.items : inventory.offhand;
+            var index = isMainHand ? inventory.selected : 0;
+
+            var toolbox = stacks.get(index);
+            var selected = getSelectedStackOrEmpty(toolbox);
+            if (selected.isEmpty()) return action.get();
+
+            int slot = toolbox.get(MIPPComponents.TOOLBOX_SELECTED_SLOT);
+            var before = write ? selected.copy() : ItemStack.EMPTY;
+            stacks.set(index, selected); // replace toolbox with selected item virtually
+
+            try {
+                return action.get();
+            } finally {
+                var after = stacks.set(index, toolbox); // place the toolbox back and update the used item
+                if (write && after != toolbox && !ItemStack.matches(before, after)) {
+                    var handler = new ToolboxItemHandler(toolbox);
+                    if (after.isEmpty() || (handler.isItemValid(slot, after)
+                            && after.getCount() <= Math.min(handler.getSlotLimit(slot), after.getMaxStackSize()))
+                    ) {
+                        saveStackIntoToolbox(toolbox, after, slot);
+                    } else {
+                        saveStackIntoToolbox(toolbox, ItemStack.EMPTY, slot);
+                        if (!player.level().isClientSide()) ItemHandlerHelper.giveItemToPlayer(player, after);
+                    }
+
+                    if (!player.level().isClientSide()) inventory.setChanged();
+                }
+            }
+        }
+
+        private Actions() {}
     }
 
     private ToolboxUtils() {}

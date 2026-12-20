@@ -4,6 +4,7 @@
   "plugin": "dev.waldq.mipp.mixin.MIPPMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "io.VajraMixin",
     "mi.CasingComponentMixin",
     "mi.CrafterComponentMixin",
     "mi.GeneratorMachineBlockEntityMixin",
@@ -15,13 +16,13 @@
     "mi.PipeNetworkNodeAccessor",
     "mi.UpgradeComponentMixin",
     "mui.ModularNetworkSideMixin",
-    "io.VajraMixin",
     "tesseract.AbstractModularCrafterComponentMixin",
     "vanilla.OreVeinifierMixin",
     "vanilla.ServerPlayerGameModeMixin"
   ],
   "client": [
-    "vanilla.ItemInHandRendererMixin"
+    "vanilla.ItemInHandRendererMixin",
+    "vanilla.MultiPlayerGameModeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

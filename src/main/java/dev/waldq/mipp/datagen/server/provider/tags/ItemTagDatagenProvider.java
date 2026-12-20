@@ -1,10 +1,12 @@
 package dev.waldq.mipp.datagen.server.provider.tags;
 
+import aztech.modern_industrialization.MIItem;
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPItems;
 import dev.waldq.mipp.MIPPTags;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.tags.TagKey;
@@ -14,6 +16,7 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
+import net.swedz.extended_industrialization.EIItems;
 import net.swedz.tesseract.neoforge.registry.holder.ItemHolder;
 
 import java.util.Comparator;
@@ -46,6 +49,10 @@ public final class ItemTagDatagenProvider extends ItemTagsProvider {
 		this.copy(MIPPTags.Blocks.CASINGS_BASE, MIPPTags.Items.CASINGS_BASE);
 		this.copy(MIPPTags.Blocks.CASINGS_PIPE, MIPPTags.Items.CASINGS_PIPE);
 		this.copy(MIPPTags.Blocks.CASINGS_SPECIAL, MIPPTags.Items.CASINGS_SPECIAL);
+
+		this.tag(MIPPTags.Items.TOOLBOX_TICKING)
+				.add(MIItem.STEAM_MINING_DRILL.asItem())
+				.addOptional(BuiltInRegistries.ITEM.getKey(EIItems.STEAM_CHAINSAW.get()));
 	}
 	
 	@Override

@@ -14,6 +14,10 @@ tasks.named('wrapper', Wrapper).configure {
     distributionType = Wrapper.DistributionType.BIN
 }
 
+tasks.named('jar', Jar) {
+    exclude "**/io/IOMixin.class"
+}
+
 version = mod_version
 group = mod_group_id
 
@@ -96,6 +100,7 @@ neoForge {
 
         data {
             data()
+            systemProperty 'mipp.datagen', 'true'
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
 

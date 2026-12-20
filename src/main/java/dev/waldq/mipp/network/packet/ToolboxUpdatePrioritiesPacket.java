@@ -20,13 +20,22 @@ public record ToolboxUpdatePrioritiesPacket(ToolboxPriorities priorities) implem
     @Override
     public void handle(PacketContext context) {
         context.assertServerbound();
-        changePriorities(context.getPlayer().getMainHandItem(), priorities);
-        changePriorities(context.getPlayer().getOffhandItem(), priorities);
+        var main = context.getPlayer().getMainHandItem();
+        var toolbox = main.getItem() instanceof ToolboxItem ? main : context.getPlayer().getOffhandItem();
+        changePriorities(toolbox, priorities);
     }
 
     private static void changePriorities(ItemStack stack, ToolboxPriorities priorities) {
         if (!stack.isEmpty() && stack.getItem() instanceof ToolboxItem) {
-            stack.set(MIPPComponents.TOOLBOX_PRIORITIES, priorities);
+            var previous = stack.get(MIPPComponents.TOOLBOX_PRIORITIES);
+            if (previous == null || previous.priorities() == null || previous.priorities().isEmpty()) {
+                stack.set(MIPPComponents.TOOLBOX_PRIORITIES, priorities);
+                return;
+            }
+            for (var type : previous.priorities().keySet()) {
+                previous.priorities().put(type, priorities.priorities().get(type));
+            }
+            stack.set(MIPPComponents.TOOLBOX_PRIORITIES, previous);
         }
     }
 }
