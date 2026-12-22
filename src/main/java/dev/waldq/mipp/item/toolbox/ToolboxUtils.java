@@ -29,7 +29,12 @@ public class ToolboxUtils {
 
         var target = TargetType.getTypeFor(level, hit);
         var pr = priorities.priorities().get(target);
-        if (pr == null || pr.isEmpty()) return ToolboxUtils.TOTAL_SLOTS;
+        if (pr == null || pr.isEmpty()) {
+            for (int i = 0; i < contents.getSlots(); i++) {
+                var stack = contents.getStackInSlot(i);
+                if (!stack.isEmpty()) return i;
+            }
+        }
 
 
         for (var resloc : pr) {
