@@ -19,7 +19,11 @@ public class ToolboxItemHandler extends ComponentItemHandler {
 
     @Override
     public boolean isItemValid(int slot, ItemStack stack) {
-        return stack.isEmpty() || (super.isItemValid(slot, stack) && (slot >= TOOL_SLOTS || stack.getMaxStackSize() == 1));
+        return stack.isEmpty()
+                || (
+                        super.isItemValid(slot, stack)
+                                && (slot >= TOOL_SLOTS || stack.getMaxStackSize() == 1)
+                                && !(stack.getItem() instanceof ToolboxItem));
     }
 
     @Override

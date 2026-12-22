@@ -32,8 +32,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = AbstractModularCrafterComponent.class, remap = false)
 public class AbstractModularCrafterComponentMixin {
-
-
     @Shadow
     protected Object activeRecipe;
     @Shadow

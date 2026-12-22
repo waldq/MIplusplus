@@ -1,35 +1,34 @@
-package dev.waldq.mipp.mixin.mi;
+package dev.waldq.mipp.mixin.mi.debugjournal;
 
-import aztech.modern_industrialization.api.energy.CableTier;
-import aztech.modern_industrialization.api.energy.CableTierHolder;
 import aztech.modern_industrialization.inventory.ConfigurableFluidStack;
 import aztech.modern_industrialization.inventory.ConfigurableItemStack;
-import aztech.modern_industrialization.machines.blockentities.multiblocks.GeneratorMultiblockBlockEntity;
-import aztech.modern_industrialization.machines.components.EnergyComponent;
+import aztech.modern_industrialization.machines.blockentities.GeneratorMachineBlockEntity;
 import aztech.modern_industrialization.machines.components.FluidItemConsumerComponent;
-import aztech.modern_industrialization.machines.multiblocks.HatchBlockEntity;
-import aztech.modern_industrialization.machines.multiblocks.ShapeMatcher;
+
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+
 import dev.waldq.mipp.item.debugjournal.GlobalJournal;
 import dev.waldq.mipp.item.debugjournal.JournalEntry;
 import dev.waldq.mipp.item.debugjournal.MachineState;
+
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
-import org.spongepowered.asm.mixin.*;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
 
-@Mixin(value = GeneratorMultiblockBlockEntity.class)
-public class GeneratorMultiblockBlockEntityMixin {
-    @Shadow
-    private boolean allowNormalOperation;
+@Mixin(value = GeneratorMachineBlockEntity.class, remap = false)
+public class GeneratorMachineBlockEntityMixin {
 
     @Unique
     private JournalEntry mipp$entry;
@@ -40,8 +39,6 @@ public class GeneratorMultiblockBlockEntityMixin {
     private long mipp$remainingCapacity;
     @Unique
     private long mipp$euProduced;
-    @Unique
-    private CableTier mipp$cableTier;
 
     @ModifyExpressionValue(
             method = "tick",
@@ -77,43 +74,12 @@ public class GeneratorMultiblockBlockEntityMixin {
     }
 
     @Inject(
-            method = "onRematch",
-            at = @At("HEAD"),
-            remap = false
-    )
-    private void mipp$resetCableTier(ShapeMatcher shapeMatcher, CallbackInfo ci) {
-        mipp$cableTier = null;
-    }
-
-    @WrapOperation(
-            method = "onRematch",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Laztech/modern_industrialization/machines/multiblocks/HatchBlockEntity;appendEnergyOutputs(Ljava/util/List;)V"
-            ),
-            remap = false
-    )
-    private void mipp$captureCableTier(
-            HatchBlockEntity instance,
-            List<EnergyComponent> list,
-            Operation<Void> original
-    ) {
-        int sizeBefore = list.size();
-        original.call(instance, list);
-        if (list.size() <= sizeBefore || !(instance instanceof CableTierHolder hatch)) return;
-        var tier = hatch.getCableTier();
-        if (mipp$cableTier == null || mipp$cableTier.compareTo(tier) < 0) {
-            mipp$cableTier = tier;
-        }
-    }
-
-    @Inject(
             method = "tick",
             at = @At("RETURN"),
             remap = false
     )
     private void mipp$processFlags(CallbackInfo ci) {
-        var machine = (GeneratorMultiblockBlockEntity) (Object) this;
+        var machine = (GeneratorMachineBlockEntity) (Object) this;
 
         var level = machine.getLevel();
         if (!(level instanceof ServerLevel serverLevel)) return;
@@ -137,7 +103,7 @@ public class GeneratorMultiblockBlockEntityMixin {
                 entry = new JournalEntry(
                         machine.placedBy.placerId,
                         block,
-                        mipp$cableTier,
+                        machine.getCableTier(),
                         currentTick
                 );
                 byPos.put(longpos, entry);
@@ -145,12 +111,8 @@ public class GeneratorMultiblockBlockEntityMixin {
             mipp$entry = entry;
         }
 
-        entry.setCableTier(mipp$cableTier);
-
         byte state;
-        if (!allowNormalOperation) {
-            state = MachineState.INVALID_SHAPE.byteOrdinal();
-        } else if (!mipp$redstoneAllowed) {
+        if (!mipp$redstoneAllowed) {
             state = MachineState.REDSTONE.byteOrdinal();
         } else if (mipp$remainingCapacity == 0) {
             state = MachineState.ENERGY_OUTPUT_FULL.byteOrdinal();
@@ -162,5 +124,4 @@ public class GeneratorMultiblockBlockEntityMixin {
 
         entry.update(false, null, state, currentTick);
     }
-
 }

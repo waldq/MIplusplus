@@ -1,4 +1,4 @@
-package dev.waldq.mipp.mixin.mi;
+package dev.waldq.mipp.mixin.mi.debugjournal;
 
 import aztech.modern_industrialization.api.energy.CableTierHolder;
 import aztech.modern_industrialization.machines.MachineBlockEntity;

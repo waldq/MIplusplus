@@ -59,6 +59,11 @@ public class ToolboxUtils {
         return contents.getStackInSlot(selected);
     }
 
+    public static ItemStack getSelectedStackOrSelf(ItemStack toolbox) {
+        var selected = getSelectedStackOrEmpty(toolbox);
+        return selected.isEmpty() ? toolbox : selected;
+    }
+
     public static void saveStackIntoToolbox(ItemStack toolbox, ItemStack toSave, int index) {
         if (!(toolbox.getItem() instanceof ToolboxItem)) return;
         var handler = new ToolboxItemHandler(toolbox);
@@ -90,8 +95,8 @@ public class ToolboxUtils {
             var before = write ? selected.copy() : ItemStack.EMPTY;
 
             var menu = player instanceof ServerPlayer serverPlayer ? serverPlayer.containerMenu : null;
-            boolean paused = menu != null && !menu.suppressRemoteUpdates;
-            if (paused) menu.suppressRemoteUpdates();
+            boolean pausedHere = menu != null && !menu.suppressRemoteUpdates;
+            if (pausedHere) menu.suppressRemoteUpdates();
 
             try {
                 stacks.set(index, selected); // replace toolbox with selected item virtually
@@ -115,7 +120,7 @@ public class ToolboxUtils {
                     }
                 }
             } finally {
-                if (paused) menu.resumeRemoteUpdates();
+                if (pausedHere) menu.resumeRemoteUpdates();
             }
         }
 

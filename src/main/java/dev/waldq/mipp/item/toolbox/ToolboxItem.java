@@ -3,15 +3,9 @@ package dev.waldq.mipp.item.toolbox;
 import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.MIPPTags;
 
-import dev.waldq.mipp.item.toolbox.gui.ToolboxMenu;
-import dev.waldq.mipp.item.toolbox.gui.screens.ToolboxPriorityScreen;
-import dev.waldq.mipp.item.toolbox.gui.screens.ToolboxWheelScreen;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -53,13 +47,13 @@ public class ToolboxItem extends Item {
     }
 
     @Override
-    public float getDestroySpeed(ItemStack stack, BlockState state) {
+    public float getDestroySpeed(@NonNull ItemStack stack, @NonNull BlockState state) {
         var selected = getSelectedStackOrEmpty(stack);
         return selected.isEmpty() ? super.getDestroySpeed(stack, state) : selected.getDestroySpeed(state);
     }
 
     @Override
-    public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
+    public boolean isCorrectToolForDrops(@NonNull ItemStack stack, @NonNull BlockState state) {
         var selected = getSelectedStackOrEmpty(stack);
         return selected.isEmpty() ? super.isCorrectToolForDrops(stack, state) : selected.isCorrectToolForDrops(state);
     }
@@ -75,6 +69,12 @@ public class ToolboxItem extends Item {
     public ItemEnchantments getAllEnchantments(@NonNull ItemStack stack, HolderLookup.@NonNull RegistryLookup<Enchantment> lookup) {
         var selected = getSelectedStackOrEmpty(stack);
         return selected.isEmpty() ? super.getAllEnchantments(stack, lookup) : selected.getAllEnchantments(lookup);
+    }
+
+    @Override
+    public boolean canDisableShield(@NonNull ItemStack stack, @NonNull ItemStack shield, @NonNull LivingEntity entity, @NonNull LivingEntity attacker) {
+        var selected = getSelectedStackOrEmpty(stack);
+        return selected.isEmpty() ? super.canDisableShield(stack, shield, entity, attacker) : selected.canDisableShield(shield, entity, attacker);
     }
 
     @Override
@@ -186,12 +186,12 @@ public class ToolboxItem extends Item {
     }
 
     @Override
-    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+    public boolean shouldCauseReequipAnimation(@NonNull ItemStack oldStack, @NonNull ItemStack newStack, boolean slotChanged) {
         return slotChanged || !oldStack.is(newStack.getItem()) || getSelectedIndexOrSelf(oldStack) != getSelectedIndexOrSelf(newStack);
     }
 
     @Override
-    public boolean shouldCauseBlockBreakReset(ItemStack oldStack, ItemStack newStack) {
+    public boolean shouldCauseBlockBreakReset(@NonNull ItemStack oldStack, ItemStack newStack) {
         if (!newStack.is(this)) return super.shouldCauseBlockBreakReset(oldStack, newStack);
 
         if (getSelectedIndexOrSelf(oldStack) != getSelectedIndexOrSelf(newStack)) return true;

@@ -77,7 +77,7 @@ public class ToolboxPriorityScreen extends Screen {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
 
-        graphics.drawString(this.font, this.title, left + 8, top + 6, 0xff404040);
+        graphics.drawString(this.font, this.title, left + 8, top + 6, 0xff404040, false);
 
         for (int i = 0; i < TargetType.VALUES.length; i++) {
             var slotY = slotY(i);

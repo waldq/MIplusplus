@@ -22,7 +22,6 @@ public class ItemInHandRendererMixin {
     )
     private ItemStack mipp$renderSelectedTool(ItemStack stack) {
         if (!(stack.getItem() instanceof ToolboxItem)) return stack;
-        var selected = ToolboxUtils.getSelectedStackOrEmpty(stack);
-        return selected.isEmpty() ? stack : selected;
+        return ToolboxUtils.getSelectedStackOrSelf(stack);
     }
 }

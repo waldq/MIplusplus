@@ -13,6 +13,7 @@ public class MIPPMixinPlugin extends SimpleConditionalMixinPlugin {
     private static final Map<String, String> MODS = new HashMap<>();
 
     static {
+        MODS.put("ei.", "extended_industrialization");
         MODS.put("io.", "industrialization_overdrive");
     }
 

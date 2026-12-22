@@ -1,8 +1,7 @@
-package dev.waldq.mipp.mixin.mi;
+package dev.waldq.mipp.mixin.mi.debugjournal;
 
-import aztech.modern_industrialization.api.energy.CableTier;
 import aztech.modern_industrialization.machines.MachineBlockEntity;
-import aztech.modern_industrialization.machines.components.CasingComponent;
+import aztech.modern_industrialization.machines.components.UpgradeComponent;
 
 import dev.waldq.mipp.item.debugjournal.GlobalJournal;
 
@@ -19,13 +18,13 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(value = CasingComponent.class, remap = false)
-public class CasingComponentMixin {
+@Mixin(value = UpgradeComponent.class, remap = false)
+public class UpgradeComponentMixin {
     @Shadow
-    private CableTier currentTier;
+    private ItemStack itemStack;
 
     @Unique
-    private void mipp$captureCasingChanged(MachineBlockEntity be) {
+    private void mipp$captureUpgradeChanged(MachineBlockEntity be) {
         var level = be.getLevel();
         if (level == null || level.isClientSide()) return;
 
@@ -35,7 +34,8 @@ public class CasingComponentMixin {
         var entry = byPos.get(be.getBlockPos().asLong());
         if (entry == null || !entry.isValid) return;
 
-        entry.setCableTier(currentTier);
+        entry.setUpgrade(itemStack.getItem());
+        entry.setUpgradeCount(itemStack.getCount());
     }
 
     @Inject(
@@ -43,26 +43,22 @@ public class CasingComponentMixin {
             at = @At("RETURN"),
             remap = false
     )
-    private void mipp$onCasingChanged(
+    private void mipp$onUpgradesChanged(
             MachineBlockEntity be,
             Player player,
             InteractionHand hand,
             CallbackInfoReturnable<ItemInteractionResult> cir
     ) {
         if (!cir.getReturnValue().consumesAction()) return;
-        mipp$captureCasingChanged(be);
+        mipp$captureUpgradeChanged(be);
     }
 
     @Inject(
-            method = "setCasingServer",
+            method = "setStackServer",
             at = @At("RETURN"),
             remap = false
     )
-    private void mipp$onCasingChanged(
-            MachineBlockEntity be,
-            ItemStack casing,
-            CallbackInfo ci
-    ) {
-        mipp$captureCasingChanged(be);
+    private void mipp$onUpgradeChanged(MachineBlockEntity be, ItemStack stack, CallbackInfo ci) {
+        mipp$captureUpgradeChanged(be);
     }
 }
