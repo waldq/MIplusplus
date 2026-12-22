@@ -2,9 +2,15 @@ package dev.waldq.mipp.mixin.ei;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
+
+import dev.waldq.mipp.item.toolbox.ToolboxItemHandler;
+
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+
+import net.neoforged.neoforge.items.ItemHandlerCopySlot;
 import net.swedz.extended_industrialization.item.ElectricToolItem;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -22,7 +28,9 @@ public class ElectricToolItemMixin {
             @Local(name = "stack") ItemStack stack,
             @Local(name = "slot") Slot slot
     ) {
-        if (original) slot.set(stack);
+        if (original
+                && slot instanceof ItemHandlerCopySlot copySlot
+                && copySlot.getItemHandler() instanceof ToolboxItemHandler) slot.set(stack);
         return original;
     }
 }

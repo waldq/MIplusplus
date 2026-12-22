@@ -4,6 +4,7 @@ import dev.waldq.mipp.MIPPComponents;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -12,6 +13,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 public class ToolboxUtils {
@@ -20,32 +22,31 @@ public class ToolboxUtils {
     public static final int TOTAL_SLOTS_HALF = TOTAL_SLOTS / 2;
 
     public static int getPrioritySlotOrSelf(ItemStack toolbox, Level level, BlockHitResult hit) {
-        if (!(toolbox.has(DataComponents.CONTAINER) && toolbox.getItem() instanceof ToolboxItem)) return ToolboxUtils.TOTAL_SLOTS;
-        var priorities = toolbox.get(MIPPComponents.TOOLBOX_PRIORITIES);
-        if (priorities == null || priorities.priorities() == null || priorities.priorities().isEmpty()) return ToolboxUtils.TOTAL_SLOTS;
+        if (!(toolbox.has(DataComponents.CONTAINER) && toolbox.getItem() instanceof ToolboxItem)) return TOTAL_SLOTS;
 
         var contents = toolbox.get(DataComponents.CONTAINER);
-        if (contents == null || contents.getSlots() == 0) return ToolboxUtils.TOTAL_SLOTS;
+        if (contents == null || contents.getSlots() == 0) return TOTAL_SLOTS;
+        int limit = Math.min(contents.getSlots(), TOOL_SLOTS);
 
-        var target = TargetType.getTypeFor(level, hit);
-        var pr = priorities.priorities().get(target);
-        if (pr == null || pr.isEmpty()) {
-            for (int i = 0; i < contents.getSlots(); i++) {
-                var stack = contents.getStackInSlot(i);
-                if (!stack.isEmpty()) return i;
-            }
-        }
-
+        var priorities = toolbox.get(MIPPComponents.TOOLBOX_PRIORITIES);
+        var pr = priorities == null || priorities.priorities() == null
+                ? List.<ResourceLocation>of()
+                : priorities.priorities().getOrDefault(TargetType.getTypeFor(level, hit), List.of());
 
         for (var resloc : pr) {
-            for (int i = 0; i < contents.getSlots(); i++) {
+            for (int i = 0; i < limit; i++) {
                 var stack = contents.getStackInSlot(i);
                 if (!stack.isEmpty() && resloc.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()))) {
                     return i;
                 }
             }
         }
-        return ToolboxUtils.TOTAL_SLOTS;
+
+        for (int i = 0; i < limit; i++) {
+            if (!contents.getStackInSlot(i).isEmpty()) return i;
+        }
+
+        return TOTAL_SLOTS;
     }
 
     public static ItemStack getHeldToolboxOrEmpty(Player player) {
