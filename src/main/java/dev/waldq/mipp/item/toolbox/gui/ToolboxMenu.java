@@ -4,18 +4,20 @@ import dev.waldq.mipp.MIPPItems;
 import dev.waldq.mipp.MIPPMenuTypes;
 import dev.waldq.mipp.item.toolbox.ToolboxItemHandler;
 import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+
 import net.neoforged.neoforge.items.ItemHandlerCopySlot;
 import net.swedz.tesseract.neoforge.helper.gui.PlayerInventoryContainerMenu;
 
 public class ToolboxMenu extends PlayerInventoryContainerMenu {
     private final ItemStack toolbox;
-    private final int toolboxSlotIndex;
+    public final int toolboxSlotIndex;
 
     public ToolboxMenu(int containerId, Inventory playerInventory, ItemStack toolbox, int toolboxSlotIndex) {
         super(MIPPMenuTypes.TOOLBOX_MENU.get(), containerId);

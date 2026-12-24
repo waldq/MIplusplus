@@ -2,6 +2,8 @@ package dev.waldq.mipp.item.toolbox.gui.screens;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
+import dev.waldq.mipp.MIPPComponents;
+import dev.waldq.mipp.item.toolbox.ToolboxItem;
 import dev.waldq.mipp.item.toolbox.ToolboxUtils;
 import dev.waldq.mipp.network.packet.toolbox.ToolboxSelectPacket;
 
@@ -20,7 +22,7 @@ import java.util.List;
 
 public class ToolboxWheelScreen extends Screen {
     private static final ResourceLocation PANEL = ResourceLocation.withDefaultNamespace("recipe_book/overlay_recipe");
-    private static final int SIZE = 214;
+    static final int SIZE = 210;
 
     private static final float STEP = Mth.TWO_PI / (ToolboxUtils.TOTAL_SLOTS_HALF + 1);
     private static final float GAP = 2;
@@ -31,24 +33,29 @@ public class ToolboxWheelScreen extends Screen {
     private static final float INNER_MIDDLE_RADIUS = OUTER_MIDDLE_RADIUS - 2;
     private static final float INNER_RADIUS = INNER_MIDDLE_RADIUS - 30;
 
-    private static final int BG_COLOR = 0x601f1f1f;
+    private static final int BORDER_INSET = 1;
+    private static final int BEVEL_INSET = BORDER_INSET + 2;
+
     private static final int SECTOR_COLOR = 0xffc6c6c6;
-    private static final int HOVERED_COLOR = 0xffc6c6c6;
     private static final int DARK = 0xff555555;
     private static final int LIGHT = 0xffffffff;
 
     private final ItemStack toolbox;
     private final List<ItemStack> stacks;
+
     private int centerX;
     private int centerY;
     private int left;
     private int top;
 
+    private int tabLeft;
+    private int tabTop;
+
 
     public ToolboxWheelScreen(ItemStack toolbox) {
         super(toolbox.getHoverName());
 
-        if (toolbox.get(DataComponents.CONTAINER) == null) throw new IllegalStateException("Opened toolbox wheel without a toolbox");
+        if (!(toolbox.getItem() instanceof ToolboxItem) || toolbox.get(DataComponents.CONTAINER) == null) throw new IllegalStateException("Opened toolbox wheel without a toolbox");
         var contents = toolbox.get(DataComponents.CONTAINER);
         this.toolbox = toolbox;
         var slots = NonNullList.withSize(ToolboxUtils.TOTAL_SLOTS, ItemStack.EMPTY);
@@ -58,10 +65,13 @@ public class ToolboxWheelScreen extends Screen {
 
     @Override
     protected void init() {
-        centerX = width / 2;
-        centerY = height / 2;
         left = (width - SIZE) / 2;
-        top = (height - SIZE) / 2;
+        top = (height - SIZE - 26) / 2 + 26;
+        centerX = left + SIZE / 2;
+        centerY = top + SIZE / 2;
+
+        tabLeft = (width - 80) / 2;
+        tabTop = top - 28;
     }
 
     @Override
@@ -69,13 +79,18 @@ public class ToolboxWheelScreen extends Screen {
         super.render(graphics, mouseX, mouseY, partialTick);
 
         int hovered = getHoveredSlotAt(mouseX, mouseY);
+        int current = getSelectedIndexOrSelf();
         var pose = graphics.pose();
         var buf = graphics.bufferSource().getBuffer(RenderType.gui());
 
+        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.WHEEL, true, tabTop, tabLeft);
         graphics.blitSprite(PANEL, left, top, SIZE, SIZE);
+        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.WHEEL, false, tabTop, tabLeft);
+
+        buf = graphics.bufferSource().getBuffer(RenderType.gui());
 
         for (int i = 0; i <= ToolboxUtils.TOTAL_SLOTS; i++) {
-            if (i != hovered) renderSector(buf, pose.last().pose(), i, false);
+            if (i != hovered) renderSector(buf, pose.last().pose(), i, i == current, false);
         }
         graphics.flush();
 
@@ -92,7 +107,7 @@ public class ToolboxWheelScreen extends Screen {
         pose.translate(0, 0, 220);
         buf = graphics.bufferSource().getBuffer(RenderType.gui());
 
-        renderSector(buf, pose.last().pose(), hovered, !stack.isEmpty());
+        renderSector(buf, pose.last().pose(), hovered, hovered == current, !stack.isEmpty());
         graphics.flush();
 
         if (!stack.isEmpty()) renderItem(graphics, stack, hovered, true);
@@ -102,7 +117,7 @@ public class ToolboxWheelScreen extends Screen {
 
     }
 
-    private void renderSector(VertexConsumer buf, Matrix4f pose, int index, boolean hovered) {
+    private void renderSector(VertexConsumer buf, Matrix4f pose, int index, boolean indented, boolean hovered) {
         int pos = index == ToolboxUtils.TOTAL_SLOTS ? 0 : index % ToolboxUtils.TOTAL_SLOTS_HALF + 1;
         float mid = -Mth.HALF_PI + pos * STEP;
         float a0 = mid - STEP / 2;
@@ -120,10 +135,9 @@ public class ToolboxWheelScreen extends Screen {
                 : (innerCircle ? INNER_MIDDLE_RADIUS : OUTER_RADIUS)
         );
 
-        int color = hovered ? HOVERED_COLOR : SECTOR_COLOR;
-        renderAbstractSector(buf, pose, inner, outer, a0, a1, 0f, 0xFF000000, hovered);
-        renderBevel(buf, pose, inner, outer, a0, a1, hovered);
-        renderAbstractSector(buf, pose, inner, outer, a0, a1, 3f, color, hovered);
+        renderAbstractSector(buf, pose, inner, outer, a0, a1, 0f, 0xFF000000, indented);
+        renderBevel(buf, pose, inner, outer, a0, a1, indented);
+        renderAbstractSector(buf, pose, inner, outer, a0, a1, BEVEL_INSET, SECTOR_COLOR, indented);
     }
 
     private ItemStack stackForSector(int index) {
@@ -154,6 +168,8 @@ public class ToolboxWheelScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (ToolboxScreenTypes.WHEEL.mouseClicked(mouseX, mouseY, button, tabLeft, tabTop, toolbox)) return true;
+
         if (button == 0) {
             var hovered = getHoveredSlotAt(mouseX, mouseY);
             if (hovered >= 0 && (hovered == ToolboxUtils.TOTAL_SLOTS || !stacks.get(hovered).isEmpty())) {
@@ -184,16 +200,13 @@ public class ToolboxWheelScreen extends Screen {
         return dist <= OUTER_MIDDLE_RADIUS * OUTER_MIDDLE_RADIUS ? hovered : hovered + 9;
     }
 
-    private void renderBackgroundCircle(VertexConsumer buf, Matrix4f pose, float r, int argb) {
-        int segments = SEGMENTS * (ToolboxUtils.TOTAL_SLOTS_HALF + 1);
-        float incr = Mth.TWO_PI / segments;
+    private int getSelectedIndexOrSelf() {
+        var selected = toolbox.get(MIPPComponents.TOOLBOX_SELECTED_SLOT);
+        return selected == null ? ToolboxUtils.TOTAL_SLOTS : selected;
+    }
 
-        for (int s = 0; s < segments; s += 2) {
-            vertex(buf, pose, 0, 0, argb);
-            vertex(buf, pose, r, (s + 2) * incr, argb);
-            vertex(buf, pose, r, (s + 1) * incr, argb);
-            vertex(buf, pose, r, s * incr, argb);
-        }
+    private float angle(float a0, float a1, float d, int s) {
+        return Mth.lerp((float) s / SEGMENTS, a0 + d, a1 - d);
     }
 
     private void renderAbstractSector(
@@ -211,18 +224,12 @@ public class ToolboxWheelScreen extends Screen {
 
         float d0 = (float) Math.asin(sideInset / r0);
         float d1 = (float) Math.asin(sideInset / r1);
-        float step = (a1 - a0) / SEGMENTS;
 
         for (int s = 0; s < SEGMENTS; s++) {
-            boolean first = s == 0;
-            boolean last = s == SEGMENTS - 1;
-            float b0 = a0 + s * step;
-            float b1 = a0 + (s + 1) * step;
-
-            vertex(buf, pose, r0, b0 + (first ? d0 : 0f), argb);
-            vertex(buf, pose, r0, b1 - (last  ? d0 : 0f), argb);
-            vertex(buf, pose, r1, b1 - (last  ? d1 : 0f), argb);
-            vertex(buf, pose, r1, b0 + (first ? d1 : 0f), argb);
+            vertex(buf, pose, r0, angle(a0, a1, d0, s), hovered && inset == BEVEL_INSET ? argb - 0x00222222 : argb);
+            vertex(buf, pose, r0, angle(a0, a1, d0, s + 1), hovered && inset == BEVEL_INSET ? argb - 0x00222222 : argb);
+            vertex(buf, pose, r1, angle(a0, a1, d1, s + 1), hovered && inset == BEVEL_INSET ? argb - 0x00222222 : argb);
+            vertex(buf, pose, r1, angle(a0, a1, d1, s), hovered && inset == BEVEL_INSET ? argb - 0x00222222 : argb);
         }
     }
 
@@ -231,19 +238,19 @@ public class ToolboxWheelScreen extends Screen {
             Matrix4f pose,
             float r0, float r1,
             float a0, float a1,
-            boolean hovered
+            boolean indented
     ) {
         float sideInset = GAP / 2;
 
-        float ar0 = r0 + 1;
-        float ar1 = r1 - 1;
-        float br0 = r0 + 3;
-        float br1 = r1 - 3;
+        float ar0 = r0 + BORDER_INSET;
+        float ar1 = r1 - BORDER_INSET;
+        float br0 = r0 + BEVEL_INSET;
+        float br1 = r1 - BEVEL_INSET;
 
-        float ai0 = (float) Math.asin((sideInset + 1) / ar0);
-        float ai1 = (float) Math.asin((sideInset + 1) / ar1);
-        float bi0 = (float) Math.asin((sideInset + 3) / br0);
-        float bi1 = (float) Math.asin((sideInset + 3) / br1);
+        float ai0 = (float) Math.asin((sideInset + BORDER_INSET) / ar0);
+        float ai1 = (float) Math.asin((sideInset + BORDER_INSET) / ar1);
+        float bi0 = (float) Math.asin((sideInset + BEVEL_INSET) / br0);
+        float bi1 = (float) Math.asin((sideInset + BEVEL_INSET) / br1);
 
         float mid = (a0 + a1) / 2;
         float cos = Mth.cos(mid);
@@ -252,30 +259,23 @@ public class ToolboxWheelScreen extends Screen {
         boolean innerLit = cos + sin > 0;
         boolean side0Lit = cos - sin > 0;
 
-        int innerColor = innerLit ? LIGHT : DARK;
-        int outerColor = innerLit ? DARK : LIGHT;
-        int side0Color = side0Lit ? LIGHT : DARK;
-        int side1Color = side0Lit ? DARK : LIGHT;
-
-        float step = (a1 - a0) / SEGMENTS;
+        int innerColor = innerLit != indented ? LIGHT : DARK;
+        int outerColor = innerLit != indented ? DARK : LIGHT;
+        int side0Color = side0Lit != indented ? LIGHT : DARK;
+        int side1Color = side0Lit != indented ? DARK : LIGHT;
 
         for (int s = 0; s < SEGMENTS; s++) {
-            boolean first = s == 0;
-            boolean last = s == SEGMENTS - 1;
-            float b0 = a0 + s * step;
-            float b1 = a0 + (s + 1) * step;
-
             // inner bevel
-            vertex(buf, pose, ar0, b0 + (first ? ai0 : 0f), innerColor);
-            vertex(buf, pose, ar0, b1 - (last  ? ai0 : 0f), innerColor);
-            vertex(buf, pose, br0, b1 - (last  ? bi0 : 0f), innerColor);
-            vertex(buf, pose, br0, b0 + (first ? bi0 : 0f), innerColor);
+            vertex(buf, pose, ar0, angle(a0, a1, ai0, s), innerColor);
+            vertex(buf, pose, ar0, angle(a0, a1, ai0, s + 1), innerColor);
+            vertex(buf, pose, br0, angle(a0, a1, bi0, s + 1), innerColor);
+            vertex(buf, pose, br0, angle(a0, a1, bi0, s), innerColor);
 
             //outer bevel
-            vertex(buf, pose, br1, b0 + (first ? bi1 : 0f), outerColor);
-            vertex(buf, pose, br1, b1 - (last  ? bi1 : 0f), outerColor);
-            vertex(buf, pose, ar1, b1 - (last  ? ai1 : 0f), outerColor);
-            vertex(buf, pose, ar1, b0 + (first ? ai1 : 0f), outerColor);
+            vertex(buf, pose, br1, angle(a0, a1, bi1, s), outerColor);
+            vertex(buf, pose, br1, angle(a0, a1, bi1, s + 1), outerColor);
+            vertex(buf, pose, ar1, angle(a0, a1, ai1, s + 1), outerColor);
+            vertex(buf, pose, ar1, angle(a0, a1, ai1, s), outerColor);
         }
 
         // side 0 bevel

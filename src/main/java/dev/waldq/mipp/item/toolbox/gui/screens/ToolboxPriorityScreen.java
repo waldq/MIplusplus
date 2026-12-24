@@ -21,8 +21,12 @@ public class ToolboxPriorityScreen extends Screen {
     private static final ResourceLocation SLOT_ATLAS = MI.id("textures/gui/container/slot_atlas.png");
     private static final ResourceLocation PANEL = ResourceLocation.withDefaultNamespace("recipe_book/overlay_recipe");
 
+    private ItemStack toolbox;
+
     private int left;
     private int top;
+    private int tabLeft;
+    private int tabTop;
 
     private int dragRow = -1;
     private int dragFrom = -1;
@@ -35,6 +39,8 @@ public class ToolboxPriorityScreen extends Screen {
 
     public ToolboxPriorityScreen(ItemStack toolbox) {
         super(toolbox.getHoverName());
+
+        this.toolbox = toolbox;
 
         if (toolbox.get(DataComponents.CONTAINER) == null) throw new IllegalStateException("Opened toolbox priority screen without a toolbox");
         var contents = toolbox.get(DataComponents.CONTAINER);
@@ -70,7 +76,10 @@ public class ToolboxPriorityScreen extends Screen {
     @Override
     protected void init() {
         left = (width - 176) / 2;
-        top = (height - 152) / 2;
+        top = (height - ToolboxWheelScreen.SIZE - 26) / 2 + 26;
+
+        tabLeft = (width - 80) / 2;
+        tabTop = top - 28;
     }
 
     @Override
@@ -113,11 +122,15 @@ public class ToolboxPriorityScreen extends Screen {
     @Override
     public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.renderBackground(graphics, mouseX, mouseY, partialTick);
+        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.PRIORITIES, true, tabTop, tabLeft);
         graphics.blitSprite(PANEL, left, top, 176, 152);
+        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.PRIORITIES, false, tabTop, tabLeft);
     }
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (ToolboxScreenTypes.PRIORITIES.mouseClicked(mouseX, mouseY, button, tabLeft, tabTop, toolbox)) return true;
+
         if (button == 0 && mouseX >= slotX(0)) {
             int col = (int) ((mouseX - slotX(0)) / 18);
             for (int i = 0; i < TargetType.VALUES.length; i++) {
