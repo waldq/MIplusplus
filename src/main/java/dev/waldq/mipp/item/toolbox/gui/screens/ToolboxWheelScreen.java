@@ -10,6 +10,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
@@ -18,24 +19,30 @@ import org.joml.Matrix4f;
 import java.util.List;
 
 public class ToolboxWheelScreen extends Screen {
+    private static final ResourceLocation PANEL = ResourceLocation.withDefaultNamespace("recipe_book/overlay_recipe");
+    private static final int SIZE = 214;
+
     private static final float STEP = Mth.TWO_PI / (ToolboxUtils.TOTAL_SLOTS_HALF + 1);
-    private static final float GROW = 1;
     private static final float GAP = 2;
     private static final int SEGMENTS = 6;
 
-    private static final float INNER_RADIUS = 38;
-    private static final float INNER_MIDDLE_RADIUS = 68;
-    private static final float OUTER_MIDDLE_RADIUS = 70;
-    private static final float OUTER_RADIUS = 100;
+    private static final float OUTER_RADIUS = SIZE / 2f - 7;
+    private static final float OUTER_MIDDLE_RADIUS = OUTER_RADIUS - 30;
+    private static final float INNER_MIDDLE_RADIUS = OUTER_MIDDLE_RADIUS - 2;
+    private static final float INNER_RADIUS = INNER_MIDDLE_RADIUS - 30;
 
     private static final int BG_COLOR = 0x601f1f1f;
-    private static final int SECTOR_COLOR = 0xff444444;
-    private static final int HOVERED_COLOR = 0xffaaaaaa;
+    private static final int SECTOR_COLOR = 0xffc6c6c6;
+    private static final int HOVERED_COLOR = 0xffc6c6c6;
+    private static final int DARK = 0xff555555;
+    private static final int LIGHT = 0xffffffff;
 
     private final ItemStack toolbox;
     private final List<ItemStack> stacks;
     private int centerX;
     private int centerY;
+    private int left;
+    private int top;
 
 
     public ToolboxWheelScreen(ItemStack toolbox) {
@@ -53,6 +60,8 @@ public class ToolboxWheelScreen extends Screen {
     protected void init() {
         centerX = width / 2;
         centerY = height / 2;
+        left = (width - SIZE) / 2;
+        top = (height - SIZE) / 2;
     }
 
     @Override
@@ -63,7 +72,8 @@ public class ToolboxWheelScreen extends Screen {
         var pose = graphics.pose();
         var buf = graphics.bufferSource().getBuffer(RenderType.gui());
 
-        renderBackgroundCircle(buf, pose.last().pose(), OUTER_RADIUS + 20, BG_COLOR);
+        graphics.blitSprite(PANEL, left, top, SIZE, SIZE);
+
         for (int i = 0; i <= ToolboxUtils.TOTAL_SLOTS; i++) {
             if (i != hovered) renderSector(buf, pose.last().pose(), i, false);
         }
@@ -104,17 +114,15 @@ public class ToolboxWheelScreen extends Screen {
         float inner = (isToolboxSector
                 ? INNER_RADIUS
                 : (innerCircle ? INNER_RADIUS : OUTER_MIDDLE_RADIUS)
-        )
-                - (hovered ? GROW : 0);
+        );
         float outer = (isToolboxSector
                 ? OUTER_RADIUS
                 : (innerCircle ? INNER_MIDDLE_RADIUS : OUTER_RADIUS)
-        )
-                + (hovered ? GROW : 0);
+        );
 
         int color = hovered ? HOVERED_COLOR : SECTOR_COLOR;
         renderAbstractSector(buf, pose, inner, outer, a0, a1, 0f, 0xFF000000, hovered);
-        renderAbstractSector(buf, pose, inner, outer, a0, a1, 1f, 0xFFEEEEEE, hovered);
+        renderBevel(buf, pose, inner, outer, a0, a1, hovered);
         renderAbstractSector(buf, pose, inner, outer, a0, a1, 3f, color, hovered);
     }
 
@@ -176,6 +184,18 @@ public class ToolboxWheelScreen extends Screen {
         return dist <= OUTER_MIDDLE_RADIUS * OUTER_MIDDLE_RADIUS ? hovered : hovered + 9;
     }
 
+    private void renderBackgroundCircle(VertexConsumer buf, Matrix4f pose, float r, int argb) {
+        int segments = SEGMENTS * (ToolboxUtils.TOTAL_SLOTS_HALF + 1);
+        float incr = Mth.TWO_PI / segments;
+
+        for (int s = 0; s < segments; s += 2) {
+            vertex(buf, pose, 0, 0, argb);
+            vertex(buf, pose, r, (s + 2) * incr, argb);
+            vertex(buf, pose, r, (s + 1) * incr, argb);
+            vertex(buf, pose, r, s * incr, argb);
+        }
+    }
+
     private void renderAbstractSector(
             VertexConsumer buf,
             Matrix4f pose,
@@ -187,7 +207,7 @@ public class ToolboxWheelScreen extends Screen {
     ) {
         r0 += inset;
         r1 -= inset;
-        float sideInset = GAP / 2 - (hovered ? GROW : 0) + inset;
+        float sideInset = GAP / 2 + inset;
 
         float d0 = (float) Math.asin(sideInset / r0);
         float d1 = (float) Math.asin(sideInset / r1);
@@ -196,7 +216,6 @@ public class ToolboxWheelScreen extends Screen {
         for (int s = 0; s < SEGMENTS; s++) {
             boolean first = s == 0;
             boolean last = s == SEGMENTS - 1;
-
             float b0 = a0 + s * step;
             float b1 = a0 + (s + 1) * step;
 
@@ -207,16 +226,70 @@ public class ToolboxWheelScreen extends Screen {
         }
     }
 
-    private void renderBackgroundCircle(VertexConsumer buf, Matrix4f pose, float r, int argb) {
-        int segments = SEGMENTS * (ToolboxUtils.TOTAL_SLOTS_HALF + 1);
-        float incr = Mth.TWO_PI / segments;
+    private void renderBevel(
+            VertexConsumer buf,
+            Matrix4f pose,
+            float r0, float r1,
+            float a0, float a1,
+            boolean hovered
+    ) {
+        float sideInset = GAP / 2;
 
-        for (int s = 0; s < segments; s += 2) {
-            vertex(buf, pose, 0, 0, argb);
-            vertex(buf, pose, r, (s + 2) * incr, argb);
-            vertex(buf, pose, r, (s + 1) * incr, argb);
-            vertex(buf, pose, r, s * incr, argb);
+        float ar0 = r0 + 1;
+        float ar1 = r1 - 1;
+        float br0 = r0 + 3;
+        float br1 = r1 - 3;
+
+        float ai0 = (float) Math.asin((sideInset + 1) / ar0);
+        float ai1 = (float) Math.asin((sideInset + 1) / ar1);
+        float bi0 = (float) Math.asin((sideInset + 3) / br0);
+        float bi1 = (float) Math.asin((sideInset + 3) / br1);
+
+        float mid = (a0 + a1) / 2;
+        float cos = Mth.cos(mid);
+        float sin = Mth.sin(mid);
+
+        boolean innerLit = cos + sin > 0;
+        boolean side0Lit = cos - sin > 0;
+
+        int innerColor = innerLit ? LIGHT : DARK;
+        int outerColor = innerLit ? DARK : LIGHT;
+        int side0Color = side0Lit ? LIGHT : DARK;
+        int side1Color = side0Lit ? DARK : LIGHT;
+
+        float step = (a1 - a0) / SEGMENTS;
+
+        for (int s = 0; s < SEGMENTS; s++) {
+            boolean first = s == 0;
+            boolean last = s == SEGMENTS - 1;
+            float b0 = a0 + s * step;
+            float b1 = a0 + (s + 1) * step;
+
+            // inner bevel
+            vertex(buf, pose, ar0, b0 + (first ? ai0 : 0f), innerColor);
+            vertex(buf, pose, ar0, b1 - (last  ? ai0 : 0f), innerColor);
+            vertex(buf, pose, br0, b1 - (last  ? bi0 : 0f), innerColor);
+            vertex(buf, pose, br0, b0 + (first ? bi0 : 0f), innerColor);
+
+            //outer bevel
+            vertex(buf, pose, br1, b0 + (first ? bi1 : 0f), outerColor);
+            vertex(buf, pose, br1, b1 - (last  ? bi1 : 0f), outerColor);
+            vertex(buf, pose, ar1, b1 - (last  ? ai1 : 0f), outerColor);
+            vertex(buf, pose, ar1, b0 + (first ? ai1 : 0f), outerColor);
         }
+
+        // side 0 bevel
+        vertex(buf, pose, ar0, a0 + ai0, side0Color);
+        vertex(buf, pose, br0, a0 + bi0, side0Color);
+        vertex(buf, pose, br1, a0 + bi1, side0Color);
+        vertex(buf, pose, ar1, a0 + ai1, side0Color);
+
+        // side 1 bevel
+        vertex(buf, pose, br0, a1 - bi0, side1Color);
+        vertex(buf, pose, ar0, a1 - ai0, side1Color);
+        vertex(buf, pose, ar1, a1 - ai1, side1Color);
+        vertex(buf, pose, br1, a1 - bi1, side1Color);
+
     }
 
     private void vertex(VertexConsumer buf, Matrix4f pose, float r, float a, int argb) {
