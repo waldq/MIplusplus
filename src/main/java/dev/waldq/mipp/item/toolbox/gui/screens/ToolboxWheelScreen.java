@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
@@ -22,7 +23,7 @@ import java.util.List;
 
 public class ToolboxWheelScreen extends Screen {
     private static final ResourceLocation PANEL = ResourceLocation.withDefaultNamespace("recipe_book/overlay_recipe");
-    static final int SIZE = 210;
+    static final int SIZE = 208;
 
     private static final float STEP = Mth.TWO_PI / (ToolboxUtils.TOTAL_SLOTS_HALF + 1);
     private static final float GAP = 2;
@@ -37,6 +38,7 @@ public class ToolboxWheelScreen extends Screen {
     private static final int BEVEL_INSET = BORDER_INSET + 2;
 
     private static final int SECTOR_COLOR = 0xffc6c6c6;
+    private static final int INDENTED_SECTOR_COLOR = 0xff8b8b8b;
     private static final int DARK = 0xff555555;
     private static final int LIGHT = 0xffffffff;
 
@@ -83,14 +85,14 @@ public class ToolboxWheelScreen extends Screen {
         var pose = graphics.pose();
         var buf = graphics.bufferSource().getBuffer(RenderType.gui());
 
-        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.WHEEL, true, tabTop, tabLeft);
+        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.WHEEL, true, tabTop, tabLeft, toolbox);
         graphics.blitSprite(PANEL, left, top, SIZE, SIZE);
-        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.WHEEL, false, tabTop, tabLeft);
+        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.WHEEL, false, tabTop, tabLeft, toolbox);
 
         buf = graphics.bufferSource().getBuffer(RenderType.gui());
 
         for (int i = 0; i <= ToolboxUtils.TOTAL_SLOTS; i++) {
-            if (i != hovered) renderSector(buf, pose.last().pose(), i, i == current, false);
+            if (i != hovered) renderSector(buf, pose.last().pose(), i, false, i == current);
         }
         graphics.flush();
 
@@ -104,20 +106,20 @@ public class ToolboxWheelScreen extends Screen {
 
         var stack = stackForSector(hovered);
         pose.pushPose();
-        pose.translate(0, 0, 220);
+        pose.translate(0, 0, 1);
         buf = graphics.bufferSource().getBuffer(RenderType.gui());
 
-        renderSector(buf, pose.last().pose(), hovered, hovered == current, !stack.isEmpty());
+        renderSector(buf, pose.last().pose(), hovered, !stack.isEmpty(), hovered == current);
         graphics.flush();
 
         if (!stack.isEmpty()) renderItem(graphics, stack, hovered, true);
-        pose.popPose();
 
+        pose.translate(0, 0, 2);
         if (!stack.isEmpty()) graphics.renderTooltip(this.font, stack.getHoverName(), mouseX, mouseY);
-
+        pose.popPose();
     }
 
-    private void renderSector(VertexConsumer buf, Matrix4f pose, int index, boolean indented, boolean hovered) {
+    private void renderSector(VertexConsumer buf, Matrix4f pose, int index, boolean hovered, boolean indented) {
         int pos = index == ToolboxUtils.TOTAL_SLOTS ? 0 : index % ToolboxUtils.TOTAL_SLOTS_HALF + 1;
         float mid = -Mth.HALF_PI + pos * STEP;
         float a0 = mid - STEP / 2;
@@ -135,9 +137,9 @@ public class ToolboxWheelScreen extends Screen {
                 : (innerCircle ? INNER_MIDDLE_RADIUS : OUTER_RADIUS)
         );
 
-        renderAbstractSector(buf, pose, inner, outer, a0, a1, 0f, 0xFF000000, indented);
+        renderAbstractSector(buf, pose, inner, outer, a0, a1, 0f, 0xFF000000, hovered, indented);
         renderBevel(buf, pose, inner, outer, a0, a1, indented);
-        renderAbstractSector(buf, pose, inner, outer, a0, a1, BEVEL_INSET, SECTOR_COLOR, indented);
+        renderAbstractSector(buf, pose, inner, outer, a0, a1, BEVEL_INSET, SECTOR_COLOR, hovered, indented);
     }
 
     private ItemStack stackForSector(int index) {
@@ -216,8 +218,16 @@ public class ToolboxWheelScreen extends Screen {
             float a0, float a1,
             float inset,
             int argb,
-            boolean hovered
+            boolean hovered,
+            boolean indented
     ) {
+        int color;
+        if (inset == BEVEL_INSET) {
+            color = indented ? INDENTED_SECTOR_COLOR : argb;
+            if (hovered) color = FastColor.ARGB32.lerp(0.25f, color, LIGHT);
+        } else {
+            color = argb;
+        }
         r0 += inset;
         r1 -= inset;
         float sideInset = GAP / 2 + inset;
@@ -226,10 +236,10 @@ public class ToolboxWheelScreen extends Screen {
         float d1 = (float) Math.asin(sideInset / r1);
 
         for (int s = 0; s < SEGMENTS; s++) {
-            vertex(buf, pose, r0, angle(a0, a1, d0, s), hovered && inset == BEVEL_INSET ? argb - 0x00222222 : argb);
-            vertex(buf, pose, r0, angle(a0, a1, d0, s + 1), hovered && inset == BEVEL_INSET ? argb - 0x00222222 : argb);
-            vertex(buf, pose, r1, angle(a0, a1, d1, s + 1), hovered && inset == BEVEL_INSET ? argb - 0x00222222 : argb);
-            vertex(buf, pose, r1, angle(a0, a1, d1, s), hovered && inset == BEVEL_INSET ? argb - 0x00222222 : argb);
+            vertex(buf, pose, r0, angle(a0, a1, d0, s), color);
+            vertex(buf, pose, r0, angle(a0, a1, d0, s + 1), color);
+            vertex(buf, pose, r1, angle(a0, a1, d1, s + 1), color);
+            vertex(buf, pose, r1, angle(a0, a1, d1, s), color);
         }
     }
 

@@ -122,9 +122,9 @@ public class ToolboxPriorityScreen extends Screen {
     @Override
     public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.renderBackground(graphics, mouseX, mouseY, partialTick);
-        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.PRIORITIES, true, tabTop, tabLeft);
+        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.PRIORITIES, true, tabTop, tabLeft, toolbox);
         graphics.blitSprite(PANEL, left, top, 176, 152);
-        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.PRIORITIES, false, tabTop, tabLeft);
+        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.PRIORITIES, false, tabTop, tabLeft, toolbox);
     }
 
     @Override
@@ -190,7 +190,7 @@ public class ToolboxPriorityScreen extends Screen {
     }
 
     @Override
-    public void onClose() {
+    public void removed() {
         if (!changedRows.isEmpty()) {
             var updates = new EnumMap<TargetType, List<ResourceLocation>>(TargetType.class);
             for (var type : changedRows) {
@@ -201,7 +201,7 @@ public class ToolboxPriorityScreen extends Screen {
             new ToolboxUpdatePrioritiesPacket(new ToolboxPriorities(updates)).sendToServer();
         }
 
-        super.onClose();
+        super.removed();
     }
 
     private int insertionAt(double mouseX, double mouseY, int size) {

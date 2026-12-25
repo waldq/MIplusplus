@@ -17,6 +17,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
@@ -35,6 +36,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.swedz.tesseract.api.Assert;
 import net.swedz.tesseract.config.ConfigManager;
 import net.swedz.tesseract.neoforge.config.ModConfigFileAccess;
+import net.swedz.tesseract.neoforge.item.DynamicDyedItem;
 
 @Mod(value = MIPP.ID, dist = Dist.CLIENT)
 @EventBusSubscriber(modid = MIPP.ID, value = Dist.CLIENT)
@@ -107,6 +109,16 @@ public final class MIPPClient {
     @SubscribeEvent
     public static void registerItemProperties(FMLClientSetupEvent event) {
         event.enqueueWork(MIPPItemProperties::register);
+    }
+
+    @SubscribeEvent
+    public static void registerColorItems(RegisterColorHandlersEvent.Item event) {
+        event.register(
+                (stack, index) -> index == 0
+                        ? DyedItemColor.getOrDefault(stack, ((DynamicDyedItem) stack.getItem()).getDefaultDyeColor())
+                        : 0xffffffff,
+                MIPPItems.TOOLBOX
+        );
     }
 
     @SubscribeEvent

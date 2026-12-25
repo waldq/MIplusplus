@@ -1,25 +1,18 @@
 package dev.waldq.mipp.item.toolbox.gui.screens;
 
+import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.network.packet.toolbox.ToolboxOpenInventoryPacket;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.protocol.game.ServerboundContainerClosePacket;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 
 enum ToolboxScreenTypes {
-    INVENTORY(Items.CHEST),
-    PRIORITIES(Items.ITEM_FRAME),
-    WHEEL(Items.BUCKET);
-
-    private ItemStack stack;
-
-    ToolboxScreenTypes(Item item) {
-        this.stack = new ItemStack(item);
-    }
+    INVENTORY,
+    PRIORITIES,
+    WHEEL;
 
     private static final ToolboxScreenTypes[] VALUES = ToolboxScreenTypes.values();
 
@@ -30,7 +23,7 @@ enum ToolboxScreenTypes {
         return 27 * ordinal();
     }
 
-    public static void renderTabs(GuiGraphics graphics, ToolboxScreenTypes selectedTab, boolean skipSelected, int top, int left) {
+    public static void renderTabs(GuiGraphics graphics, ToolboxScreenTypes selectedTab, boolean skipSelected, int top, int left, ItemStack stack) {
         for (var type : VALUES) {
             if (skipSelected == (selectedTab == type)) continue;
             int l = left + type.getTabX();
@@ -42,8 +35,12 @@ enum ToolboxScreenTypes {
             graphics.pose().translate(0, 0, 100);
             l += 5;
             t += 8;
-            graphics.renderItem(type.stack, l, t);
-            graphics.renderItemDecorations(Minecraft.getInstance().font, type.stack, l, t);
+            switch (type) {
+                case INVENTORY -> graphics.renderItem(stack, l, t);
+                case PRIORITIES -> graphics.blitSprite(MIPP.id("toolbox/priorities"), l, t, 16, 16);
+                case WHEEL -> graphics.blitSprite(MIPP.id("toolbox/select"), l, t, 16, 16);
+            }
+
             graphics.pose().popPose();
         }
     }

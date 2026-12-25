@@ -10,6 +10,7 @@ import net.minecraft.world.*;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -20,13 +21,15 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 import net.neoforged.neoforge.common.ItemAbility;
+import net.swedz.tesseract.neoforge.helper.ColorHelper;
+import net.swedz.tesseract.neoforge.item.DynamicDyedItem;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class ToolboxItem extends Item {
+public class ToolboxItem extends Item implements DynamicDyedItem {
     public ToolboxItem(Properties properties) {
         super(properties
                 .component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
@@ -216,5 +219,15 @@ public class ToolboxItem extends Item {
     @Override
     public boolean isNotReplaceableByPickAction(@NonNull ItemStack stack, @NonNull Player player, int inventorySlot) {
         return true;
+    }
+
+    @Override
+    public int getDefaultDyeColor() {
+        return ColorHelper.getVibrantColor(DyeColor.RED);
+    }
+
+    @Override
+    public int getDyeColor(DyeColor dyeColor) {
+        return ColorHelper.getVibrantColor(dyeColor);
     }
 }

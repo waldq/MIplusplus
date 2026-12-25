@@ -42,11 +42,12 @@ public class ToolboxInventoryScreen extends AbstractContainerScreen<ToolboxMenu>
 
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.INVENTORY, true, tabTop, tabLeft);
+        var toolbox = minecraft.player.getInventory().getItem(menu.toolboxSlotIndex);
+        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.INVENTORY, true, tabTop, tabLeft, toolbox);
         graphics.blit(BACKGROUND, leftPos, topPos + 4,
                 0, 256 - imageHeight + 4, 176, imageHeight - 4);
         graphics.blit(BACKGROUND, leftPos, topPos, 0, 0, 176, 4);
-        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.INVENTORY, false, tabTop, tabLeft);
+        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.INVENTORY, false, tabTop, tabLeft, toolbox);
 
         for (int i = 0; i < 18; i++) {
             var slot = menu.slots.get(i);
