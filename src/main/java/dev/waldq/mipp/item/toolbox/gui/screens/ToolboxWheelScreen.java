@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 import dev.waldq.mipp.network.packet.toolbox.ToolboxSelectPacket;
 
 import net.minecraft.client.gui.GuiGraphics;
@@ -85,9 +85,9 @@ public class ToolboxWheelScreen extends Screen {
         var pose = graphics.pose();
         var buf = graphics.bufferSource().getBuffer(RenderType.gui());
 
-        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.WHEEL, true, tabTop, tabLeft, toolbox);
+        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.WHEEL, true, tabLeft, tabTop, toolbox);
         graphics.blitSprite(PANEL, left, top, SIZE, SIZE);
-        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.WHEEL, false, tabTop, tabLeft, toolbox);
+        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.WHEEL, false, tabLeft, tabTop, toolbox);
 
         buf = graphics.bufferSource().getBuffer(RenderType.gui());
 
@@ -101,6 +101,8 @@ public class ToolboxWheelScreen extends Screen {
             var stack = stackForSector(i);
             if (!stack.isEmpty()) renderItem(graphics, stack, i);
         }
+
+        ToolboxScreenTypes.renderTabTooltip(graphics, mouseX, mouseY, tabLeft, tabTop);
 
         if (hovered < 0) return;
 

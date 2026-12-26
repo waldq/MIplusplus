@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * <https://www.gnu.org/licenses/lgpl-3.0.html>.
  */
 @Mixin(OreVeinifier.class)
-public class OreVeinifierMixin {
+public abstract class OreVeinifierMixin {
 
     @Inject(
             method = "create(Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/PositionalRandomFactory;)Lnet/minecraft/world/level/levelgen/NoiseChunk$BlockStateFiller;",

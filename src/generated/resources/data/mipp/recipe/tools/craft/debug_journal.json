@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": {
+      "item": "modern_industrialization:electronic_circuit_board"
+    },
+    "d": {
+      "item": "modern_industrialization:diode"
+    },
+    "e": {
+      "item": "modern_industrialization:electronic_circuit"
+    },
+    "p": {
+      "item": "minecraft:glass_pane"
+    },
+    "w": {
+      "item": "modern_industrialization:copper_wire"
+    }
+  },
+  "pattern": [
+    " w ",
+    "dpd",
+    "ebe"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mipp:debug_journal"
+  }
+}

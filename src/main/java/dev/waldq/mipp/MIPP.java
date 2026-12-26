@@ -133,23 +133,20 @@ public final class MIPP {
                 .parser("percentage", float.class, () -> (value) -> Parser.FLOAT_PERCENTAGE.parse(value, 0))
 
                 .parser(
-                        "eu_per_tick", long.class, () -> (value) ->
-                        {
+                        "eu_per_tick", long.class, () -> (value) -> {
                             var amount = TextHelper.getAmountGeneric(value);
                             return MIText.EuT.text(amount.digit(), amount.unit());
                         }
                 )
                 .parser(
-                        "eu", long.class, () -> (value) ->
-                        {
+                        "eu", long.class, () -> (value) -> {
                             var amount = TextHelper.getAmountGeneric(value);
                             return MIText.Eu.text(amount.digit(), amount.unit());
                         }
                 )
-
                 .parser("short", CableTier.class, () -> MIParser.CABLE_TIER_SHORT)
-                .parser(EuCostTransformer.class, () -> MIParser.EU_COST_TRANSFORMER_PARSER)
 
+                .parser(EuCostTransformer.class, () -> MIParser.EU_COST_TRANSFORMER_PARSER)
 
                 .parser("enchantment_level", int.class, () -> Parser.ENCHANTMENT_LEVEL)
 

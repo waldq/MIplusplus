@@ -7,11 +7,11 @@ import dev.waldq.mipp.item.debugjournal.DebugJournalItem;
 import dev.waldq.mipp.item.pipenetworkanalyzer.PipeNetworkAnalyzerItem;
 import dev.waldq.mipp.item.pospector.ProspectorItemBehavior;
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
-import dev.waldq.mipp.item.toolbox.ToolboxItemHandler;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxEnergyStorage;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxItemHandler;
 
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemDisplayContext;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -64,7 +64,7 @@ public final class MIPPItems {
             .withModelBuilder(CommonModelBuilders::generated)
             .register();
 
-    public static final ItemHolder<DebugJournalItem> DEBUG_JOURNAL = create( // TODO
+    public static final ItemHolder<DebugJournalItem> DEBUG_JOURNAL = create(
             "debug_journal", "Debug Journal", p -> new DebugJournalItem(p, CableTier.HV, 12800, 10),
             MIPPCreativeTab.Order.TOOLS)
             .withCapabilities(MICommonCapabitilies::simpleEnergyItem)
@@ -83,6 +83,7 @@ public final class MIPPItems {
                             toolbox
                     )
             )
+            .withCapabilities(ToolboxEnergyStorage::create)
             .withModelBuilder(holder -> CommonModelBuilders.generatedOverlayed(
                     holder, "toolbox/industrialists_toolbox"
             ))

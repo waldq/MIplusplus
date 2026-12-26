@@ -3,7 +3,7 @@ package dev.waldq.mipp.mixin.ei;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;

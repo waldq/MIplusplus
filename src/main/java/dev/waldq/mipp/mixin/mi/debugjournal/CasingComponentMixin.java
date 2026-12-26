@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = CasingComponent.class, remap = false)
-public class CasingComponentMixin {
+public abstract class CasingComponentMixin {
     @Shadow
     private CableTier currentTier;
 

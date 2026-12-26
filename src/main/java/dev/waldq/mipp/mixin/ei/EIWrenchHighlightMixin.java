@@ -4,7 +4,7 @@ import aztech.modern_industrialization.MITags;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 
 import net.minecraft.world.item.ItemStack;
 
@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
         "net.swedz.extended_industrialization.client.ber.tesla.TeslaPartRenderer"},
         remap = false
 )
-public class EIWrenchHighlightMixin {
+public abstract class EIWrenchHighlightMixin {
     @ModifyExpressionValue(
             method = "isHoldingWrench",
             at = {

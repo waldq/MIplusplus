@@ -3,6 +3,7 @@ package dev.waldq.mipp;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
+import net.minecraft.world.item.ItemStack;
 import net.swedz.tesseract.neoforge.lang.annotation.*;
 
 public interface MIPPText {
@@ -346,6 +347,13 @@ public interface MIPPText {
         @TextSubSection
         Targets targets();
 
+        @TextSubSection
+        Tabs tabs();
+
+        @WithStyle("gray")
+        @LangKey(text = "Selected: %s")
+        MutableComponent selected(ItemStack stack);
+
         interface Targets {
             @LangKey(text = "Block")
             MutableComponent block();
@@ -358,6 +366,17 @@ public interface MIPPText {
 
             @LangKey(text = "Pipe Center")
             MutableComponent pipeCenter();
+        }
+
+        interface Tabs {
+            @LangKey(text = "Inventory")
+            MutableComponent inventory();
+
+            @LangKey(text = "Priorities")
+            MutableComponent priorities();
+
+            @LangKey(text = "Selection Wheel")
+            MutableComponent wheel();
         }
     }
 }

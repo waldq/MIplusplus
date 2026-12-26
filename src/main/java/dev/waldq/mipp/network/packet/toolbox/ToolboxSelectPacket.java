@@ -2,7 +2,7 @@ package dev.waldq.mipp.network.packet.toolbox;
 
 import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 import dev.waldq.mipp.network.MIPPCustomPacket;
 
 import io.netty.buffer.ByteBuf;

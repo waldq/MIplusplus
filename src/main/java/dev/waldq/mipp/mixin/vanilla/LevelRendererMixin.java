@@ -5,7 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(value = LevelRenderer.class, remap = false)
-public class LevelRendererMixin {
+public abstract class LevelRendererMixin {
 
     // handles MI wrench machine overlay + MI and EI drill outlines
     @WrapOperation(

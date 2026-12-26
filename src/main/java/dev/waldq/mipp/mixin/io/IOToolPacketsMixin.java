@@ -3,7 +3,7 @@ package dev.waldq.mipp.mixin.io;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 
 import net.minecraft.world.InteractionHand;
 
@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.Mixin;
         "dev.wp.industrialization_overdrive.network.packet.ModifyVajraSpeedPacket"},
         remap = false
 )
-public class IOToolPacketsMixin {
+public abstract class IOToolPacketsMixin {
     @WrapMethod(method = "handle", remap = false)
     private void mipp$handle(PacketContext ctx, Operation<Void> original) {
         ToolboxUtils.Actions.runWithSwappedHand(

@@ -2,7 +2,7 @@ package dev.waldq.mipp.network.packet.toolbox;
 
 import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.item.component.ToolboxPriorities;
-import dev.waldq.mipp.item.toolbox.TargetType;
+import dev.waldq.mipp.item.toolbox.utils.TargetType;
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
 import dev.waldq.mipp.network.MIPPCustomPacket;
 

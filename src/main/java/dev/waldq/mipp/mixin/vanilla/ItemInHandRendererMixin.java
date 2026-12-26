@@ -1,7 +1,7 @@
 package dev.waldq.mipp.mixin.vanilla;
 
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.world.item.ItemStack;
@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(value = ItemInHandRenderer.class, remap = false)
-public class ItemInHandRendererMixin {
+public abstract class ItemInHandRendererMixin {
     @ModifyArg(
             method = "renderItem",
             at = @At(

@@ -5,7 +5,7 @@ import dev.waldq.mipp.item.component.BlockTracker;
 import dev.waldq.mipp.item.component.DebugJournalPreferences;
 
 import dev.waldq.mipp.item.component.ToolboxPriorities;
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;

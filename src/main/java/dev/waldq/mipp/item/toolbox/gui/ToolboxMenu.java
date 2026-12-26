@@ -2,8 +2,8 @@ package dev.waldq.mipp.item.toolbox.gui;
 
 import dev.waldq.mipp.MIPPItems;
 import dev.waldq.mipp.MIPPMenuTypes;
-import dev.waldq.mipp.item.toolbox.ToolboxItemHandler;
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxItemHandler;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;

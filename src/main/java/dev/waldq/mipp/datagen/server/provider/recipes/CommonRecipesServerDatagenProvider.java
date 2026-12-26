@@ -2,6 +2,7 @@ package dev.waldq.mipp.datagen.server.provider.recipes;
 
 import aztech.modern_industrialization.MI;
 
+import aztech.modern_industrialization.MIItem;
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPBlocks;
 import dev.waldq.mipp.MIPPItems;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.ItemLike;
 
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
+import net.swedz.tesseract.neoforge.compat.mi.material.part.MIMaterialParts;
 import net.swedz.tesseract.neoforge.compat.mi.recipe.MIMachineRecipeBuilder;
 import net.swedz.tesseract.neoforge.compat.vanilla.recipe.ShapedRecipeBuilder;
 import net.swedz.tesseract.neoforge.compat.vanilla.recipe.ShapelessRecipeBuilder;
@@ -115,6 +117,35 @@ public class CommonRecipesServerDatagenProvider extends RecipesServerDatagenProv
                         .pattern(" C ")
                         .pattern("PBP")
                         .pattern("rcr"),
+                output
+        );
+
+        addBasicCraftingRecipes(
+                "tools", "industrialists_toolbox", true,
+                MIPPItems.TOOLBOX.asItem(), 1,
+                r -> r
+                        .define('b', MI.id("iron_bolt"))
+                        .define('c', Items.CHEST)
+                        .define('r', MI.id("iron_ring"))
+                        .define('p', MI.id("iron_plate"))
+                        .pattern("brb")
+                        .pattern("pcp")
+                        .pattern("bpb"),
+                output
+        );
+
+        addBasicCraftingRecipes(
+                "tools", "debug_journal", true,
+                MIPPItems.DEBUG_JOURNAL.asItem(), 1,
+                r -> r
+                        .define('b', MI.id("electronic_circuit_board"))
+                        .define('e', MI.id("electronic_circuit"))
+                        .define('w', MI.id("copper_wire"))
+                        .define('d', MI.id("diode"))
+                        .define('p', Items.GLASS_PANE)
+                        .pattern(" w ")
+                        .pattern("dpd")
+                        .pattern("ebe"),
                 output
         );
     }

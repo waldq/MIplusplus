@@ -1,18 +1,20 @@
 package dev.waldq.mipp.item.toolbox;
 
+import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.MIPPTags;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -23,10 +25,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.ItemAbility;
 import net.swedz.tesseract.neoforge.helper.ColorHelper;
 import net.swedz.tesseract.neoforge.item.DynamicDyedItem;
+import net.swedz.tesseract.neoforge.tooltip.component.ItemStackTooltipComponent;
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class ToolboxItem extends Item implements DynamicDyedItem {
@@ -219,6 +223,14 @@ public class ToolboxItem extends Item implements DynamicDyedItem {
     @Override
     public boolean isNotReplaceableByPickAction(@NonNull ItemStack stack, @NonNull Player player, int inventorySlot) {
         return true;
+    }
+
+    @Override
+    public void appendHoverText(@NonNull ItemStack stack, @NonNull TooltipContext context, @NonNull List<Component> tooltip, @NonNull TooltipFlag flag) {
+        var selected = getSelectedStackOrEmpty(stack);
+        if (!selected.isEmpty()) {
+            tooltip.add(MIPP.text().toolbox().selected(selected));
+        }
     }
 
     @Override

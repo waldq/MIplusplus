@@ -7,7 +7,7 @@ import net.minecraft.core.Direction;
 import org.spongepowered.asm.mixin.*;
 
 @Mixin(targets = "aztech.modern_industrialization.pipes.item.ItemNetworkNode$ItemConnection", remap = false)
-public class ItemNetworkNodeItemConnectionMixin implements ItemNetworkNodeItemConnectionAccessor {
+public abstract class ItemNetworkNodeItemConnectionMixin implements ItemNetworkNodeItemConnectionAccessor {
 
     @Final
     @Shadow

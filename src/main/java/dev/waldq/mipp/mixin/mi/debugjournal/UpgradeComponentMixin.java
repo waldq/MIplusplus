@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = UpgradeComponent.class, remap = false)
-public class UpgradeComponentMixin {
+public abstract class UpgradeComponentMixin {
     @Shadow
     private ItemStack itemStack;
 

@@ -8,7 +8,7 @@ import aztech.modern_industrialization.machines.multiblocks.MultiblockMachineBlo
 import dev.waldq.mipp.client.MIPPItemProperties;
 import dev.waldq.mipp.item.debugjournal.gui.JournalPaletteLoader;
 import dev.waldq.mipp.item.pipenetworkanalyzer.PipeNetworkAnalyzerItem;
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 import dev.waldq.mipp.item.toolbox.gui.screens.ToolboxInventoryScreen;
 import dev.waldq.mipp.network.packet.toolbox.ToolboxSelectPacket;
 

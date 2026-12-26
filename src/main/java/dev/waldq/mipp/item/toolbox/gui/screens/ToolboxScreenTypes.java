@@ -1,19 +1,26 @@
 package dev.waldq.mipp.item.toolbox.gui.screens;
 
 import dev.waldq.mipp.MIPP;
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 import dev.waldq.mipp.network.packet.toolbox.ToolboxOpenInventoryPacket;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundContainerClosePacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 enum ToolboxScreenTypes {
-    INVENTORY,
-    PRIORITIES,
-    WHEEL;
+    INVENTORY(MIPP.text().toolbox().tabs().inventory()),
+    PRIORITIES(MIPP.text().toolbox().tabs().priorities()),
+    WHEEL(MIPP.text().toolbox().tabs().wheel());
+
+    private final Component text;
+
+    ToolboxScreenTypes(Component text) {
+        this.text = text;
+    }
 
     private static final ToolboxScreenTypes[] VALUES = ToolboxScreenTypes.values();
 
@@ -24,7 +31,7 @@ enum ToolboxScreenTypes {
         return 27 * ordinal();
     }
 
-    public static void renderTabs(GuiGraphics graphics, ToolboxScreenTypes selectedTab, boolean skipSelected, int top, int left, ItemStack stack) {
+    public static void renderTabs(GuiGraphics graphics, ToolboxScreenTypes selectedTab, boolean skipSelected, int left, int top, ItemStack stack) {
         for (var type : VALUES) {
             if (skipSelected == (selectedTab == type)) continue;
             int l = left + type.getTabX();
@@ -43,6 +50,15 @@ enum ToolboxScreenTypes {
             }
 
             graphics.pose().popPose();
+        }
+    }
+
+    public static void renderTabTooltip(GuiGraphics graphics, double mouseX, double mouseY, int left, int top) {
+        for (var type : VALUES) {
+            int x = left + type.getTabX();
+            if (mouseX <= x || mouseX > x + 26 || mouseY <= top || mouseY > top + 31) continue;
+
+            graphics.renderTooltip(Minecraft.getInstance().font, type.text, (int) mouseX, (int) mouseY);
         }
     }
 

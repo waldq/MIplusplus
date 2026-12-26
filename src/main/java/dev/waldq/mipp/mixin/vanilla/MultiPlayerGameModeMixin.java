@@ -3,7 +3,7 @@ package dev.waldq.mipp.mixin.vanilla;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(value = MultiPlayerGameMode.class, remap = false)
-public class MultiPlayerGameModeMixin {
+public abstract class MultiPlayerGameModeMixin {
     @Shadow
     @Final
     private Minecraft minecraft;

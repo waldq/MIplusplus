@@ -1,7 +1,7 @@
 package dev.waldq.mipp.mixin.io;
 
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 
 import dev.wp.industrialization_overdrive.client.MultiblockBuilderRenderer;
 
@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(value = MultiblockBuilderRenderer.class, remap = false)
-public class MultiblockBuilderRendererMixin {
+public abstract class MultiblockBuilderRendererMixin {
 
     // handles multiblock builder render with the buidler from toolbox
     @ModifyVariable(

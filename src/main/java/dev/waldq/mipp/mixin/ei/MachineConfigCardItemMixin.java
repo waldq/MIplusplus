@@ -2,7 +2,7 @@ package dev.waldq.mipp.mixin.ei;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 
 import net.minecraft.world.item.ItemStack;
 
@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(value = MachineConfigCardItem.class, remap = false)
-public class MachineConfigCardItemMixin {
+public abstract class MachineConfigCardItemMixin {
     @ModifyExpressionValue(
             method = "onPlaceMachineWithConfig",
             at = @At(

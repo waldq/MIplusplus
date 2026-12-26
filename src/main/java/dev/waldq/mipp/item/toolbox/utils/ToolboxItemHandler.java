@@ -1,10 +1,11 @@
-package dev.waldq.mipp.item.toolbox;
+package dev.waldq.mipp.item.toolbox.utils;
 
+import dev.waldq.mipp.item.toolbox.ToolboxItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ComponentItemHandler;
 
-import static dev.waldq.mipp.item.toolbox.ToolboxUtils.*;
+import static dev.waldq.mipp.item.toolbox.utils.ToolboxUtils.*;
 
 public class ToolboxItemHandler extends ComponentItemHandler {
 

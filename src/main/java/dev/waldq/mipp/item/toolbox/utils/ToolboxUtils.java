@@ -1,7 +1,8 @@
-package dev.waldq.mipp.item.toolbox;
+package dev.waldq.mipp.item.toolbox.utils;
 
 import dev.waldq.mipp.MIPPComponents;
 
+import dev.waldq.mipp.item.toolbox.ToolboxItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;

@@ -28,7 +28,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = CrafterComponent.class, remap = false)
-public class CrafterComponentMixin {
+public abstract class CrafterComponentMixin {
     @Shadow
     @Final
     private CrafterComponent.Behavior behavior;

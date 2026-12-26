@@ -1,13 +1,12 @@
 package dev.waldq.mipp.mixin.mi.toolbox;
 
-import aztech.modern_industrialization.MIItem;
 import aztech.modern_industrialization.MITags;
 import aztech.modern_industrialization.client.machines.multiblocks.MultiblockMachineBER;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 
 import net.minecraft.world.item.ItemStack;
 
@@ -15,7 +14,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(value = MultiblockMachineBER.class, remap = false)
-public class MultiblockMachineBERMixin {
+public abstract class MultiblockMachineBERMixin {
     @ModifyExpressionValue(
             method = "isHoldingWrench",
             at = {

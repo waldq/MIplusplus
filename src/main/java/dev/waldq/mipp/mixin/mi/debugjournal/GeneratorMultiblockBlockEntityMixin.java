@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.List;
 
 @Mixin(value = GeneratorMultiblockBlockEntity.class)
-public class GeneratorMultiblockBlockEntityMixin {
+public abstract class GeneratorMultiblockBlockEntityMixin {
     @Shadow
     private boolean allowNormalOperation;
 

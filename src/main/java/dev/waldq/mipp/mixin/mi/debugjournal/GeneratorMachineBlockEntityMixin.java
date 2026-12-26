@@ -28,7 +28,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.List;
 
 @Mixin(value = GeneratorMachineBlockEntity.class, remap = false)
-public class GeneratorMachineBlockEntityMixin {
+public abstract class GeneratorMachineBlockEntityMixin {
 
     @Unique
     private JournalEntry mipp$entry;

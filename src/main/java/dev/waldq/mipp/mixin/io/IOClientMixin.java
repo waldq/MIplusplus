@@ -2,7 +2,7 @@ package dev.waldq.mipp.mixin.io;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 
 import dev.wp.industrialization_overdrive.IOClient;
 
@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(value = IOClient.class, remap = false)
-public class IOClientMixin {
+public abstract class IOClientMixin {
     @ModifyExpressionValue(
             method = {"lambda$new$6", "lambda$new$7"},
             at = @At(

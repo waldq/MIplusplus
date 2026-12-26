@@ -4,8 +4,8 @@ import aztech.modern_industrialization.MI;
 
 import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.item.component.ToolboxPriorities;
-import dev.waldq.mipp.item.toolbox.TargetType;
-import dev.waldq.mipp.item.toolbox.ToolboxUtils;
+import dev.waldq.mipp.item.toolbox.utils.TargetType;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 import dev.waldq.mipp.network.packet.toolbox.ToolboxUpdatePrioritiesPacket;
 
 import net.minecraft.client.gui.GuiGraphics;
@@ -133,14 +133,16 @@ public class ToolboxPriorityScreen extends Screen {
             graphics.renderItem(row.get(dragFrom).stack(), mouseX - 8, mouseY - 8);
             graphics.pose().popPose();
         }
+
+        ToolboxScreenTypes.renderTabTooltip(graphics, mouseX, mouseY, tabLeft, tabTop);
     }
 
     @Override
     public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.renderBackground(graphics, mouseX, mouseY, partialTick);
-        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.PRIORITIES, true, tabTop, tabLeft, toolbox);
+        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.PRIORITIES, true, tabLeft, tabTop, toolbox);
         graphics.blitSprite(PANEL, left, top, 176, 152);
-        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.PRIORITIES, false, tabTop, tabLeft, toolbox);
+        ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.PRIORITIES, false, tabLeft, tabTop, toolbox);
     }
 
     @Override

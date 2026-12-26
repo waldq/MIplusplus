@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 // man
 @Mixin(value = IO.class, remap = false)
-public class IOMixin {
+public abstract class IOMixin {
     @ModifyExpressionValue(
             method = "setupText",
             at = @At(

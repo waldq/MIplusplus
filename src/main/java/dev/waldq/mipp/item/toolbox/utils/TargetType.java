@@ -1,4 +1,4 @@
-package dev.waldq.mipp.item.toolbox;
+package dev.waldq.mipp.item.toolbox.utils;
 
 import aztech.modern_industrialization.machines.MachineBlockEntity;
 import aztech.modern_industrialization.pipes.impl.PipeBlock;
