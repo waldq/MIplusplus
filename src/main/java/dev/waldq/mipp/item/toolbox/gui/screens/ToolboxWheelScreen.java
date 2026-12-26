@@ -99,7 +99,7 @@ public class ToolboxWheelScreen extends Screen {
         for (int i = 0; i <= ToolboxUtils.TOTAL_SLOTS; i++) {
             if (i == hovered) continue;
             var stack = stackForSector(i);
-            if (!stack.isEmpty()) renderItem(graphics, stack, i, false);
+            if (!stack.isEmpty()) renderItem(graphics, stack, i);
         }
 
         if (hovered < 0) return;
@@ -112,7 +112,7 @@ public class ToolboxWheelScreen extends Screen {
         renderSector(buf, pose.last().pose(), hovered, !stack.isEmpty(), hovered == current);
         graphics.flush();
 
-        if (!stack.isEmpty()) renderItem(graphics, stack, hovered, true);
+        if (!stack.isEmpty()) renderItem(graphics, stack, hovered);
 
         pose.translate(0, 0, 2);
         if (!stack.isEmpty()) graphics.renderTooltip(this.font, stack.getHoverName(), mouseX, mouseY);
@@ -147,7 +147,7 @@ public class ToolboxWheelScreen extends Screen {
         return index < stacks.size() ? stacks.get(index) : ItemStack.EMPTY;
     }
 
-    private void renderItem(GuiGraphics graphics, ItemStack stack, int index, boolean hovered) {
+    private void renderItem(GuiGraphics graphics, ItemStack stack, int index) {
         int pos = index == ToolboxUtils.TOTAL_SLOTS ? 0 : index % ToolboxUtils.TOTAL_SLOTS_HALF + 1;
         float mid = -Mth.HALF_PI + pos * STEP;
 
@@ -165,7 +165,7 @@ public class ToolboxWheelScreen extends Screen {
         int y = Math.round(centerY + Mth.sin(mid) * r) - 8;
 
         graphics.renderItem(stack, x, y);
-        graphics.renderItemDecorations(this.font, stack, x, y);
+        if (!isToolboxSector) graphics.renderItemDecorations(this.font, stack, x, y);
     }
 
     @Override

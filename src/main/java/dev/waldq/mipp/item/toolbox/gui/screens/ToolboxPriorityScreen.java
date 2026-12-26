@@ -10,6 +10,7 @@ import dev.waldq.mipp.network.packet.toolbox.ToolboxUpdatePrioritiesPacket;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -94,22 +95,37 @@ public class ToolboxPriorityScreen extends Screen {
             graphics.drawString(this.font, type.text, left + 8, labelY(i), 0xff404040, false);
 
             var list = priorities.get(type);
+            boolean moving = dragging && i == dragRow;
+            int to = moving ? getHoveredSlotIndex(mouseX, list.size()) : -1;
+            if (moving && to < 0) to = dragFrom;
+
             for (int j = 0; j < ToolboxUtils.TOOL_SLOTS; j++) {
                 var slotX = slotX(j);
                 graphics.blit(SLOT_ATLAS, slotX, slotY, 0, 0, 18, 18);
-                if (j >= list.size() || (dragging && i == dragRow && j == dragFrom)) continue;
-                graphics.renderItem(list.get(j).stack, slotX + 1, slotY + 1);
+
+                if (j >= list.size()) continue;
+
+                int index = j;
+                if (moving) {
+                    if (j == to) continue;
+
+                    if (dragFrom < to && j >= dragFrom && j < to) {
+                        index++;
+                    } else if (dragFrom > to && j > to && j <= dragFrom) {
+                        index--;
+                    }
+                }
+                graphics.renderItem(list.get(index).stack, slotX + 1, slotY + 1);
             }
         }
 
         if (dragRow >= 0 && dragging) {
             var row = priorities.get(TargetType.VALUES[dragRow]);
-            int boundary = insertionAt(mouseX, mouseY, row.size());
+            int slot = getHoveredSlotIndex(mouseX, row.size());
             int y = slotY(dragRow);
 
-            if (boundary >= 0) {
-                int x = slotX(boundary);
-                graphics.fill(x - 1, y - 2, x + 1, y + 20, 0xFFFFFFFF);
+            if (slot >= 0) {
+                AbstractContainerScreen.renderSlotHighlight(graphics, slotX(slot) + 1, y + 1, 0);
             }
 
             graphics.pose().pushPose();
@@ -172,19 +188,16 @@ public class ToolboxPriorityScreen extends Screen {
 
         var type = TargetType.VALUES[dragRow];
         var row = priorities.get(type);
-        int b = dragging ? insertionAt(mouseX, mouseY, row.size()) : -1;
+        int to = dragging ? getHoveredSlotIndex(mouseX, row.size()) : -1;
         int from = dragFrom;
         dragRow = -1;
         dragFrom = -1;
         dragging = false;
 
-        if (b >= 0) {
-            int to = b > from ? b - 1 : b;
-            if (to != from) {
-                var entry = row.remove(from);
-                row.add(to, entry);
-                changedRows.add(type);
-            }
+        if (to >= 0 && to != from) {
+            var entry = row.remove(from);
+            row.add(to, entry);
+            changedRows.add(type);
         }
         return true;
     }
@@ -204,12 +217,11 @@ public class ToolboxPriorityScreen extends Screen {
         super.removed();
     }
 
-    private int insertionAt(double mouseX, double mouseY, int size) {
-        int y = slotY(dragRow);
-        if (mouseY < y || mouseY >= y + 18 || mouseX < slotX(0) || mouseX > slotX(ToolboxUtils.TOOL_SLOTS)) {
+    private int getHoveredSlotIndex(double mouseX, int size) {
+        if (mouseX < slotX(0) || mouseX > slotX(ToolboxUtils.TOOL_SLOTS)) {
             return -1;
         }
-        return Math.min(size, (int) ((mouseX - slotX(0) + 9) / 18));
+        return Math.min(size - 1, (int) ((mouseX - slotX(0)) / 18));
     }
 
     @Override

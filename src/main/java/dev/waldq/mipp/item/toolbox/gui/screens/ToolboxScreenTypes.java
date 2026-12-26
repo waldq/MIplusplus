@@ -1,6 +1,7 @@
 package dev.waldq.mipp.item.toolbox.gui.screens;
 
 import dev.waldq.mipp.MIPP;
+import dev.waldq.mipp.item.toolbox.ToolboxUtils;
 import dev.waldq.mipp.network.packet.toolbox.ToolboxOpenInventoryPacket;
 
 import net.minecraft.client.Minecraft;
@@ -73,7 +74,9 @@ enum ToolboxScreenTypes {
             }
             switch (tab) {
                 case INVENTORY -> new ToolboxOpenInventoryPacket().sendToServer();
-                case PRIORITIES -> Minecraft.getInstance().setScreen(new ToolboxPriorityScreen(toolbox));
+                case PRIORITIES -> Minecraft.getInstance().setScreen(new ToolboxPriorityScreen(
+                        ToolboxUtils.getHeldToolboxOrEmpty(mc.player)
+                ));
                 case WHEEL -> Minecraft.getInstance().setScreen(new ToolboxWheelScreen(toolbox));
             }
             return true;
