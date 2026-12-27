@@ -75,12 +75,18 @@ public class ToolboxUtils {
         if (!(toolbox.getItem() instanceof ToolboxItem)) return;
         var handler = new ToolboxItemHandler(toolbox);
         handler.setStackInSlot(index, toSave);
-        if (toSave.isEmpty() && toolbox.getOrDefault(MIPPComponents.TOOLBOX_SELECTED_SLOT, -1) == index) toolbox.remove(MIPPComponents.TOOLBOX_SELECTED_SLOT);
+        if (toSave.isEmpty() && toolbox.getOrDefault(MIPPComponents.TOOLBOX_SELECTED_SLOT, -1) == index)
+            toolbox.remove(MIPPComponents.TOOLBOX_SELECTED_SLOT);
     }
 
     public static class Actions {
         public static <T> T runWithSwappedHand(Player player, InteractionHand hand, Supplier<T> action) {
             return run(player, hand, action, true);
+        }
+
+        public static <T> T runWithBothHandsSwapped(Player player, InteractionHand hand, Supplier<T> action) {
+            return runWithSwappedHand(player, hand, () -> runWithSwappedHand(player, hand == InteractionHand.MAIN_HAND
+                    ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND, action));
         }
 
         public static <T> T runWithSwappedHandReadOnly(Player player, InteractionHand hand, Supplier<T> action) {

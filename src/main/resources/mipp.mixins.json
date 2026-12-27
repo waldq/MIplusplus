@@ -5,10 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ei.ElectricToolItemMixin",
-    "ei.MachineConfigCardItemMixin",
     "ei.ModifyElectricToolSpeedPacketMixin",
     "ei.ToggleToggleableItemPacketMixin",
-    "io.EIMachineConfigCardCompatMixin",
     "io.IOToolPacketsMixin",
     "mi.ItemNetworkMixin",
     "mi.ItemNetworkNodeItemConnectionMixin",
@@ -21,7 +19,6 @@
     "mi.debugjournal.GeneratorMultiblockBlockEntityMixin",
     "mi.debugjournal.UpgradeComponentMixin",
     "mi.toolbox.ActivateItemPacketMixin",
-    "mi.toolbox.FluidAndItemNetworkNodeMixin",
     "mui.ModularNetworkSideMixin",
     "tesseract.AbstractModularCrafterComponentMixin",
     "vanilla.BlockBehaviourBlockStateBaseMixin",

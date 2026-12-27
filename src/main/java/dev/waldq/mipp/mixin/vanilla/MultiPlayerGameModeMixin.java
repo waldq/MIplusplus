@@ -48,7 +48,7 @@ public abstract class MultiPlayerGameModeMixin {
             BlockHitResult hit,
             Operation<InteractionResult> original
     ) {
-        return ToolboxUtils.Actions.runWithSwappedHand(player, hand, () -> original.call(player, hand, hit));
+        return ToolboxUtils.Actions.runWithBothHandsSwapped(player, hand, () -> original.call(player, hand, hit));
     }
 
     @WrapMethod(

@@ -96,8 +96,8 @@ public abstract class ServerPlayerGameModeMixin {
     ) {
         if (stack != player.getItemInHand(hand)) return original.call(player, level, stack, hand, hit);
         // by the time it is called, the item in the hand will be substituted if possible
-        return ToolboxUtils.Actions.runWithSwappedHand(player, hand, () ->
-                original.call(player, level, player.getItemInHand(hand), hand, hit));
+        return ToolboxUtils.Actions.runWithBothHandsSwapped(player, hand,
+                () -> original.call(player, level, player.getItemInHand(hand), hand, hit));
     }
 
     @WrapMethod(

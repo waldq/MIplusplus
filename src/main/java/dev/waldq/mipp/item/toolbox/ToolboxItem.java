@@ -28,9 +28,7 @@ import net.swedz.tesseract.neoforge.item.DynamicDyedItem;
 import net.swedz.tesseract.neoforge.tooltip.component.ItemStackTooltipComponent;
 import org.jspecify.annotations.NonNull;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class ToolboxItem extends Item implements DynamicDyedItem {
@@ -194,7 +192,10 @@ public class ToolboxItem extends Item implements DynamicDyedItem {
 
     @Override
     public boolean shouldCauseReequipAnimation(@NonNull ItemStack oldStack, @NonNull ItemStack newStack, boolean slotChanged) {
-        return slotChanged || !oldStack.is(newStack.getItem()) || getSelectedIndexOrSelf(oldStack) != getSelectedIndexOrSelf(newStack);
+        return !Objects.equals(
+                oldStack.get(DataComponents.DYED_COLOR),
+                newStack.get(DataComponents.DYED_COLOR)
+        ) || !ToolboxUtils.getSelectedStackOrSelf(oldStack).is(ToolboxUtils.getSelectedStackOrSelf(newStack).getItem());
     }
 
     @Override
