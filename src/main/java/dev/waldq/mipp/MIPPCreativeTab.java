@@ -1,5 +1,7 @@
 package dev.waldq.mipp;
 
+import dev.technici4n.grandpower.api.ISimpleEnergyItem;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -18,14 +20,28 @@ public final class MIPPCreativeTab {
 
     public static final Supplier<CreativeModeTab> CREATIVE_TAB = CREATIVE_MODE_TAB.register(MIPP.ID, () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.%s.%s".formatted(MIPP.ID, MIPP.ID)))
-            .icon(() -> MIPPItems.ENERGY_ZAP.asItem().getDefaultInstance())
+            .icon(() -> {
+                var stack = MIPPItems.DEBUG_JOURNAL.asItem().getDefaultInstance();
+                stack.set(MIPPComponents.BAR_HIDDEN, true);
+                return stack;
+            })
             .displayItems((params, output) -> {
                 Comparator<ItemHolder> compareBySortOrder = Comparator.comparing(ItemHolder::sortOrder);
                 Comparator<ItemHolder> compareByName = Comparator.comparing((it) -> it.identifier().id());
                 MIPPItems.values().stream()
                         .filter(itemHolder -> !itemHolder.sortOrder().equals(Order.HIDDEN))
                         .sorted(compareBySortOrder.thenComparing(compareByName))
-                        .forEach(output::accept);
+                        .forEach(holder -> {
+                            output.accept(holder);
+
+                            if (holder.get() instanceof ISimpleEnergyItem energyItem) {
+                                var chargedStack = holder.get().getDefaultInstance();
+                                if (energyItem.getEnergyCapacity(chargedStack) > 0) {
+                                    energyItem.setStoredEnergy(chargedStack, energyItem.getEnergyCapacity(chargedStack));
+                                    output.accept(chargedStack);
+                                }
+                            }
+                        });
             })
             .build());
 

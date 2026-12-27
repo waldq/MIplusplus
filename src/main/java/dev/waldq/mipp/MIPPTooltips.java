@@ -66,5 +66,14 @@ public final class MIPPTooltips {
             )
     );
 
+    public static final TooltipAttachment TOOLBOX = TooltipAttachment.multilines(
+            MIPPItems.TOOLBOX,
+            List.of(
+                    MIPP.text().toolbox().help1("mipp.open_toolbox_inventory"),
+                    MIPP.text().toolbox().help2("mipp.open_toolbox_priority_screen"),
+                    MIPP.text().toolbox().help3("mipp.open_toolbox_selection_wheel")
+            )
+    );
+
     public static void init() {}
 }

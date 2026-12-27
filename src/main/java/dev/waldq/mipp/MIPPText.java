@@ -354,6 +354,18 @@ public interface MIPPText {
         @LangKey(text = "Selected: %s")
         MutableComponent selected(ItemStack stack);
 
+        @WithStyle("tooltip")
+        @LangKey(text = "- Press %s while held to open inventory.")
+        MutableComponent help1(@Parsed("keybind") @WithStyle("highlighted") String keybind);
+
+        @WithStyle("tooltip")
+        @LangKey(text = "- Press %s while held to open priorities screen.")
+        MutableComponent help2(@Parsed("keybind") @WithStyle("highlighted") String keybind);
+
+        @WithStyle("tooltip")
+        @LangKey(text = "- Press %s while held to open selection wheel.")
+        MutableComponent help3(@Parsed("keybind") @WithStyle("highlighted") String keybind);
+
         interface Targets {
             @LangKey(text = "Block")
             MutableComponent block();
@@ -378,5 +390,7 @@ public interface MIPPText {
             @LangKey(text = "Selection Wheel")
             MutableComponent wheel();
         }
+
+
     }
 }

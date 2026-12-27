@@ -3,6 +3,7 @@ package dev.waldq.mipp.item;
 import aztech.modern_industrialization.MIComponents;
 
 import dev.technici4n.grandpower.api.ISimpleEnergyItem;
+import dev.waldq.mipp.MIPPComponents;
 
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.item.Item;
@@ -17,13 +18,14 @@ public class ElectricItem extends Item implements ISimpleEnergyItem {
                 .stacksTo(1)
                 .rarity(Rarity.UNCOMMON)
                 .component(MIComponents.ENERGY, 0L)
+                .component(MIPPComponents.BAR_HIDDEN, false)
         );
         this.capacity = capacity;
     }
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
-        return true;
+        return !stack.getOrDefault(MIPPComponents.BAR_HIDDEN, false);
     }
 
     @Override
