@@ -126,14 +126,13 @@ public class DebugJournalItem extends ElectricItem implements IUIHolder<PlayerIn
                             new GlobalPos(serverLevel.dimension(), pos),
                             maxBindings
                     );
-                    var formattedPos = Component.literal(GeneralUtils.formatBlockPos(pos));
-                    var dim = Component.literal(serverLevel.dimension().location().toString());
+                    var dim = serverLevel.dimension();
                     var t = MIPP.text().journal().bindings();
 
                     switch (result) {
-                        case BOUND -> player.displayClientMessage(t.bound(formattedPos, dim), true);
-                        case UNBOUND -> player.displayClientMessage(t.unbound(formattedPos, dim), true);
-                        case BOUND_AND_REMOVED -> player.displayClientMessage(t.boundAndRemoved(formattedPos, dim), true);
+                        case BOUND -> player.displayClientMessage(t.bound(pos, dim), true);
+                        case UNBOUND -> player.displayClientMessage(t.unbound(pos, dim), true);
+                        case BOUND_AND_REMOVED -> player.displayClientMessage(t.boundAndRemoved(pos, dim), true);
                     }
                 }
                 return InteractionResult.sidedSuccess(level.isClientSide());

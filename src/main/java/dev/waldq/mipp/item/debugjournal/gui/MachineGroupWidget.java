@@ -76,11 +76,8 @@ public class MachineGroupWidget extends ParentWidget<MachineGroupWidget> impleme
                         .child(Flow.row()
                                 .child(header)
                                 .child(
-                                        Text.dynamic(() -> MIPP.text().journal().machinesAmount(
-                                                Component.literal(
-                                                        String.valueOf(indicesSupplier.get().size())
-                                                )
-                                        )).asWidget()
+                                        Text.dynamic(() -> MIPP.text().journal().machinesAmount(indicesSupplier.get().size()))
+                                                .asWidget()
                                 )
                         )
                         .onMousePressed((ctx, btn) -> {

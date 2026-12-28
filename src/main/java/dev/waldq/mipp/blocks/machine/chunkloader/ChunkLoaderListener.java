@@ -37,9 +37,7 @@ public class ChunkLoaderListener {
             if (current + clb.getChunksAmount() > maxChunkAmount) {
                 if (!event.getLevel().isClientSide()) {
                     player.displayClientMessage(
-                            MIPP.text().chunkLoader().tooMuch(
-                                    Component.literal(String.valueOf(current))
-                            ),
+                            MIPP.text().chunkLoader().tooMuch(current),
                             true
                     );
                 }

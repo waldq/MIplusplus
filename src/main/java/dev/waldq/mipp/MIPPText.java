@@ -1,9 +1,12 @@
 package dev.waldq.mipp;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.swedz.tesseract.neoforge.lang.annotation.*;
 
 public interface MIPPText {
@@ -62,7 +65,7 @@ public interface MIPPText {
     interface ChunkLoader {
         @WithStyle("red")
         @LangKey(text = "Can't place another loader. You already have %s chunks loaded.")
-        MutableComponent tooMuch(@WithStyle("highlighted") Component amount);
+        MutableComponent tooMuch(@WithStyle("highlighted") int amount);
 
         @WithStyle("yellow")
         @LangKey(text = "Found chunk loaders:")
@@ -70,18 +73,18 @@ public interface MIPPText {
 
         @WithStyle("green")
         @LangKey(text = "----------- %s -----------")
-        MutableComponent line(@WithStyle("highlighted") Component nickname);
+        MutableComponent line(@WithStyle("highlighted") String nickname);
 
         @LangKey(text = "Dimension: %s. Coordinates: %s. Tier: %s. Chunks: %s.")
         MutableComponent info(
-                @WithStyle("highlighted") Component dimension,
+                @WithStyle("highlighted") ResourceKey<Level> dimension,
                 @WithStyle("highlighted") Component coords,
-                @WithStyle("highlighted") Component tier,
-                @WithStyle("highlighted") Component amount
+                @WithStyle("highlighted") String tier,
+                @WithStyle("highlighted") int amount
         );
 
         @LangKey(text = "%s doesn't have any loaders.")
-        MutableComponent noLoaders(@WithStyle("highlighted") Component nickname);
+        MutableComponent noLoaders(@WithStyle("highlighted") String nickname);
 
         @LangKey(text = "Click to teleport")
         MutableComponent clickToTp();
@@ -212,7 +215,7 @@ public interface MIPPText {
         MutableComponent workTime(Component time);
 
         @LangKey(text = "Machines: %s")
-        MutableComponent machinesAmount(Component amount);
+        MutableComponent machinesAmount(int amount);
 
         interface State {
             @LangKey(text = "Tick-crafting")
@@ -305,10 +308,10 @@ public interface MIPPText {
 
         interface Expanded {
             @LangKey(text = "XYZ: %s")
-            MutableComponent position(Component position);
+            MutableComponent position(BlockPos position);
 
             @LangKey(text = "Dimension: %s")
-            MutableComponent dimension(Component dimension);
+            MutableComponent dimension(ResourceKey<Level> dimension);
 
             @LangKey(text = "Cable tier: %s")
             MutableComponent cableTier(Component tier);
@@ -331,15 +334,15 @@ public interface MIPPText {
         interface Bindings {
             @WithStyle("green")
             @LangKey(text = "Machine bound at %s in %s.")
-            MutableComponent bound(Component pos, Component dim);
+            MutableComponent bound(BlockPos pos, ResourceKey<Level> dim);
 
             @WithStyle("red")
             @LangKey(text = "Machine unbound at %s in %s.")
-            MutableComponent unbound(Component pos, Component dim);
+            MutableComponent unbound(BlockPos pos, ResourceKey<Level> dim);
 
             @WithStyle("yellow")
             @LangKey(text = "Machine bound at %s in %s. Oldest binding removed.")
-            MutableComponent boundAndRemoved(Component pos, Component dim);
+            MutableComponent boundAndRemoved(BlockPos pos, ResourceKey<Level> dim);
         }
     }
 

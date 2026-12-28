@@ -14,6 +14,7 @@ import dev.waldq.mipp.network.MIPPPackets;
 import dev.waldq.mipp.worldgen.features.MIPPFeatures;
 import dev.waldq.mipp.worldgen.veins.OreVeinConfigLoader;
 
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 import net.neoforged.bus.api.IEventBus;
@@ -127,6 +128,8 @@ public final class MIPP {
                 .style("highlighted", () -> HIGHLIGHT_STYLE)
 
                 .builtinParsers()
+
+                .parser(String.class, Component::literal)
 
                 .parser("keybind", String.class, () -> MIPPTooltips.KEYBIND_PARSER)
 

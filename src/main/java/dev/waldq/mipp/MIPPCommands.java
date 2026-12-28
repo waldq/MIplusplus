@@ -147,17 +147,17 @@ public final class MIPPCommands {
 
     private static void showLoaderStats(CommandSourceStack source, List<ChunkLoaderSavedData.LoaderInfo> loaders, String nickname) {
         if (loaders.isEmpty()) {
-            source.sendSuccess(() -> MIPP.text().chunkLoader().noLoaders(Component.literal(nickname)), false);
+            source.sendSuccess(() -> MIPP.text().chunkLoader().noLoaders(nickname), false);
             return;
         }
-        source.sendSuccess(() -> MIPP.text().chunkLoader().line(Component.literal(nickname)), false);
+        source.sendSuccess(() -> MIPP.text().chunkLoader().line(nickname), false);
 
         for (var info : loaders) {
             source.sendSuccess(() -> MIPP.text().chunkLoader().info(
-                    Component.literal(info.pos().dimension().location().toString()),
+                    info.pos().dimension(),
                     wrap(info.pos().dimension().location().toString(), info.pos().pos()),
-                    Component.literal(info.tier().name),
-                    Component.literal(String.valueOf(CableTierUtils.CableNumbers.get(info.tier()).partialChunkAmount()))
+                    info.tier().name,
+                    CableTierUtils.CableNumbers.get(info.tier()).partialChunkAmount()
             ), false);
         }
     }

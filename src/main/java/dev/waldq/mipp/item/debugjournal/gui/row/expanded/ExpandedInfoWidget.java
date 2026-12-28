@@ -14,6 +14,7 @@ import dev.waldq.mipp.item.gui.GuiUtils;
 import dev.waldq.mipp.util.CableTierUtils;
 import dev.waldq.mipp.util.GeneralUtils;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -43,12 +44,12 @@ public class ExpandedInfoWidget extends Flow {
 
 
         left.child(Text.comp(
-                        exp.position(Component.literal(GeneralUtils.formatBlockPos(row.pos())))
+                        exp.position(BlockPos.of(row.pos()))
                 ).asWidget()
                         .height(18)
                         .textAlign(Alignment.CenterLeft))
                 .child(Text.comp(
-                        exp.dimension(Component.literal(row.dimension().location().toString()))
+                        exp.dimension(row.dimension())
                 ).asWidget()
                         .height(18))
                 .childIf(row.cableTier() != null,
