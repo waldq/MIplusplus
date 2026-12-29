@@ -1,12 +1,8 @@
 package dev.waldq.mipp;
 
 import aztech.modern_industrialization.util.TagHelper;
-
-
 import com.google.common.collect.Sets;
-import dev.waldq.mipp.blocks.samples.SampleBlock;
 import dev.waldq.mipp.util.ColorUtils;
-
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -14,10 +10,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
-
 import net.swedz.tesseract.neoforge.registry.SortOrder;
 import net.swedz.tesseract.neoforge.registry.common.CommonLootTableBuilders;
 import net.swedz.tesseract.neoforge.registry.common.CommonModelBuilders;
@@ -50,12 +44,6 @@ public final class MIPPBlocks {
     public static void init(IEventBus bus) {
         Registry.init(bus);
     }
-
-    public static final BlockHolder<SampleBlock> SAMPLE_BLOCK = create("sample", "Sample", SampleBlock::new)
-            .withProperties(p -> SampleBlock.createProperties())
-            .withLootTable(CommonLootTableBuilders::self)
-            .withModel(CommonModelBuilders::blockstateOnly)
-            .register();
 
     public static final Map<String, BlockHolder<Block>> COLORED_CASINGS = registerCasings("%s_machine_casing", "%s Machine Casing");
 

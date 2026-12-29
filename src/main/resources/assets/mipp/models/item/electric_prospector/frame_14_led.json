@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mipp:item/electric_prospector",
-    "layer1": "mipp:item/electric_prospector/prospector_screen_14",
-    "layer2": "mipp:item/electric_prospector_led"
-  }
-}

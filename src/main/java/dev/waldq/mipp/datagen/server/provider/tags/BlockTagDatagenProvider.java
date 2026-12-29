@@ -5,15 +5,10 @@ import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPBlocks;
 import dev.waldq.mipp.MIPPTags;
 import dev.waldq.mipp.util.ColorUtils;
-
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.world.level.block.Blocks;
-
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
-
 import net.swedz.tesseract.neoforge.registry.holder.BlockHolder;
 
 import java.util.Comparator;
@@ -27,35 +22,6 @@ public final class BlockTagDatagenProvider extends BlockTagsProvider {
 			ExistingFileHelper existingFileHelper
 	) {
 		super(output, lookupProvider, MIPP.ID, existingFileHelper);
-	}
-
-	private void addSupportsSampleTags() {
-		this.tag(MIPPTags.Blocks.SUPPORTS_SAMPLE)
-				.add(
-						Blocks.BASALT,
-						Blocks.CRIMSON_NYLIUM,
-						Blocks.GRAVEL,
-						Blocks.SOUL_SAND,
-						Blocks.SOUL_SOIL,
-						Blocks.WARPED_NYLIUM
-				)
-				.addTag(BlockTags.DIRT)
-				.addTag(BlockTags.SAND)
-				.addTag(MIPPTags.Blocks.STONES)
-				.addTag(BlockTags.TERRACOTTA);
-
-		this.tag(MIPPTags.Blocks.STONES)
-				.add(Blocks.STONE)
-				.add(Blocks.ANDESITE)
-				.add(Blocks.GRANITE)
-				.add(Blocks.DIORITE)
-				.add(Blocks.TUFF);
-
-		this.tag(MIPPTags.Blocks.NETHER_REPLACEABLE)
-				.add(Blocks.NETHERRACK)
-				.add(Blocks.BASALT)
-				.add(Blocks.BLACKSTONE)
-				.add(Blocks.MAGMA_BLOCK);
 	}
 
 	private void addCasingsTags() {
@@ -118,7 +84,6 @@ public final class BlockTagDatagenProvider extends BlockTagsProvider {
 				this.tag(tag).add(block.get());
 			}
 		}
-		this.addSupportsSampleTags();
 		this.addCasingsTags();
 	}
 	

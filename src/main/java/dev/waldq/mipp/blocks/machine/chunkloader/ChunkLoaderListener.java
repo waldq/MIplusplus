@@ -4,7 +4,6 @@ import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.blocks.machine.blockentity.ElectricChunkLoaderBlockEntity;
 import dev.waldq.mipp.saveddata.ChunkLoaderSavedData;
 
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.ItemInteractionResult;

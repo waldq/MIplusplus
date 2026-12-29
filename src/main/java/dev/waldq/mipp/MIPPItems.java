@@ -2,21 +2,16 @@ package dev.waldq.mipp;
 
 import aztech.modern_industrialization.api.energy.CableTier;
 import com.google.common.collect.Sets;
-
 import dev.waldq.mipp.item.debugjournal.DebugJournalItem;
 import dev.waldq.mipp.item.pipenetworkanalyzer.PipeNetworkAnalyzerItem;
-import dev.waldq.mipp.item.pospector.ProspectorItemBehavior;
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
 import dev.waldq.mipp.item.toolbox.utils.ToolboxEnergyStorage;
 import dev.waldq.mipp.item.toolbox.utils.ToolboxItemHandler;
-
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
-
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.registries.DeferredRegister;
-
 import net.swedz.tesseract.neoforge.registry.SortOrder;
 import net.swedz.tesseract.neoforge.registry.common.CommonModelBuilders;
 import net.swedz.tesseract.neoforge.registry.common.MICommonCapabitilies;
@@ -51,12 +46,6 @@ public final class MIPPItems {
         Registry.include(holder);
         return holder;
     }
-
-    public static final ItemHolder<ProspectorItemBehavior> ELECTRIC_PROSPECTOR = create(
-            "electric_prospector", "Electric Prospector", p -> new ProspectorItemBehavior(p, 3200L),
-            MIPPCreativeTab.Order.TOOLS)
-            .withCapabilities(MICommonCapabitilies::simpleEnergyItem)
-            .register();
 
     public static final ItemHolder<PipeNetworkAnalyzerItem> PIPE_NETWORK_ANALYZER = create(
             "pipe_network_analyzer", "Pipe Network Analyzer", PipeNetworkAnalyzerItem::new,

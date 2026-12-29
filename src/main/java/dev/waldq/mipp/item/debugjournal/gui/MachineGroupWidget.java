@@ -9,15 +9,12 @@ import brachy.modularui.widget.ParentWidget;
 import brachy.modularui.widget.Widget;
 import brachy.modularui.widgets.ButtonWidget;
 import brachy.modularui.widgets.layout.Flow;
-
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.client.ClientMachineOverlays;
 import dev.waldq.mipp.item.debugjournal.utils.MachineRow;
 import dev.waldq.mipp.item.debugjournal.utils.session.GroupMode;
-
 import dev.waldq.mipp.item.gui.widgets.ClearableParentWidget;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 
 import java.util.List;
 import java.util.function.Consumer;

@@ -4,14 +4,11 @@ import aztech.modern_industrialization.client.machines.MachineBlockEntityRendere
 import aztech.modern_industrialization.client.machines.multiblocks.MultiblockMachineBER;
 import aztech.modern_industrialization.machines.MachineBlock;
 import aztech.modern_industrialization.machines.multiblocks.MultiblockMachineBlockEntity;
-
-import dev.waldq.mipp.client.MIPPItemProperties;
 import dev.waldq.mipp.item.debugjournal.gui.JournalPaletteLoader;
 import dev.waldq.mipp.item.pipenetworkanalyzer.PipeNetworkAnalyzerItem;
-import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 import dev.waldq.mipp.item.toolbox.gui.screens.ToolboxInventoryScreen;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 import dev.waldq.mipp.network.packet.toolbox.ToolboxSelectPacket;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -20,7 +17,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -32,7 +28,6 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.common.NeoForge;
-
 import net.swedz.tesseract.api.Assert;
 import net.swedz.tesseract.config.ConfigManager;
 import net.swedz.tesseract.neoforge.config.ModConfigFileAccess;
@@ -104,11 +99,6 @@ public final class MIPPClient {
                 }
             }
         }
-    }
-
-    @SubscribeEvent
-    public static void registerItemProperties(FMLClientSetupEvent event) {
-        event.enqueueWork(MIPPItemProperties::register);
     }
 
     @SubscribeEvent

@@ -3,32 +3,21 @@ package dev.waldq.mipp;
 import aztech.modern_industrialization.MIText;
 import aztech.modern_industrialization.api.energy.CableTier;
 import aztech.modern_industrialization.util.TextHelper;
-
 import com.mojang.logging.LogUtils;
-
 import dev.waldq.mipp.blocks.machine.component.ChunkLoaderComponent;
 import dev.waldq.mipp.datagen.DatagenDelegator;
 import dev.waldq.mipp.datagen.client.provider.LanguageDatagenProvider;
 import dev.waldq.mipp.item.debugjournal.DebugJournalItem;
 import dev.waldq.mipp.network.MIPPPackets;
-import dev.waldq.mipp.worldgen.features.MIPPFeatures;
-import dev.waldq.mipp.worldgen.veins.OreVeinConfigLoader;
-
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
-
 import net.swedz.tesseract.api.Assert;
 import net.swedz.tesseract.config.ConfigManager;
 import net.swedz.tesseract.neoforge.capabilities.CapabilitiesListeners;
@@ -40,7 +29,6 @@ import net.swedz.tesseract.neoforge.lang.LangManager;
 import net.swedz.tesseract.neoforge.registry.holder.BlockHolder;
 import net.swedz.tesseract.neoforge.registry.holder.ItemHolder;
 import net.swedz.tesseract.neoforge.tooltip.Parser;
-
 import org.slf4j.Logger;
 
 import static aztech.modern_industrialization.MITooltips.DEFAULT_STYLE;
@@ -55,8 +43,6 @@ public final class MIPP {
 
     private static MIPPText TEXT;
     private static MIPPConfig CONFIG;
-
-    private static final OreVeinConfigLoader ORE_VEIN_CONFIG_LOADER = new OreVeinConfigLoader();
 
     public static final Logger LOGGER = LogUtils.getLogger();
 
@@ -73,15 +59,10 @@ public final class MIPP {
         MIPPRecipeTypes.init(bus);
         DebugJournalItem.SIMPLE_FACTORY.init();
 
-        MIPPFeatures.register(bus);
-
         ChunkLoaderComponent.init(bus);
-        NeoForge.EVENT_BUS.register(this);
 
         MIPPMenuTypes.init(bus);
         MIPPCreativeTab.init(bus);
-
-        bus.addListener(RegisterDataMapTypesEvent.class, MIPPDataMaps::register);
 
         bus.register(new DatagenDelegator());
 
@@ -158,7 +139,4 @@ public final class MIPP {
         LanguageDatagenProvider.include(instance);
         TEXT = instance.lang();
     }
-
-    @SubscribeEvent
-    public void onAddReloadListeners(AddReloadListenerEvent event) {event.addListener(ORE_VEIN_CONFIG_LOADER);}
 }

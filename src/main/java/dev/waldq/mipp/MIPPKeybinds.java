@@ -1,9 +1,9 @@
 package dev.waldq.mipp;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 import dev.waldq.mipp.item.toolbox.gui.screens.ToolboxPriorityScreen;
 import dev.waldq.mipp.item.toolbox.gui.screens.ToolboxWheelScreen;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 import dev.waldq.mipp.network.packet.toolbox.ToolboxOpenInventoryPacket;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;

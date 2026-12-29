@@ -33,9 +33,6 @@ public final class MIPPTags {
 
     public interface Blocks {
 
-        TagKey<Block> STONES             = block("stones");
-        TagKey<Block> NETHER_REPLACEABLE = block("nether_replaceable");
-        TagKey<Block> SUPPORTS_SAMPLE    = block("supports_sample");
         TagKey<Block> CASINGS            = block("casings");
         TagKey<Block> CASINGS_BASE       = block("casings/base");
         TagKey<Block> CASINGS_PIPE       = block("casings/pipe");

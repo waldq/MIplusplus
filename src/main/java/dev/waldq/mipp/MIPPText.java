@@ -26,9 +26,6 @@ public interface MIPPText {
     NetworkAnalyzer networkAnalyzer();
 
     @TextSubSection
-    Prospector prospector();
-
-    @TextSubSection
     Journal journal();
 
     @TextSubSection
@@ -56,10 +53,6 @@ public interface MIPPText {
     interface ProcessConditions {
         @LangKey(text = "Generates %s")
         MutableComponent energyGenerationTooltip(@WithStyle("highlighted") Component energy);
-
-        @WithStyle("gray")
-        @LangKey(text = "Requires vein below machine: %s")
-        MutableComponent veinUnderneathTooltip(@WithStyle("highlighted") Component veinName);
     }
 
     interface ChunkLoader {
@@ -137,48 +130,6 @@ public interface MIPPText {
         @WithStyle("red")
         @LangKey(text = "No inventories are connected to this network.")
         MutableComponent emptyNetwork();
-    }
-
-    interface Prospector {
-        @LangKey(text = "- Press %s to search for nearby ore veins. Click a chat message to set it as a target.")
-        @WithStyle("tooltip")
-        MutableComponent help1(
-                @Parsed("keybind") @WithStyle("highlighted") String keybind1
-        );
-
-        @LangKey(text = "- Press %s + %s to open the ore vein map.")
-        @WithStyle("tooltip")
-        MutableComponent help2(
-                @Parsed("keybind") @WithStyle("highlighted") String keybind1,
-                @Parsed("keybind") @WithStyle("highlighted") String keybind2
-        );
-
-        @LangKey(text = "- Press %s again to clear selected target.")
-        @WithStyle("tooltip")
-        MutableComponent help3(
-                @Parsed("keybind") @WithStyle("highlighted") String keybind1
-        );
-
-        @WithStyle("red")
-        @LangKey(text = "Not enough energy. Requires %s to scan.")
-        MutableComponent energyNotice(Component energy);
-
-        @WithStyle("yellow")
-        @LangKey(text = "=== Searching for nearby ore veins ===")
-        MutableComponent searchingLarge();
-
-        @LangKey(text = "Searching for nearby ore veins.")
-        MutableComponent searchingLocal();
-
-        @LangKey(text = "Found %s approximately %s blocks away.")
-        MutableComponent foundVein(@WithStyle("highlighted") Component veinString, @WithStyle("highlighted") Component distance);
-
-        @WithStyle("red")
-        @LangKey(text = "There are no ore veins nearby!")
-        MutableComponent noVeins();
-
-        @LangKey(text = "All resources")
-        MutableComponent allRes();
     }
 
     interface Journal {

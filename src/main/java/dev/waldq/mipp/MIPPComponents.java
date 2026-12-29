@@ -1,19 +1,15 @@
 package dev.waldq.mipp;
 
 import com.mojang.serialization.Codec;
-
-import dev.waldq.mipp.item.component.BlockTracker;
 import dev.waldq.mipp.item.component.DebugJournalPreferences;
 import dev.waldq.mipp.item.component.ToolboxPriorities;
 import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
-
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -24,14 +20,6 @@ import java.util.function.Supplier;
 public final class MIPPComponents {
     private static final DeferredRegister.DataComponents COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MIPP.ID);
-
-    // for compass
-    public static final Supplier<DataComponentType<BlockTracker>> BLOCK_TRACKER =
-            create("chunk_tracker", BlockTracker.CODEC, BlockTracker.STREAM_CODEC);
-
-    // for spinning during prospector scanning
-    public static final Supplier<DataComponentType<Boolean>> IS_SCANNING =
-            create("is_scanning", Codec.BOOL, ByteBufCodecs.BOOL);
 
     public static final Supplier<DataComponentType<UUID>> UUID =
             create("uuid", UUIDUtil.CODEC, UUIDUtil.STREAM_CODEC);

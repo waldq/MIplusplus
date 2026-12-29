@@ -1,9 +1,8 @@
-package dev.waldq.mipp.blocks.machine;
+package dev.waldq.mipp;
 
 import aztech.modern_industrialization.api.energy.CableTier;
 import aztech.modern_industrialization.machines.recipe.MachineRecipeType;
 import com.google.common.collect.Maps;
-import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.blocks.machine.blockentity.ElectricChunkLoaderBlockEntity;
 import dev.waldq.mipp.blocks.machine.chunkloader.ChunkLoaderBlock;
 import net.minecraft.resources.ResourceLocation;

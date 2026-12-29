@@ -1,18 +1,15 @@
 package dev.waldq.mipp.datagen.server;
 
-import dev.waldq.mipp.datagen.server.provider.datamaps.DataMapDatagenProvider;
 import dev.waldq.mipp.datagen.server.provider.loottable.BlockLootTableDatagenProvider;
 import dev.waldq.mipp.datagen.server.provider.recipes.CommonRecipesServerDatagenProvider;
 import dev.waldq.mipp.datagen.server.provider.recipes.MachineItemRecipesServerDatagenProvider;
 import dev.waldq.mipp.datagen.server.provider.tags.BlockTagDatagenProvider;
 import dev.waldq.mipp.datagen.server.provider.tags.ItemTagDatagenProvider;
-
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import java.util.List;
@@ -21,7 +18,6 @@ import java.util.function.Function;
 
 public final class DatagenDelegatorServer {
 	public static void configure(GatherDataEvent event) {
-		add(event, DataMapDatagenProvider::new);
 		addLootTable(event, BlockLootTableDatagenProvider::new);
 		add(event, CommonRecipesServerDatagenProvider::new);
 		add(event, MachineItemRecipesServerDatagenProvider::new);

@@ -5,7 +5,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ComponentItemHandler;
 
-import static dev.waldq.mipp.item.toolbox.utils.ToolboxUtils.*;
+import static dev.waldq.mipp.item.toolbox.utils.ToolboxUtils.TOOL_SLOTS;
+import static dev.waldq.mipp.item.toolbox.utils.ToolboxUtils.TOTAL_SLOTS;
 
 public class ToolboxItemHandler extends ComponentItemHandler {
 

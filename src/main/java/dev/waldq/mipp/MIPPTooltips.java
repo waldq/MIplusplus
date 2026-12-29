@@ -56,16 +56,6 @@ public final class MIPPTooltips {
             )
     );
 
-    public static final TooltipAttachment ELECTRIC_PROSPECTOR = TooltipAttachment.multilines(
-            MIPPItems.ELECTRIC_PROSPECTOR,
-            List.of(
-                    MIPP.text().prospector().help1("use"),
-                    MIPP.text().prospector().help2("sneak", "use"),
-                    MIPP.text().prospector().help3("use")
-
-            )
-    );
-
     public static final TooltipAttachment TOOLBOX = TooltipAttachment.multilines(
             MIPPItems.TOOLBOX,
             List.of(

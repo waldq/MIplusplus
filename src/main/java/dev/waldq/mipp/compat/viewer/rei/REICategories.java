@@ -7,7 +7,7 @@ import aztech.modern_industrialization.inventory.SlotPositions;
 import aztech.modern_industrialization.machines.guicomponents.ProgressBar;
 
 import dev.waldq.mipp.MIPP;
-import dev.waldq.mipp.blocks.machine.MIPPMachines;
+import dev.waldq.mipp.MIPPMachines;
 
 public class REICategories {
     public static void registerTurbineREICategory() {

@@ -7,7 +7,7 @@ import aztech.modern_industrialization.machines.multiblocks.*;
 import aztech.modern_industrialization.machines.recipe.MachineRecipeType;
 
 import dev.waldq.mipp.MIPP;
-import dev.waldq.mipp.blocks.machine.MIPPMachines;
+import dev.waldq.mipp.MIPPMachines;
 
 import static aztech.modern_industrialization.machines.multiblocks.HatchTypes.ENERGY_OUTPUT;
 

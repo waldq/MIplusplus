@@ -1,23 +1,17 @@
 package dev.waldq.mipp.datagen.server.provider.recipes;
 
 import aztech.modern_industrialization.MI;
-
-import aztech.modern_industrialization.MIItem;
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPBlocks;
 import dev.waldq.mipp.MIPPItems;
 import dev.waldq.mipp.util.ColorUtils;
-
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
-
 import net.neoforged.neoforge.data.event.GatherDataEvent;
-
-import net.swedz.tesseract.neoforge.compat.mi.material.part.MIMaterialParts;
 import net.swedz.tesseract.neoforge.compat.mi.recipe.MIMachineRecipeBuilder;
 import net.swedz.tesseract.neoforge.compat.vanilla.recipe.ShapedRecipeBuilder;
 import net.swedz.tesseract.neoforge.compat.vanilla.recipe.ShapelessRecipeBuilder;
@@ -89,22 +83,6 @@ public class CommonRecipesServerDatagenProvider extends RecipesServerDatagenProv
     }
 
     private static void tools(RecipeOutput output) {
-        addBasicCraftingRecipes(
-                "tools", "electric_prospector", true,
-                MIPPItems.ELECTRIC_PROSPECTOR.asItem(), 1,
-                r -> r
-                        .define('G', Items.GLOWSTONE_DUST)
-                        .define('I', "#c:plates/iron")
-                        .define('B', MI.id("analog_circuit"))
-                        .define('c', MI.id("capacitor"))
-                        .define('i', MI.id("inductor"))
-                        .define('r', MI.id("resistor"))
-                        .pattern(" G ")
-                        .pattern("IBI")
-                        .pattern("cri"),
-                output
-        );
-
         addBasicCraftingRecipes(
                 "tools", "pipe_network_analyzer", true,
                 MIPPItems.PIPE_NETWORK_ANALYZER.asItem(), 1,

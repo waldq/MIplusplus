@@ -4,7 +4,6 @@ import aztech.modern_industrialization.MIText;
 import aztech.modern_industrialization.api.energy.CableTier;
 import aztech.modern_industrialization.machines.MachineBlockEntity;
 import aztech.modern_industrialization.util.TextHelper;
-
 import brachy.modularui.api.IUIHolder;
 import brachy.modularui.api.drawable.IDrawable;
 import brachy.modularui.api.drawable.Text;
@@ -21,7 +20,6 @@ import brachy.modularui.widgets.ScrollingTextWidget;
 import brachy.modularui.widgets.ToggleButton;
 import brachy.modularui.widgets.layout.Flow;
 import brachy.modularui.widgets.menu.DropdownWidget;
-
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.client.ClientMachineOverlays;
@@ -38,8 +36,6 @@ import dev.waldq.mipp.item.gui.widgets.ClearableParentWidget;
 import dev.waldq.mipp.item.gui.widgets.TextEnumDropdownWidget;
 import dev.waldq.mipp.saveddata.DebugJournalSavedData;
 import dev.waldq.mipp.util.CableTierUtils;
-import dev.waldq.mipp.util.GeneralUtils;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;

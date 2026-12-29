@@ -17,12 +17,12 @@
     "mi.debugjournal.CrafterComponentMixin",
     "mi.debugjournal.GeneratorMachineBlockEntityMixin",
     "mi.debugjournal.GeneratorMultiblockBlockEntityMixin",
+    "mi.debugjournal.MachineBlockMixin",
     "mi.debugjournal.UpgradeComponentMixin",
     "mi.toolbox.ActivateItemPacketMixin",
     "mui.ModularNetworkSideMixin",
     "tesseract.AbstractModularCrafterComponentMixin",
     "vanilla.BlockBehaviourBlockStateBaseMixin",
-    "vanilla.OreVeinifierMixin",
     "vanilla.PlayerMixin",
     "vanilla.ServerPlayerGameModeMixin"
   ],
