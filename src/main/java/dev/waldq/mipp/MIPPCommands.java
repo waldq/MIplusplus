@@ -29,7 +29,7 @@ import static net.minecraft.commands.arguments.coordinates.BlockPosArgument.bloc
 import static net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos;
 
 @EventBusSubscriber(modid = MIPP.ID)
-public class MIPPCommands {
+public final class MIPPCommands {
     @SubscribeEvent
     private static void registerCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(literal("mipp")

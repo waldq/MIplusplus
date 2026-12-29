@@ -2,9 +2,7 @@ package dev.waldq.mipp.datagen.client.provider;
 
 import com.google.common.collect.Sets;
 
-import dev.waldq.mipp.MIPP;
-import dev.waldq.mipp.MIPPItems;
-import dev.waldq.mipp.MIPPTags;
+import dev.waldq.mipp.*;
 import dev.waldq.mipp.blocks.machine.MIPPMachines;
 
 import net.neoforged.neoforge.common.data.LanguageProvider;
@@ -46,6 +44,10 @@ public final class LanguageDatagenProvider extends LanguageProvider
 //			this.add(fluid.block().get(), fluid.identifier().englishName());
 //		}
 
+		for (var bind : MIPPKeybinds.Registry.getMappings()) {
+			this.add(bind.descriptionId(), bind.englishName());
+		}
+
 		MIPPMachines.RecipeTypes.getRecipeTypeNames().forEach((recipeType, englishName) -> {
 			this.add("rei_categories.%s.%s".formatted(MIPP.ID, recipeType.getPath()), englishName);
 		});
@@ -78,5 +80,6 @@ public final class LanguageDatagenProvider extends LanguageProvider
 		MIDatagenHooks.Client.withLanguageHook(this, MIPP.ID);
 		
 		this.add("itemGroup.%s.%s".formatted(MIPP.ID, MIPP.ID), MIPP.NAME);
+		this.add(MIPPKeybinds.CATEGORY, MIPP.NAME);
 	}
 }

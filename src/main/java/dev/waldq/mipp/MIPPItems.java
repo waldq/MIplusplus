@@ -6,10 +6,15 @@ import com.google.common.collect.Sets;
 import dev.waldq.mipp.item.debugjournal.DebugJournalItem;
 import dev.waldq.mipp.item.pipenetworkanalyzer.PipeNetworkAnalyzerItem;
 import dev.waldq.mipp.item.pospector.ProspectorItemBehavior;
+import dev.waldq.mipp.item.toolbox.ToolboxItem;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxEnergyStorage;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxItemHandler;
 
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import net.swedz.tesseract.neoforge.registry.SortOrder;
@@ -59,10 +64,29 @@ public final class MIPPItems {
             .withModelBuilder(CommonModelBuilders::generated)
             .register();
 
-    public static final ItemHolder<DebugJournalItem> DEBUG_JOURNAL = create( // TODO
+    public static final ItemHolder<DebugJournalItem> DEBUG_JOURNAL = create(
             "debug_journal", "Debug Journal", p -> new DebugJournalItem(p, CableTier.HV, 12800, 10),
             MIPPCreativeTab.Order.TOOLS)
             .withCapabilities(MICommonCapabitilies::simpleEnergyItem)
+            .withModelBuilder(CommonModelBuilders::generated)
+            .register();
+
+    public static final ItemHolder<ToolboxItem> TOOLBOX = create(
+            "industrialists_toolbox", "Industrialist's Toolbox", ToolboxItem::new,
+            MIPPCreativeTab.Order.TOOLS)
+            .tag(ItemTags.DYEABLE)
+            .withProperties(p -> p.stacksTo(1))
+            .withCapabilities((toolbox, event) ->
+                    event.registerItem(
+                            Capabilities.ItemHandler.ITEM,
+                            (stack, ctx) -> new ToolboxItemHandler(stack),
+                            toolbox
+                    )
+            )
+            .withCapabilities(ToolboxEnergyStorage::create)
+            .withModelBuilder(holder -> CommonModelBuilders.generatedOverlayed(
+                    holder, "toolbox/industrialists_toolbox"
+            ))
             .register();
 
     public static final ItemHolder<Item> ENERGY_ZAP = create(

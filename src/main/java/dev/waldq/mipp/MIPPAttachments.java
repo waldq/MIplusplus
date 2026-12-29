@@ -11,7 +11,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.function.Supplier;
 
-public class MIPPAttachments {
+public final class MIPPAttachments {
     public static void init(IEventBus bus) {
         ATTACHMENT_TYPES.register(bus);
     }

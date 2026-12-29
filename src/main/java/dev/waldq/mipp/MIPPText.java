@@ -3,6 +3,7 @@ package dev.waldq.mipp;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
+import net.minecraft.world.item.ItemStack;
 import net.swedz.tesseract.neoforge.lang.annotation.*;
 
 public interface MIPPText {
@@ -26,6 +27,9 @@ public interface MIPPText {
 
     @TextSubSection
     Journal journal();
+
+    @TextSubSection
+    Toolbox toolbox();
 
     interface Binds {
         @LangKey(text = "Alt")
@@ -337,5 +341,56 @@ public interface MIPPText {
             @LangKey(text = "Machine bound at %s in %s. Oldest binding removed.")
             MutableComponent boundAndRemoved(Component pos, Component dim);
         }
+    }
+
+    interface Toolbox {
+        @TextSubSection
+        Targets targets();
+
+        @TextSubSection
+        Tabs tabs();
+
+        @WithStyle("gray")
+        @LangKey(text = "Selected: %s")
+        MutableComponent selected(ItemStack stack);
+
+        @WithStyle("tooltip")
+        @LangKey(text = "- Press %s while held to open inventory.")
+        MutableComponent help1(@Parsed("keybind") @WithStyle("highlighted") String keybind);
+
+        @WithStyle("tooltip")
+        @LangKey(text = "- Press %s while held to open priorities screen.")
+        MutableComponent help2(@Parsed("keybind") @WithStyle("highlighted") String keybind);
+
+        @WithStyle("tooltip")
+        @LangKey(text = "- Press %s while held to open selection wheel.")
+        MutableComponent help3(@Parsed("keybind") @WithStyle("highlighted") String keybind);
+
+        interface Targets {
+            @LangKey(text = "Block")
+            MutableComponent block();
+
+            @LangKey(text = "Machine")
+            MutableComponent machine();
+
+            @LangKey(text = "Pipe Connection")
+            MutableComponent pipeConnection();
+
+            @LangKey(text = "Pipe Center")
+            MutableComponent pipeCenter();
+        }
+
+        interface Tabs {
+            @LangKey(text = "Inventory")
+            MutableComponent inventory();
+
+            @LangKey(text = "Priorities")
+            MutableComponent priorities();
+
+            @LangKey(text = "Selection Wheel")
+            MutableComponent wheel();
+        }
+
+
     }
 }

@@ -46,7 +46,7 @@ import static aztech.modern_industrialization.MITooltips.DEFAULT_STYLE;
 import static aztech.modern_industrialization.MITooltips.HIGHLIGHT_STYLE;
 
 @Mod(MIPP.ID)
-public class MIPP {
+public final class MIPP {
     public static final String ID = "mipp";
     public static final String NAME = "MI++";
 
@@ -60,7 +60,7 @@ public class MIPP {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public MIPP(IEventBus bus, ModContainer container) {
-        setupText(bus, container);
+        setupText();
         setupConfig(bus, container);
 
         MIPPAttachments.init(bus);
@@ -77,7 +77,7 @@ public class MIPP {
         ChunkLoaderComponent.init(bus);
         NeoForge.EVENT_BUS.register(this);
 
-
+        MIPPMenuTypes.init(bus);
         MIPPCreativeTab.init(bus);
 
         bus.addListener(RegisterDataMapTypesEvent.class, MIPPDataMaps::register);
@@ -119,7 +119,7 @@ public class MIPP {
         return TEXT;
     }
 
-    private void setupText(IEventBus bus, ModContainer container) {
+    private void setupText() {
         var instance = new LangManager(ID)
                 .builtinColorStyles()
                 .style("tooltip", () -> DEFAULT_STYLE)
@@ -133,23 +133,20 @@ public class MIPP {
                 .parser("percentage", float.class, () -> (value) -> Parser.FLOAT_PERCENTAGE.parse(value, 0))
 
                 .parser(
-                        "eu_per_tick", long.class, () -> (value) ->
-                        {
+                        "eu_per_tick", long.class, () -> (value) -> {
                             var amount = TextHelper.getAmountGeneric(value);
                             return MIText.EuT.text(amount.digit(), amount.unit());
                         }
                 )
                 .parser(
-                        "eu", long.class, () -> (value) ->
-                        {
+                        "eu", long.class, () -> (value) -> {
                             var amount = TextHelper.getAmountGeneric(value);
                             return MIText.Eu.text(amount.digit(), amount.unit());
                         }
                 )
-
                 .parser("short", CableTier.class, () -> MIParser.CABLE_TIER_SHORT)
-                .parser(EuCostTransformer.class, () -> MIParser.EU_COST_TRANSFORMER_PARSER)
 
+                .parser(EuCostTransformer.class, () -> MIParser.EU_COST_TRANSFORMER_PARSER)
 
                 .parser("enchantment_level", int.class, () -> Parser.ENCHANTMENT_LEVEL)
 

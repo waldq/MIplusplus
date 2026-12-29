@@ -1,0 +1,9 @@
+{
+  "values": [
+    "modern_industrialization:steam_mining_drill",
+    {
+      "id": "extended_industrialization:steam_chainsaw",
+      "required": false
+    }
+  ]
+}

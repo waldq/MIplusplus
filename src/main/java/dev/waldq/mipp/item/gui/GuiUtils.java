@@ -1,30 +1,36 @@
 package dev.waldq.mipp.item.gui;
 
 import aztech.modern_industrialization.machines.recipe.MachineRecipe;
+import aztech.modern_industrialization.util.FluidHelper;
 import aztech.modern_industrialization.util.TextHelper;
 
 import brachy.modularui.api.drawable.IDrawable;
 import brachy.modularui.api.value.IValue;
 import brachy.modularui.drawable.ItemDrawable;
 import brachy.modularui.screen.RichTooltip;
+import brachy.modularui.screen.viewport.ModularGuiContext;
 import brachy.modularui.utils.Alignment;
 import brachy.modularui.utils.LangUtil;
 import brachy.modularui.value.ObjectValue;
 import brachy.modularui.widget.Widget;
 import brachy.modularui.widgets.FluidDisplayWidget;
 import brachy.modularui.widgets.ItemDisplayWidget;
-
 import brachy.modularui.widgets.ScrollingTextWidget;
 import brachy.modularui.widgets.layout.Flow;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
+
 import net.neoforged.neoforge.fluids.FluidStack;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public final class GuiUtils {
     public static ItemDisplayWidget emptyItemSlot() {
@@ -46,55 +52,43 @@ public final class GuiUtils {
                 .map(s -> s.copyWithCount(input.amount()))
                 .toArray(ItemStack[]::new);
 
-        return itemSlot(stacks)
-                .tooltipDynamic(tooltip -> {
-                    if (stacks.length > 0) {
-                        var chance = TextHelper.getProbabilityTooltip(input.probability(), true);
-                        if (chance != null) tooltip.addLine(chance);
-                    }
-                });
+        return itemSlot(cyclingValue(ItemStack.class, stacks, ItemStack.EMPTY), input.probability(), true);
     }
 
     public static ItemDisplayWidget itemSlot(MachineRecipe.ItemOutput output) {
-        var stack = output.getStack();
-
-        return itemSlot(stack)
-                .tooltipDynamic(tooltip -> {
-                    if (stack.isEmpty()) return;
-                    var chance = TextHelper.getProbabilityTooltip(output.probability(), false);
-                    if (chance != null) tooltip.addLine(chance);
-                });
+        return itemSlot(new ObjectValue<>(ItemStack.class, output.getStack()), output.probability(), false);
     }
 
     public static ItemDisplayWidget itemSlot(ItemStack[] stacks) {
-        var value = new ObjectValue.Dynamic<>(
-                ItemStack.class,
-                () -> cycle(stacks, ItemStack.EMPTY),
-                s -> {}
-        );
-
-        return itemSlot(value);
+        return itemSlot(cyclingValue(ItemStack.class, stacks, ItemStack.EMPTY));
     }
 
     public static ItemDisplayWidget itemSlot(ItemStack stack) {
-        var value = new ObjectValue.Dynamic<>(
-                ItemStack.class,
-                () -> stack,
-                s -> {}
-        );
-
-        return itemSlot(value);
+        return itemSlot(new ObjectValue<>(ItemStack.class, stack), 1f, false);
     }
 
     public static ItemDisplayWidget itemSlot(IValue<ItemStack> value) {
-        return new ItemDisplayWidget()
+        return itemSlot(value, 1f, false);
+    }
+
+    public static ItemDisplayWidget itemSlot(IValue<ItemStack> value, float probability, boolean input) {
+        return new ItemDisplayWidget() {
+            @Override
+            public void drawForeground(ModularGuiContext ctx) {
+                if (!isHovering() || !ctx.isMouseItemEmpty() || ctx.getUISettings().drawTooltipExternally()) return;
+                var stack = value.getOrDefault(ItemStack.EMPTY);
+                if (stack.isEmpty()) return;
+                ctx.getGraphics().renderTooltip(
+                        ctx.getFont(), getItemTooltipLines(stack, probability, input), stack.getTooltipImage(), stack, ctx.getAbsMouseX(), ctx.getAbsMouseY()
+                );
+            }
+        }
                 .item(value)
-                .displayAmount(value.getValue().getCount() > 1)
+                .displayAmount(true)
                 .tooltipAutoUpdate(true)
                 .tooltipDynamic(t -> {
-                    var stack = value.getValue();
-                    if (stack.isEmpty()) return;
-                    t.addFromItem(stack);
+                    var stack = value.getOrDefault(ItemStack.EMPTY);
+                    getItemTooltipLines(stack, probability, input).forEach(t::addLine);
                 });
     }
 
@@ -103,51 +97,39 @@ public final class GuiUtils {
                 .map(s -> s.copyWithAmount(Math.toIntExact(input.amount())))
                 .toArray(FluidStack[]::new);
 
-        return fluidSlot(stacks)
-                .tooltipDynamic(tooltip -> {
-                    if (stacks.length > 0) {
-                        var chance = TextHelper.getProbabilityTooltip(input.probability(), true);
-                        if (chance != null) tooltip.addLine(chance);
-                    }
-                });
+        return fluidSlot(cyclingValue(FluidStack.class, stacks, FluidStack.EMPTY), input.probability(), true);
     }
 
     public static FluidDisplayWidget fluidSlot(MachineRecipe.FluidOutput output) {
         var stack = new FluidStack(output.fluid(), Math.toIntExact(output.amount()));
-        return fluidSlot(stack)
-                .tooltipDynamic(tooltip -> {
-                    if (stack.isEmpty()) return;
-                    var chance = TextHelper.getProbabilityTooltip(output.probability(), false);
-                    if (chance != null) tooltip.addLine(chance);
-                });
+        return fluidSlot(new ObjectValue<>(FluidStack.class, stack), output.probability(), false);
     }
 
     public static FluidDisplayWidget fluidSlot(FluidStack[] stacks) {
-        var value = new ObjectValue.Dynamic<>(
-                FluidStack.class,
-                () -> cycle(stacks, FluidStack.EMPTY),
-                s -> {}
-        );
-
-        return fluidSlot(value);
+        return fluidSlot(cyclingValue(FluidStack.class, stacks, FluidStack.EMPTY), 1f, false);
     }
 
     public static FluidDisplayWidget fluidSlot(FluidStack stack) {
-        var value = new ObjectValue.Dynamic<>(
-                FluidStack.class,
-                () -> stack,
-                s -> {}
-        );
-
-        return fluidSlot(value);
+        return fluidSlot(new ObjectValue<>(FluidStack.class, stack), 1f, false);
     }
 
-    public static FluidDisplayWidget fluidSlot(IValue<FluidStack> value) {
-        return new FluidDisplayWidget()
+    public static FluidDisplayWidget fluidSlot(IValue<FluidStack> value, float probability, boolean input) {
+        return new FluidDisplayWidget() {
+            @Override
+            public void drawForeground(ModularGuiContext ctx) {
+                if (!isHovering() || !ctx.isMouseItemEmpty() || ctx.getUISettings().drawTooltipExternally()) return;
+                var stack = value.getOrDefault(FluidStack.EMPTY);
+                if (stack.isEmpty()) return;
+                ctx.getGraphics().renderComponentTooltip(
+                        ctx.getFont(), getFluidTooltipLines(stack, probability, input), ctx.getAbsMouseX(), ctx.getAbsMouseY()
+                );
+            }
+        }
                 .background(Textures.MI_FLUID_SLOT)
                 .value(value)
                 .displayAmount(false)
-                .fluidTooltip(GuiUtils::fluidTooltip);
+                .fluidTooltip((tooltip, stack) ->
+                        getFluidTooltipLines(stack, probability, input).forEach(tooltip::addLine));
     }
 
     public static Widget<Flow> namedItemLikeWidget(ItemLike itemLike, Component comp) {
@@ -159,12 +141,7 @@ public final class GuiUtils {
     }
 
     public static Widget<Flow> namedItemLikeWidget(ItemLike itemLike, Component comp, int itemSize, int textHeight) {
-        return Flow.row()
-                .sizeRel(1f)
-                .childPadding(4)
-                .crossAxisAlignment(Alignment.CrossAxis.CENTER)
-                .child(new ItemDrawable(itemLike).asWidget().size(itemSize))
-                .child(new ScrollingTextWidget(comp).height(textHeight).expanded());
+        return namedItemLikeWidget(new ItemDrawable(itemLike), comp, itemSize, textHeight);
     }
 
     public static Widget<Flow> namedItemLikeWidget(IDrawable drawable, Component comp) {
@@ -185,21 +162,7 @@ public final class GuiUtils {
     }
 
     public static void fluidTooltip(RichTooltip tooltip, FluidStack stack) {
-        if (stack.isEmpty()) return;
-
-        tooltip.addLine(stack.getHoverName());
-        tooltip.addLine(
-                Component.literal(stack.getAmount() + " mB")
-                        .withStyle(ChatFormatting.GRAY)
-        );
-        if (Minecraft.getInstance().options.advancedItemTooltips) {
-            tooltip.addLine(
-                    Component.literal(
-                            BuiltInRegistries.FLUID.getKey(stack.getFluid()).toString()
-                    ).withStyle(ChatFormatting.DARK_GRAY)
-            );
-        }
-        tooltip.add(LangUtil.getFluidModName(stack));
+        getFluidTooltipLines(stack, 1f, false).forEach(tooltip::addLine);
     }
 
     private static <T> T cycle(T[] values, T fallback) {
@@ -208,6 +171,46 @@ public final class GuiUtils {
 
         int i = (int) (System.currentTimeMillis() / 1000 % values.length);
         return values[i];
+    }
+
+    private static <T> IValue<T> cyclingValue(Class<T> type, T[] values, T empty) {
+        return new ObjectValue.Dynamic<>(
+                type,
+                () -> cycle(values, empty),
+                v -> {}
+        );
+    }
+
+    private static void addChance(List<Component> lines, float probability, boolean input) {
+        var chance = TextHelper.getProbabilityTooltip(probability, input);
+        if (chance != null) lines.add(chance.copy().withStyle(ChatFormatting.GOLD));
+    }
+
+    private static List<Component> getItemTooltipLines(ItemStack stack, float probability, boolean input) {
+        if (stack.isEmpty()) return List.of();
+        var lines = new ArrayList<>(Screen.getTooltipFromItem(Minecraft.getInstance(), stack));
+        addChance(lines, probability, input);
+        return lines;
+    }
+
+    private static List<Component> getFluidTooltipLines(FluidStack stack, float probability, boolean input) {
+        if (stack.isEmpty()) return List.of();
+
+        var lines = new ArrayList<Component>();
+        lines.add(stack.getHoverName());
+        lines.add(FluidHelper.getFluidAmount(stack.getAmount()).withStyle(ChatFormatting.GRAY));
+        addChance(lines, probability, input);
+
+        if (Minecraft.getInstance().options.advancedItemTooltips) {
+            lines.add(
+                    Component.literal(
+                            BuiltInRegistries.FLUID.getKey(stack.getFluid()).toString()
+                    ).withStyle(ChatFormatting.DARK_GRAY)
+            );
+        }
+
+        lines.add(LangUtil.getFluidModName(stack));
+        return lines;
     }
 
     private GuiUtils() {}

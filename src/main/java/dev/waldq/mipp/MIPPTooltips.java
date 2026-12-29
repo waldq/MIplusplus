@@ -17,7 +17,7 @@ import java.util.Optional;
 import static aztech.modern_industrialization.MITooltips.DEFAULT_STYLE;
 import static aztech.modern_industrialization.MITooltips.EU_MAXED_PARSER;
 
-public class MIPPTooltips {
+public final class MIPPTooltips {
 
     public static final Parser<String> KEYBIND_PARSER = (key) ->
     {
@@ -63,6 +63,15 @@ public class MIPPTooltips {
                     MIPP.text().prospector().help2("sneak", "use"),
                     MIPP.text().prospector().help3("use")
 
+            )
+    );
+
+    public static final TooltipAttachment TOOLBOX = TooltipAttachment.multilines(
+            MIPPItems.TOOLBOX,
+            List.of(
+                    MIPP.text().toolbox().help1("mipp.open_toolbox_inventory"),
+                    MIPP.text().toolbox().help2("mipp.open_toolbox_priority_screen"),
+                    MIPP.text().toolbox().help3("mipp.open_toolbox_selection_wheel")
             )
     );
 

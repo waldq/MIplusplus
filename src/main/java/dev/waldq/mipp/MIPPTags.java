@@ -23,26 +23,24 @@ public final class MIPPTags {
     }
 
     public interface Items {
-        TagKey<Item> CASINGS = item("casings");
-        TagKey<Item> CASINGS_BASE = item("casings/base");
-        TagKey<Item> CASINGS_PIPE = item("casings/pipe");
+        TagKey<Item> CASINGS         = item("casings");
+        TagKey<Item> CASINGS_BASE    = item("casings/base");
+        TagKey<Item> CASINGS_PIPE    = item("casings/pipe");
         TagKey<Item> CASINGS_SPECIAL = item("casings/special");
 
-        static TagKey<Item> casingColor(String color) {
-            return item("casings/color/" + color);
-        }
+        TagKey<Item> TOOLBOX_TICKING = item("toolbox_ticking");
     }
 
     public interface Blocks {
 
-        TagKey<Block> STONES = block("stones");
+        TagKey<Block> STONES             = block("stones");
         TagKey<Block> NETHER_REPLACEABLE = block("nether_replaceable");
-        TagKey<Block> SUPPORTS_SAMPLE = block("supports_sample");
-        TagKey<Block> CASINGS = block("casings");
-        TagKey<Block> CASINGS_BASE = block("casings/base");
-        TagKey<Block> CASINGS_PIPE = block("casings/pipe");
-        TagKey<Block> CASINGS_SPECIAL = block("casings/special");
-        TagKey<Block> CASINGS_COLOR = block("casings/color");
+        TagKey<Block> SUPPORTS_SAMPLE    = block("supports_sample");
+        TagKey<Block> CASINGS            = block("casings");
+        TagKey<Block> CASINGS_BASE       = block("casings/base");
+        TagKey<Block> CASINGS_PIPE       = block("casings/pipe");
+        TagKey<Block> CASINGS_SPECIAL    = block("casings/special");
+        TagKey<Block> CASINGS_COLOR      = block("casings/color");
 
         static TagKey<Block> casingColor(String color) {
             return block("casings/color/" + color);
