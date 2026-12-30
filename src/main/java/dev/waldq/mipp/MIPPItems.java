@@ -61,7 +61,7 @@ public final class MIPPItems {
             .register();
 
     public static final ItemHolder<ToolboxItem> TOOLBOX = create(
-            "industrialists_toolbox", "Industrialist's Toolbox", ToolboxItem::new,
+            "engineers_toolbox", "Engineer's Toolbox", ToolboxItem::new,
             MIPPCreativeTab.Order.TOOLS)
             .tag(ItemTags.DYEABLE)
             .withProperties(p -> p.stacksTo(1))

@@ -84,6 +84,14 @@ public interface MIPPText {
 
         @LangKey(text = "There are no chunk loaders in the world.")
         MutableComponent none();
+
+        @WithStyle("tooltip")
+        @LangKey(text = "Loads area: %sx%s")
+        MutableComponent help1(@WithStyle("highlighted") int a, @WithStyle("highlighted") int b);
+
+        @WithStyle("tooltip")
+        @LangKey(text = "Consumes: %s")
+        MutableComponent help2(@Parsed("eu_per_tick") @WithStyle("highlighted") long euPerTick);
     }
 
     interface NetworkAnalyzer {

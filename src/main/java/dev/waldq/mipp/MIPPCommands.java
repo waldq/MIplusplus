@@ -89,7 +89,7 @@ public final class MIPPCommands {
                     info.pos().dimension(),
                     wrap(info.pos().dimension().location().toString(), info.pos().pos()),
                     info.tier().name,
-                    CableTierUtils.CableNumbers.get(info.tier()).partialChunkAmount()
+                    CableTierUtils.CableNumbers.get(info.tier()).fullChunkAmount()
             ), false);
         }
     }

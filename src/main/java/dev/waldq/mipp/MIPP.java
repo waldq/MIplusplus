@@ -4,13 +4,15 @@ import aztech.modern_industrialization.MIText;
 import aztech.modern_industrialization.api.energy.CableTier;
 import aztech.modern_industrialization.util.TextHelper;
 import com.mojang.logging.LogUtils;
-import dev.waldq.mipp.blocks.machine.component.ChunkLoaderComponent;
+
 import dev.waldq.mipp.datagen.DatagenDelegator;
 import dev.waldq.mipp.datagen.client.provider.LanguageDatagenProvider;
 import dev.waldq.mipp.item.debugjournal.DebugJournalItem;
 import dev.waldq.mipp.network.MIPPPackets;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -18,6 +20,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
 import net.swedz.tesseract.api.Assert;
 import net.swedz.tesseract.config.ConfigManager;
 import net.swedz.tesseract.neoforge.capabilities.CapabilitiesListeners;
@@ -58,8 +61,6 @@ public final class MIPP {
         MIPPBlocks.init(bus);
         MIPPRecipeTypes.init(bus);
         DebugJournalItem.SIMPLE_FACTORY.init();
-
-        ChunkLoaderComponent.init(bus);
 
         MIPPMenuTypes.init(bus);
         MIPPCreativeTab.init(bus);

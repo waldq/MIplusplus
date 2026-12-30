@@ -31,9 +31,8 @@ public class ChunkLoaderListener {
                 && blockItem.getBlock() instanceof ChunkLoaderBlock clb) {
 
             int current = player.getData(CHUNK_AMOUNT);
-            int maxChunkAmount = clb.getMaxChunksAmount();
 
-            if (current + clb.getChunksAmount() > maxChunkAmount) {
+            if (current + clb.getChunksAmount() > MIPP.config().maxChunksPerPlayer()) {
                 if (!event.getLevel().isClientSide()) {
                     player.displayClientMessage(
                             MIPP.text().chunkLoader().tooMuch(current),

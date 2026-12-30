@@ -25,11 +25,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public abstract class MIPPGeneratorMultiblockBlockEntity extends AbstractCraftingMultiblockBlockEntity implements CrafterComponent.Behavior, EnergyListComponentHolder {
+public abstract class CraftingGeneratorMultiblockBlockEntity extends AbstractCraftingMultiblockBlockEntity implements CrafterComponent.Behavior, EnergyListComponentHolder {
     private final List<EnergyComponent> energyOutputs = new ArrayList<>();
     private final RedstoneControlComponent redstoneControl = new RedstoneControlComponent();
 
-    public MIPPGeneratorMultiblockBlockEntity(BEP bep, ResourceLocation id, ShapeTemplate[] shape) {
+    public CraftingGeneratorMultiblockBlockEntity(BEP bep, ResourceLocation id, ShapeTemplate[] shape) {
         super(bep, id, new OrientationComponent.Params(false, false, false), shape);
 
         this.registerComponents(redstoneControl);

@@ -3,10 +3,13 @@ package dev.waldq.mipp;
 import aztech.modern_industrialization.MIText;
 import aztech.modern_industrialization.MITooltips;
 import aztech.modern_industrialization.api.energy.EnergyApi;
-
 import dev.technici4n.grandpower.api.ILongEnergyStorage;
 
+import dev.waldq.mipp.blocks.machine.chunkloader.ChunkLoaderBlock;
+import dev.waldq.mipp.util.CableTierUtils;
+
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.BlockItem;
 
 import net.swedz.tesseract.neoforge.tooltip.Parser;
 import net.swedz.tesseract.neoforge.tooltip.TooltipAttachment;
@@ -45,6 +48,20 @@ public final class MIPPTooltips {
                 return Optional.empty();
             }
     ).noShiftRequired();
+
+    public static final TooltipAttachment CHUNK_LOADER = TooltipAttachment.multilinesOptional(
+            BlockItem.class,
+            (flags, context, stack, item) -> {
+                if (!(item.getBlock() instanceof ChunkLoaderBlock loader)) return Optional.empty();
+
+                var text = MIPP.text().chunkLoader();
+                int d = loader.getChunkDiameter();
+                return Optional.of(List.of(
+                        text.help1(d, d),
+                        text.help2(CableTierUtils.CableNumbers.get(loader.getCableTier()).cost())
+                ));
+            }
+    );
 
     public static final TooltipAttachment PIPE_NETWORK_ANALYZER = TooltipAttachment.multilines(
             MIPPItems.PIPE_NETWORK_ANALYZER,
