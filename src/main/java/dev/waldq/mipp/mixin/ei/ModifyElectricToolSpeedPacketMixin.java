@@ -8,6 +8,7 @@ import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 import net.minecraft.world.InteractionHand;
 
 import net.swedz.extended_industrialization.network.packet.ModifyElectricToolSpeedPacket;
+
 import net.swedz.tesseract.neoforge.packet.PacketContext;
 
 import org.spongepowered.asm.mixin.Mixin;

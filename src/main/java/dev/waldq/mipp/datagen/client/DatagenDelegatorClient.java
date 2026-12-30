@@ -13,22 +13,19 @@ import net.swedz.tesseract.neoforge.datagen.mi.MIDatagenHooks;
 
 import java.util.function.Function;
 
-public final class DatagenDelegatorClient
-{
-	public static void configure(GatherDataEvent event)
-	{
-		MIDatagenHooks.Client.includeMISprites(event);
-		
+public final class DatagenDelegatorClient {
+    public static void configure(GatherDataEvent event) {
+        MIDatagenHooks.Client.includeMISprites(event);
+
 //		MIDatagenHooks.Client.addTexturesHook(event, MIPP.ID, MIPPFluids.values());
-		MIDatagenHooks.Client.addMachineCasingModelsHook(event, MIPP.ID);
-		
-		add(event, BlockModelsDatagenProvider::new);
-		add(event, ItemModelsDatagenProvider::new);
-		add(event, LanguageDatagenProvider::new);
-	}
-	
-	private static void add(GatherDataEvent event, Function<GatherDataEvent, DataProvider> providerCreator)
-	{
-		event.getGenerator().addProvider(event.includeClient(), providerCreator.apply(event));
-	}
+        MIDatagenHooks.Client.addMachineCasingModelsHook(event, MIPP.ID);
+
+        add(event, BlockModelsDatagenProvider::new);
+        add(event, ItemModelsDatagenProvider::new);
+        add(event, LanguageDatagenProvider::new);
+    }
+
+    private static void add(GatherDataEvent event, Function<GatherDataEvent, DataProvider> providerCreator) {
+        event.getGenerator().addProvider(event.includeClient(), providerCreator.apply(event));
+    }
 }

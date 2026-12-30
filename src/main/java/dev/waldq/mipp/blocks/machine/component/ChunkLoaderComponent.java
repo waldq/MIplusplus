@@ -23,8 +23,8 @@ public class ChunkLoaderComponent {
     public static void setChunks(ServerLevel level, BlockPos pos, int range, boolean add) {
         int centerChunkX = pos.getX() >> 4;
         int centerChunkZ = pos.getZ() >> 4;
-        for (int x = centerChunkX - range; x < centerChunkX + range + 1; x++){
-            for (int z = centerChunkZ - range; z < centerChunkZ + range + 1; z++){
+        for (int x = centerChunkX - range; x < centerChunkX + range + 1; x++) {
+            for (int z = centerChunkZ - range; z < centerChunkZ + range + 1; z++) {
                 ticketController.forceChunk(level, pos, x, z, add, true);
             }
         }

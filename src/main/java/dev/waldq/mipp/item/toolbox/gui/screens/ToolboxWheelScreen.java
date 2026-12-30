@@ -57,7 +57,8 @@ public class ToolboxWheelScreen extends Screen {
     public ToolboxWheelScreen(ItemStack toolbox) {
         super(toolbox.getHoverName());
 
-        if (!(toolbox.getItem() instanceof ToolboxItem) || toolbox.get(DataComponents.CONTAINER) == null) throw new IllegalStateException("Opened toolbox wheel without a toolbox");
+        if (!(toolbox.getItem() instanceof ToolboxItem) || toolbox.get(DataComponents.CONTAINER) == null)
+            throw new IllegalStateException("Opened toolbox wheel without a toolbox");
         var contents = toolbox.get(DataComponents.CONTAINER);
         this.toolbox = toolbox;
         var slots = NonNullList.withSize(ToolboxUtils.TOTAL_SLOTS, ItemStack.EMPTY);

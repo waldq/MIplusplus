@@ -1,6 +1,7 @@
 package dev.waldq.mipp.item.toolbox.gui.screens;
 
 import aztech.modern_industrialization.MI;
+
 import dev.waldq.mipp.item.toolbox.gui.ToolboxMenu;
 
 import net.minecraft.client.gui.GuiGraphics;

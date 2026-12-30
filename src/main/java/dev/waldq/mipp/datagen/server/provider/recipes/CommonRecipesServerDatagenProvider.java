@@ -1,17 +1,21 @@
 package dev.waldq.mipp.datagen.server.provider.recipes;
 
 import aztech.modern_industrialization.MI;
+
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPBlocks;
 import dev.waldq.mipp.MIPPItems;
 import dev.waldq.mipp.util.ColorUtils;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+
 import net.swedz.tesseract.neoforge.compat.mi.recipe.MIMachineRecipeBuilder;
 import net.swedz.tesseract.neoforge.compat.vanilla.recipe.ShapedRecipeBuilder;
 import net.swedz.tesseract.neoforge.compat.vanilla.recipe.ShapelessRecipeBuilder;
@@ -20,7 +24,9 @@ import net.swedz.tesseract.neoforge.compat.vanilla.recipe.StonecutterRecipeBuild
 import java.util.function.Consumer;
 
 public class CommonRecipesServerDatagenProvider extends RecipesServerDatagenProvider {
-    public CommonRecipesServerDatagenProvider(GatherDataEvent event) { super(event); }
+    public CommonRecipesServerDatagenProvider(GatherDataEvent event) {
+        super(event);
+    }
 
     private static void addBasicCraftingRecipes(
             String path, String name,
@@ -34,7 +40,7 @@ public class CommonRecipesServerDatagenProvider extends RecipesServerDatagenProv
         shapedRecipeBuilder.output(result, resultCount);
         shapedRecipeBuilder.offerTo(output, MIPP.id(path + "/craft/" + name));
 
-        if(assembler) {
+        if (assembler) {
             MIMachineRecipeBuilder.fromShapedToAssembler(shapedRecipeBuilder).offerTo(output, MIPP.id(path + "/assembler/" + name));
         }
     }

@@ -1,6 +1,7 @@
 package dev.waldq.mipp.blocks.machine.component;
 
 import aztech.modern_industrialization.machines.MachineComponent;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 
@@ -8,11 +9,17 @@ public class ElectricChunkLoaderComponent implements MachineComponent.ServerOnly
     private int time = 100;
     public boolean isEnabled = false;
 
-    public void resetTime() { time = 100; }
+    public void resetTime() {
+        time = 100;
+    }
 
-    public void decreaseTime() { time--; }
+    public void decreaseTime() {
+        time--;
+    }
 
-    public int getTime() { return time; }
+    public int getTime() {
+        return time;
+    }
 
     @Override
     public void writeNbt(CompoundTag tag, HolderLookup.Provider registries) {

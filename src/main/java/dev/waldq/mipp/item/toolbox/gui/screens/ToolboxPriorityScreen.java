@@ -43,7 +43,8 @@ public class ToolboxPriorityScreen extends Screen {
 
         this.toolbox = toolbox;
 
-        if (toolbox.get(DataComponents.CONTAINER) == null) throw new IllegalStateException("Opened toolbox priority screen without a toolbox");
+        if (toolbox.get(DataComponents.CONTAINER) == null)
+            throw new IllegalStateException("Opened toolbox priority screen without a toolbox");
         var contents = toolbox.get(DataComponents.CONTAINER);
 
         var pr = toolbox.get(MIPPComponents.TOOLBOX_PRIORITIES);

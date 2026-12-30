@@ -1,19 +1,23 @@
 package dev.waldq.mipp;
 
 import com.mojang.blaze3d.platform.InputConstants;
+
 import dev.waldq.mipp.item.toolbox.gui.screens.ToolboxPriorityScreen;
 import dev.waldq.mipp.item.toolbox.gui.screens.ToolboxWheelScreen;
 import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 import dev.waldq.mipp.network.packet.toolbox.ToolboxOpenInventoryPacket;
+
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.item.ItemStack;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.common.util.Lazy;
+
 import org.lwjgl.glfw.GLFW;
 
 import java.util.Collections;

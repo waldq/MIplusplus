@@ -11,6 +11,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
 
 import org.apache.commons.lang3.ArrayUtils;
+
 import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;

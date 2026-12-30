@@ -3,20 +3,21 @@ package dev.waldq.mipp.item.debugjournal.utils.session;
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.item.debugjournal.MachineState;
 import dev.waldq.mipp.item.debugjournal.utils.JournalRef;
+
 import net.minecraft.network.chat.MutableComponent;
 
 import java.util.Arrays;
 import java.util.function.Predicate;
 
 public enum FilterMode implements ITextHolder {
-    NONE     (ref -> true, MIPP.text().journal().filterMode().all(), 0),
-    WORKING  (ref -> state(ref).isWorking(), MIPP.text().journal().filterMode().working(), 1),
-    PROBLEMS (ref -> state(ref).isProblem(), MIPP.text().journal().filterMode().problems(), 2),
-    ENERGY   (ref -> {
+    NONE(ref -> true, MIPP.text().journal().filterMode().all(), 0),
+    WORKING(ref -> state(ref).isWorking(), MIPP.text().journal().filterMode().working(), 1),
+    PROBLEMS(ref -> state(ref).isProblem(), MIPP.text().journal().filterMode().problems(), 2),
+    ENERGY(ref -> {
         MachineState state = state(ref);
         return state == MachineState.LOW_ENERGY || state == MachineState.NO_ENERGY;
     }, MIPP.text().journal().filterMode().energy(), 3),
-    NO_DATA  (ref -> state(ref) == MachineState.NO_DATA, MIPP.text().journal().filterMode().noData(), 4);
+    NO_DATA(ref -> state(ref) == MachineState.NO_DATA, MIPP.text().journal().filterMode().noData(), 4);
 
     static MachineState state(JournalRef ref) {
         return ref.entry() == null ? MachineState.NO_DATA : MachineState.values[ref.entry().getState()];

@@ -7,6 +7,7 @@ import aztech.modern_industrialization.pipes.impl.PipeBlockEntity;
 import com.mojang.serialization.Codec;
 
 import dev.waldq.mipp.MIPP;
+
 import io.netty.buffer.ByteBuf;
 
 import net.minecraft.network.chat.Component;
@@ -29,8 +30,8 @@ public enum TargetType {
         this.text = text;
     }
 
-    public static final TargetType[]                     VALUES       = values();
-    public static final Codec<TargetType>                CODEC        = CodecHelper.forLowercaseEnum(TargetType.class);
+    public static final TargetType[] VALUES = values();
+    public static final Codec<TargetType> CODEC = CodecHelper.forLowercaseEnum(TargetType.class);
     public static final StreamCodec<ByteBuf, TargetType> STREAM_CODEC = CodecHelper.forLowercaseEnumStream(TargetType.class);
 
     public static TargetType getTypeFor(Level level, BlockHitResult hitResult) {

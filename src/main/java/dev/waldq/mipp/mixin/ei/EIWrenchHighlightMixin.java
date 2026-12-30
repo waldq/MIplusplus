@@ -1,6 +1,7 @@
 package dev.waldq.mipp.mixin.ei;
 
 import aztech.modern_industrialization.MITags;
+
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 
 import dev.waldq.mipp.item.toolbox.ToolboxItem;

@@ -3,6 +3,7 @@ package dev.waldq.mipp;
 import aztech.modern_industrialization.MIText;
 import aztech.modern_industrialization.MITooltips;
 import aztech.modern_industrialization.api.energy.EnergyApi;
+
 import dev.technici4n.grandpower.api.ILongEnergyStorage;
 
 import dev.waldq.mipp.blocks.machine.chunkloader.ChunkLoaderBlock;
@@ -24,12 +25,9 @@ public final class MIPPTooltips {
 
     public static final Parser<String> KEYBIND_PARSER = (key) ->
     {
-        if(key.equals("alt"))
-        {
+        if (key.equals("alt")) {
             return MIPP.text().binds().keyAlt();
-        }
-        else if(key.equals("mouse_scroll"))
-        {
+        } else if (key.equals("mouse_scroll")) {
             return MIPP.text().binds().keyMouseScroll();
         }
         return Parser.KEYBIND.parse(key);

@@ -13,8 +13,8 @@ import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPClient;
 import dev.waldq.mipp.client.ClientMachineOverlays;
 import dev.waldq.mipp.client.helper.CubeOverlayRenderHelper;
-
 import dev.waldq.mipp.item.debugjournal.gui.JournalPaletteLoader;
+
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;

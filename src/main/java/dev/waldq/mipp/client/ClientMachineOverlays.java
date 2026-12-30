@@ -65,7 +65,8 @@ public class ClientMachineOverlays {
                         new Overlay(
                                 BlockPos.of(row.pos()),
                                 MachineState.values[row.state()]
-                ))
+                        )
+                )
                 .toList();
         if (currentOverlays.isEmpty()) return false;
 

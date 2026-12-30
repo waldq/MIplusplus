@@ -13,6 +13,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import net.neoforged.neoforge.items.ItemHandlerCopySlot;
+
 import net.swedz.tesseract.neoforge.helper.gui.PlayerInventoryContainerMenu;
 
 public class ToolboxMenu extends PlayerInventoryContainerMenu {

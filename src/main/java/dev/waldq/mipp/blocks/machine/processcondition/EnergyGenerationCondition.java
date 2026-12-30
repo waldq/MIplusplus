@@ -80,6 +80,7 @@ public record EnergyGenerationCondition(long amount) implements MachineProcessCo
     }
 
     @Override
-    public ItemStack icon() {return new ItemStack(MIPPItems.ENERGY_ZAP);}
-
+    public ItemStack icon() {
+        return new ItemStack(MIPPItems.ENERGY_ZAP);
+    }
 }

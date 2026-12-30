@@ -77,8 +77,7 @@ public final class CubeOverlayRenderHelper {
     private static final Supplier<BakedQuad[]> CUBE_QUADS = Suppliers.memoize(() -> {
         BakedQuad[] quads = new BakedQuad[6];
         int index = 0;
-        for(Direction direction : Direction.values())
-        {
+        for (Direction direction : Direction.values()) {
             quads[index++] = SIDE_QUADS.apply(direction);
         }
         return quads;
@@ -98,7 +97,7 @@ public final class CubeOverlayRenderHelper {
 
     private static int[] createVertexData(float[][] positions, Direction direction) {
         int[] vertexData = new int[positions.length * 8];
-        for(int i = 0; i < positions.length; i++) {
+        for (int i = 0; i < positions.length; i++) {
             float x = positions[i][0];
             float y = positions[i][1];
             float z = positions[i][2];
@@ -140,7 +139,7 @@ public final class CubeOverlayRenderHelper {
 
     public static void render(PoseStack matrices, MultiBufferSource bufferSource, RenderType type, float red, float green, float blue, float alpha, int packedLight, int overlay) {
         VertexConsumer consumer = bufferSource.getBuffer(type);
-        for(BakedQuad overlayQuad : CUBE_QUADS.get()) {
+        for (BakedQuad overlayQuad : CUBE_QUADS.get()) {
             consumer.putBulkData(matrices.last(), overlayQuad, red, green, blue, alpha, packedLight, overlay);
         }
     }

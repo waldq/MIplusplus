@@ -107,7 +107,7 @@ public final class PipeScanRenderer {
         renderText(event, mc, camera, camPos, visible);
     }
 
-        private static void renderOverlays(RenderLevelStageEvent event, Camera camera, Vec3 camPos, List<Visible> visible) {
+    private static void renderOverlays(RenderLevelStageEvent event, Camera camera, Vec3 camPos, List<Visible> visible) {
         RenderSystem.clear(256, Minecraft.ON_OSX);
 
         PoseStack matrices = event.getPoseStack();

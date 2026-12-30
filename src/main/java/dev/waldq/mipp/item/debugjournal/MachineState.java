@@ -1,7 +1,9 @@
 package dev.waldq.mipp.item.debugjournal;
 
 import com.mojang.serialization.Codec;
+
 import dev.waldq.mipp.MIPP;
+
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.StringRepresentable;
 

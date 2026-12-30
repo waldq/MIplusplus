@@ -3,6 +3,7 @@ package dev.waldq.mipp;
 import aztech.modern_industrialization.MIText;
 import aztech.modern_industrialization.api.energy.CableTier;
 import aztech.modern_industrialization.util.TextHelper;
+
 import com.mojang.logging.LogUtils;
 
 import dev.waldq.mipp.datagen.DatagenDelegator;
@@ -32,6 +33,7 @@ import net.swedz.tesseract.neoforge.lang.LangManager;
 import net.swedz.tesseract.neoforge.registry.holder.BlockHolder;
 import net.swedz.tesseract.neoforge.registry.holder.ItemHolder;
 import net.swedz.tesseract.neoforge.tooltip.Parser;
+
 import org.slf4j.Logger;
 
 import static aztech.modern_industrialization.MITooltips.DEFAULT_STYLE;
@@ -42,7 +44,9 @@ public final class MIPP {
     public static final String ID = "mipp";
     public static final String NAME = "MI++";
 
-    public static ResourceLocation id(String id) {return ResourceLocation.fromNamespaceAndPath(ID, id);}
+    public static ResourceLocation id(String id) {
+        return ResourceLocation.fromNamespaceAndPath(ID, id);
+    }
 
     private static MIPPText TEXT;
     private static MIPPConfig CONFIG;

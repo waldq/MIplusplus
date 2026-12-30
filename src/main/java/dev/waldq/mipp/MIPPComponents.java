@@ -1,15 +1,18 @@
 package dev.waldq.mipp;
 
 import com.mojang.serialization.Codec;
+
 import dev.waldq.mipp.item.component.DebugJournalPreferences;
 import dev.waldq.mipp.item.component.ToolboxPriorities;
 import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
+
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;

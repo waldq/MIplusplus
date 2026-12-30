@@ -6,7 +6,9 @@ public interface MIPPConfig {
     @ConfigKey
     @ConfigComment("The maximum number of chunks that can be loaded for each player on the server.")
     @Range.Integer(min = 0, max = 100)
-    default int maxChunksPerPlayer() { return 25; }
+    default int maxChunksPerPlayer() {
+        return 25;
+    }
 
     @ConfigKey
     @SubSection
@@ -16,11 +18,15 @@ public interface MIPPConfig {
         @ConfigKey
         @ConfigComment("Length of the machine history in buckets.")
         @Range.Integer(min = 1, max = 360)
-        default int historyLength() { return 60; }
+        default int historyLength() {
+            return 60;
+        }
 
         @ConfigKey
         @ConfigComment("Maximum days machines stay bound to a debug journal.")
         @Range.Integer(min = 0, max = 360)
-        default int maxLifeSpan() { return 30; }
+        default int maxLifeSpan() {
+            return 30;
+        }
     }
 }

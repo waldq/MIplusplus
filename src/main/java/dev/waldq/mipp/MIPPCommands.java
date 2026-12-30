@@ -1,13 +1,16 @@
 package dev.waldq.mipp;
 
 import com.mojang.authlib.GameProfile;
+
 import dev.waldq.mipp.saveddata.ChunkLoaderSavedData;
 import dev.waldq.mipp.util.CableTierUtils;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.*;
+
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -24,7 +27,6 @@ public final class MIPPCommands {
     @SubscribeEvent
     private static void registerCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(literal("mipp")
-
                 .then(literal("chunkloaders")
                         .requires(s -> s.hasPermission(2))
                         .then(literal("get")

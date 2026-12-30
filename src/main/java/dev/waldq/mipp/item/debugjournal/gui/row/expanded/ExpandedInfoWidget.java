@@ -2,14 +2,17 @@ package dev.waldq.mipp.item.debugjournal.gui.row.expanded;
 
 import aztech.modern_industrialization.compat.rei.machines.ReiMachineRecipes;
 import aztech.modern_industrialization.machines.recipe.MachineRecipe;
+
 import brachy.modularui.api.GuiAxis;
 import brachy.modularui.api.drawable.Text;
 import brachy.modularui.utils.Alignment;
 import brachy.modularui.widgets.layout.Flow;
+
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.item.debugjournal.utils.MachineRow;
 import dev.waldq.mipp.item.gui.GuiUtils;
 import dev.waldq.mipp.util.CableTierUtils;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -39,13 +42,13 @@ public class ExpandedInfoWidget extends Flow {
 
 
         left.child(Text.comp(
-                        exp.position(BlockPos.of(row.pos()))
-                ).asWidget()
+                                exp.position(BlockPos.of(row.pos()))
+                        ).asWidget()
                         .height(18)
                         .textAlign(Alignment.CenterLeft))
                 .child(Text.comp(
-                        exp.dimension(row.dimension())
-                ).asWidget()
+                                exp.dimension(row.dimension())
+                        ).asWidget()
                         .height(18))
                 .childIf(row.cableTier() != null,
                         () -> Flow.row()
@@ -67,13 +70,13 @@ public class ExpandedInfoWidget extends Flow {
                 );
 
         right.child(Text.comp(
-                            exp.overdrive(
-                                    row.isOverdriving()
-                                            ? MIPP.text().general().yes()
-                                            : MIPP.text().general().no()
-                            )
-                        ).asWidget()
-                );
+                        exp.overdrive(
+                                row.isOverdriving()
+                                        ? MIPP.text().general().yes()
+                                        : MIPP.text().general().no()
+                        )
+                ).asWidget()
+        );
 
         if (row.recipe() != null) addRecipe(right::child, row.recipe());
 

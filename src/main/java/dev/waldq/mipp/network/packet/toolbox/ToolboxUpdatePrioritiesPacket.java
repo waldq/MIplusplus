@@ -5,10 +5,13 @@ import dev.waldq.mipp.item.component.ToolboxPriorities;
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
 import dev.waldq.mipp.item.toolbox.utils.TargetType;
 import dev.waldq.mipp.network.MIPPCustomPacket;
+
 import io.netty.buffer.ByteBuf;
+
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+
 import net.swedz.tesseract.neoforge.packet.PacketContext;
 
 import java.util.EnumMap;

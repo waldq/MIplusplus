@@ -2,12 +2,16 @@ package dev.waldq.mipp.mixin.mi.toolbox;
 
 import aztech.modern_industrialization.client.MIKeybinds;
 import aztech.modern_industrialization.client.items.armor.ClientKeyHandler;
+
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+
 import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.InteractionHand;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 

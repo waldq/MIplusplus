@@ -4,6 +4,7 @@ import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPComponents;
 import dev.waldq.mipp.MIPPTags;
 import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
+
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
@@ -20,9 +21,12 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+
 import net.neoforged.neoforge.common.ItemAbility;
+
 import net.swedz.tesseract.neoforge.helper.ColorHelper;
 import net.swedz.tesseract.neoforge.item.DynamicDyedItem;
+
 import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
@@ -82,7 +86,7 @@ public class ToolboxItem extends Item implements DynamicDyedItem {
     }
 
     @Override
-    public boolean canPerformAction(@NonNull ItemStack stack,@NonNull ItemAbility action) {
+    public boolean canPerformAction(@NonNull ItemStack stack, @NonNull ItemAbility action) {
         var selected = getSelectedStackOrEmpty(stack);
         return selected.isEmpty() ? super.canPerformAction(stack, action) : selected.canPerformAction(action);
     }
@@ -157,7 +161,8 @@ public class ToolboxItem extends Item implements DynamicDyedItem {
 
         for (int i = 0; i < limit; i++) {
             var tool = contents.getStackInSlot(i);
-            if (tool.isEmpty() || !tool.is(MIPPTags.Items.TOOLBOX_TICKING) || tool.getItem() instanceof ToolboxItem) continue;
+            if (tool.isEmpty() || !tool.is(MIPPTags.Items.TOOLBOX_TICKING) || tool.getItem() instanceof ToolboxItem)
+                continue;
 
             var before = tool.copy();
             tool.inventoryTick(level, entity, slot, held && i == index);

@@ -64,13 +64,13 @@ public enum GroupMode implements ITextHolder {
             }
             case STATE -> {
                 var state = (MachineState) key;
-                    yield Flow.row()
-                            .sizeRel(1f)
-                            .childPadding(4)
-                            .crossAxisAlignment(Alignment.CrossAxis.CENTER)
-                            .padding(4, 0, 0, 0)
-                            .child(new Rectangle().color(JournalPaletteLoader.getColorFor(state)).asWidget().size(8))
-                            .child(Text.dynamic(state::text).asWidget());
+                yield Flow.row()
+                        .sizeRel(1f)
+                        .childPadding(4)
+                        .crossAxisAlignment(Alignment.CrossAxis.CENTER)
+                        .padding(4, 0, 0, 0)
+                        .child(new Rectangle().color(JournalPaletteLoader.getColorFor(state)).asWidget().size(8))
+                        .child(Text.dynamic(state::text).asWidget());
             }
             case BLOCK -> {
                 var block = (Block) key;

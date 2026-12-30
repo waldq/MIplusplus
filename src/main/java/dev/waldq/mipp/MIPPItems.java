@@ -1,17 +1,22 @@
 package dev.waldq.mipp;
 
 import aztech.modern_industrialization.api.energy.CableTier;
+
 import com.google.common.collect.Sets;
+
 import dev.waldq.mipp.item.debugjournal.DebugJournalItem;
 import dev.waldq.mipp.item.pipenetworkanalyzer.PipeNetworkAnalyzerItem;
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
 import dev.waldq.mipp.item.toolbox.utils.ToolboxEnergyStorage;
 import dev.waldq.mipp.item.toolbox.utils.ToolboxItemHandler;
+
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
 import net.swedz.tesseract.neoforge.registry.SortOrder;
 import net.swedz.tesseract.neoforge.registry.common.CommonModelBuilders;
 import net.swedz.tesseract.neoforge.registry.common.MICommonCapabitilies;
@@ -25,12 +30,18 @@ public final class MIPPItems {
         public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MIPP.ID);
         private static final Set<ItemHolder> HOLDERS = Sets.newHashSet();
 
-        private static void init(IEventBus bus) { ITEMS.register(bus); }
+        private static void init(IEventBus bus) {
+            ITEMS.register(bus);
+        }
 
-        public static void include(ItemHolder holder) { HOLDERS.add(holder); }
+        public static void include(ItemHolder holder) {
+            HOLDERS.add(holder);
+        }
     }
 
-    public static Set<ItemHolder> values() { return Set.copyOf(Registry.HOLDERS); }
+    public static Set<ItemHolder> values() {
+        return Set.copyOf(Registry.HOLDERS);
+    }
 
     public static ItemHolder valueOf(String id) {
         return MIPPItems.Registry.HOLDERS.stream()
@@ -39,7 +50,9 @@ public final class MIPPItems {
                 .orElseThrow();
     }
 
-    public static void init(IEventBus bus) { Registry.init(bus); }
+    public static void init(IEventBus bus) {
+        Registry.init(bus);
+    }
 
     public static <Type extends Item> ItemHolder<Type> create(String id, String englishName, Function<Item.Properties, Type> creator, SortOrder sortOrder) {
         ItemHolder<Type> holder = new ItemHolder<>(MIPP.id(id), englishName, Registry.ITEMS, creator).sorted(sortOrder);

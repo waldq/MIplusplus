@@ -7,12 +7,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 
-public final class DatagenDelegator
-{
-	@SubscribeEvent
-	public void gatherData(GatherDataEvent event)
-	{
-		DatagenDelegatorClient.configure(event);
-		DatagenDelegatorServer.configure(event);
-	}
+public final class DatagenDelegator {
+    @SubscribeEvent
+    public void gatherData(GatherDataEvent event) {
+        DatagenDelegatorClient.configure(event);
+        DatagenDelegatorServer.configure(event);
+    }
 }

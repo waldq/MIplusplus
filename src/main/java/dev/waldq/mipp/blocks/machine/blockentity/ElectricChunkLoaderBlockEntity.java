@@ -55,7 +55,7 @@ public class ElectricChunkLoaderBlockEntity extends MachineBlockEntity implement
         this.energy = new EnergyComponent(this, cableTier.getEu() * 100);
         this.cableTier = cableTier;
         this.insertable = energy.buildInsertable(otherCableTier -> otherCableTier == cableTier);
-        registerGuiComponent(new EnergyBar(new EnergyBar.Params(87,37), energy::getEu, energy::getCapacity));
+        registerGuiComponent(new EnergyBar(new EnergyBar.Params(87, 37), energy::getEu, energy::getCapacity));
         this.registerComponents(energy, loader);
 
         var data = CableTierUtils.CableNumbers.get(cableTier);
@@ -103,10 +103,14 @@ public class ElectricChunkLoaderBlockEntity extends MachineBlockEntity implement
         }
     }
 
-    public CableTier getCableTier() { return cableTier; }
+    public CableTier getCableTier() {
+        return cableTier;
+    }
 
     @Override
-    public MIInventory getInventory() { return inventory; }
+    public MIInventory getInventory() {
+        return inventory;
+    }
 
     @Override
     public MachineModelClientData getMachineModelData() {
@@ -114,7 +118,9 @@ public class ElectricChunkLoaderBlockEntity extends MachineBlockEntity implement
     }
 
     @Override
-    public EnergyAccess getEnergyComponent() { return energy; }
+    public EnergyAccess getEnergyComponent() {
+        return energy;
+    }
 
     public static void registerEnergyApi(BlockEntityType<?> bet) {
         MICapabilities.onEvent(event -> {

@@ -2,6 +2,7 @@ package dev.waldq.mipp.util;
 
 import aztech.modern_industrialization.MI;
 import aztech.modern_industrialization.api.energy.CableTier;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 

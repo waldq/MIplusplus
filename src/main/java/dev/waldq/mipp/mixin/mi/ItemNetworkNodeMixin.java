@@ -21,7 +21,9 @@ public abstract class ItemNetworkNodeMixin implements ItemNetworkNodeAccessor {
     List<?> connections;
 
     @Override
-    public List<?> mipp$getConnections() { return this.connections; }
+    public List<?> mipp$getConnections() {
+        return this.connections;
+    }
 
     @Override
     public ItemNetworkNodeItemConnectionAccessor[] mipp$getItemConnections(BlockPos pos) {

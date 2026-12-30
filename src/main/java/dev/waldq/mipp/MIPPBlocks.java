@@ -1,8 +1,11 @@
 package dev.waldq.mipp;
 
 import aztech.modern_industrialization.util.TagHelper;
+
 import com.google.common.collect.Sets;
+
 import dev.waldq.mipp.util.ColorUtils;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -10,8 +13,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
 import net.swedz.tesseract.neoforge.registry.SortOrder;
 import net.swedz.tesseract.neoforge.registry.common.CommonLootTableBuilders;
 import net.swedz.tesseract.neoforge.registry.common.CommonModelBuilders;
@@ -27,9 +32,9 @@ import java.util.stream.Collectors;
 
 public final class MIPPBlocks {
     public static final class Registry {
-        public static final  DeferredRegister.Blocks              BLOCKS         = DeferredRegister.createBlocks(MIPP.ID);
-        public static final  DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MIPP.ID);
-        private static final Set<BlockHolder>                     HOLDERS        = Sets.newHashSet();
+        public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MIPP.ID);
+        public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MIPP.ID);
+        private static final Set<BlockHolder> HOLDERS = Sets.newHashSet();
 
         private static void init(IEventBus bus) {
             BLOCKS.register(bus);

@@ -1,6 +1,7 @@
 package dev.waldq.mipp.item.toolbox.utils;
 
 import aztech.modern_industrialization.api.energy.EnergyApi;
+
 import dev.technici4n.grandpower.api.ILongEnergyStorage;
 
 import net.minecraft.core.component.DataComponents;
@@ -9,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+
 import net.swedz.tesseract.neoforge.compat.mi.helper.ChargeInventoryHelper;
 
 import java.util.Objects;
@@ -38,7 +40,7 @@ public final class ToolboxEnergyStorage implements ILongEnergyStorage {
 
     @Override
     public long receive(long maxReceive, boolean simulate) {
-        var stacks  = toolbox.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).stream().toList();
+        var stacks = toolbox.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).stream().toList();
         long received = ChargeInventoryHelper.charge(stacks, maxReceive, simulate);
 
         if (!simulate && received > 0) {
@@ -59,7 +61,7 @@ public final class ToolboxEnergyStorage implements ILongEnergyStorage {
 
     @Override
     public long getCapacity() {
-       return getStorages().mapToLong(ILongEnergyStorage::getCapacity).sum();
+        return getStorages().mapToLong(ILongEnergyStorage::getCapacity).sum();
     }
 
     @Override

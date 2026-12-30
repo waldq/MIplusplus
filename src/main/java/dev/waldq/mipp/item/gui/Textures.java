@@ -1,6 +1,7 @@
 package dev.waldq.mipp.item.gui;
 
 import aztech.modern_industrialization.MI;
+
 import brachy.modularui.drawable.UITexture;
 
 public final class Textures {

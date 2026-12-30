@@ -1,14 +1,18 @@
 package dev.waldq.mipp.mixin.mi.debugjournal;
 
 import aztech.modern_industrialization.machines.MachineBlock;
+
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+
 import dev.waldq.mipp.item.debugjournal.GlobalJournal;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 

@@ -33,9 +33,9 @@ public record ToolboxOpenInventoryPacket() implements MIPPCustomPacket {
         final int actualSlot = slot;
 
         player.openMenu(new SimpleMenuProvider(
-                (id, inventory, otherPlayer) -> new ToolboxMenu(
-                        id, inventory, actualToolbox, actualSlot
-                ),
+                        (id, inventory, otherPlayer) -> new ToolboxMenu(
+                                id, inventory, actualToolbox, actualSlot
+                        ),
                         toolbox.getHoverName()),
                 buf -> buf.writeVarInt(actualSlot)
         );

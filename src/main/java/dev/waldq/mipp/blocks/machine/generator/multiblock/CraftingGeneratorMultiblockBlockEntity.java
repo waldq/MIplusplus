@@ -35,7 +35,7 @@ public abstract class CraftingGeneratorMultiblockBlockEntity extends AbstractCra
         this.registerComponents(redstoneControl);
         this.registerGuiComponent(
                 new SlotPanel(this)
-                .withRedstoneControl(redstoneControl)
+                        .withRedstoneControl(redstoneControl)
         );
         this.registerGuiComponent(new CraftingMultiblockGui(
                 () -> shapeValid.shapeValid,
@@ -64,7 +64,7 @@ public abstract class CraftingGeneratorMultiblockBlockEntity extends AbstractCra
                 .filter(EnergyGenerationCondition.class::isInstance)
                 .map(EnergyGenerationCondition.class::cast)
                 .findFirst()
-                .ifPresent(condition ->{
+                .ifPresent(condition -> {
                     boolean inserted = insertEnergy(condition.amount(), true) > 0;
                     if (inserted) {
                         insertEnergy(condition.amount(), false);
@@ -81,8 +81,8 @@ public abstract class CraftingGeneratorMultiblockBlockEntity extends AbstractCra
         long inserted = 0L;
         Simulation sim = (simulate) ? Simulation.SIMULATE : Simulation.ACT;
         for (EnergyComponent e : energyOutputs) {
-            if (rem >  0) {
-                var amountInserted = e.insertEu(rem, sim);
+            if (rem > 0) {
+                long amountInserted = e.insertEu(rem, sim);
                 inserted += amountInserted;
                 rem -= amountInserted;
             }
@@ -95,9 +95,8 @@ public abstract class CraftingGeneratorMultiblockBlockEntity extends AbstractCra
         super.onRematch(shapeMatcher);
         if (shapeMatcher.isMatchSuccessful()) {
             energyOutputs.clear();
-            shapeMatcher.getMatchedHatches().forEach(hatch -> {
-                hatch.appendEnergyOutputs(energyOutputs);
-                }
+            shapeMatcher.getMatchedHatches().forEach(hatch ->
+                    hatch.appendEnergyOutputs(energyOutputs)
             );
         } else {
             onFailedRematch(shapeMatcher);
@@ -114,25 +113,37 @@ public abstract class CraftingGeneratorMultiblockBlockEntity extends AbstractCra
     }
 
     @Override
-    public long getBaseRecipeEu() { return 0L; }
+    public long getBaseRecipeEu() {
+        return 0L;
+    }
 
     @Override
-    public long getMaxRecipeEu() { return 1L; }
+    public long getMaxRecipeEu() {
+        return 1L;
+    }
 
     @Override
-    public ServerLevel getCrafterWorld() { return level instanceof ServerLevel serverLevel ? serverLevel : null; }
+    public ServerLevel getCrafterWorld() {
+        return level instanceof ServerLevel serverLevel ? serverLevel : null;
+    }
 
     @Override
-    public UUID getOwnerUuid() { return placedBy.placerId; }
+    public UUID getOwnerUuid() {
+        return placedBy.placerId;
+    }
 
     @Override
-    public CrafterComponent.Behavior getBehavior() { return this; }
+    public CrafterComponent.Behavior getBehavior() {
+        return this;
+    }
 
     @Override
-    public List<EnergyComponent> getEnergyComponents() { return energyOutputs; }
+    public List<EnergyComponent> getEnergyComponents() {
+        return energyOutputs;
+    }
 
     @Override
-    public boolean isEnabled() { return redstoneControl.doAllowNormalOperation(this); }
-
-
+    public boolean isEnabled() {
+        return redstoneControl.doAllowNormalOperation(this);
+    }
 }

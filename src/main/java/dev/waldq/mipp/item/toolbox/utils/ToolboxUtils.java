@@ -3,6 +3,7 @@ package dev.waldq.mipp.item.toolbox.utils;
 import dev.waldq.mipp.MIPPComponents;
 
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
+
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -12,6 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
+
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import java.util.List;

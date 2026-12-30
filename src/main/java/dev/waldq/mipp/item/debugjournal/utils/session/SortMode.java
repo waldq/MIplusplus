@@ -2,6 +2,7 @@ package dev.waldq.mipp.item.debugjournal.utils.session;
 
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.item.debugjournal.utils.JournalRef;
+
 import net.minecraft.network.chat.MutableComponent;
 
 import java.util.Arrays;
