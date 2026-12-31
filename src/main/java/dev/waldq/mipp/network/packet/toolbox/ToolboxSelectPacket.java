@@ -7,9 +7,11 @@ import dev.waldq.mipp.network.MIPPCustomPacket;
 
 import io.netty.buffer.ByteBuf;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemContainerContents;
 
 import net.swedz.tesseract.neoforge.packet.PacketContext;
 
@@ -20,8 +22,8 @@ public record ToolboxSelectPacket(int slot) implements MIPPCustomPacket {
     public void handle(PacketContext context) {
         context.assertServerbound();
         if (slot < 0 || slot > ToolboxUtils.TOTAL_SLOTS) return;
-        var main = context.getPlayer().getMainHandItem();
-        var toolbox = main.getItem() instanceof ToolboxItem ? main : context.getPlayer().getOffhandItem();
+        ItemStack main = context.getPlayer().getMainHandItem();
+        ItemStack toolbox = main.getItem() instanceof ToolboxItem ? main : context.getPlayer().getOffhandItem();
         selectOrClear(toolbox, slot);
 
     }
@@ -32,6 +34,9 @@ public record ToolboxSelectPacket(int slot) implements MIPPCustomPacket {
                 stack.remove(MIPPComponents.TOOLBOX_SELECTED_SLOT);
                 return;
             }
+            ItemContainerContents contents = stack.get(DataComponents.CONTAINER);
+            if (contents == null || selected >= contents.getSlots() || contents.getStackInSlot(selected).isEmpty())
+                return;
             stack.set(MIPPComponents.TOOLBOX_SELECTED_SLOT, selected);
         }
     }

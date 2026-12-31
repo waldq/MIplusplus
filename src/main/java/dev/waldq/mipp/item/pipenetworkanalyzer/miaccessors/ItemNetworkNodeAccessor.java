@@ -6,5 +6,6 @@ import java.util.List;
 
 public interface ItemNetworkNodeAccessor {
     ItemNetworkNodeItemConnectionAccessor[] mipp$getItemConnections(BlockPos pos);
+
     List<?> mipp$getConnections();
 }

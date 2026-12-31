@@ -2,7 +2,6 @@ package dev.waldq.mipp.datagen.server.provider.recipes;
 
 import aztech.modern_industrialization.MI;
 
-import aztech.modern_industrialization.MIItem;
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPBlocks;
 import dev.waldq.mipp.MIPPItems;
@@ -17,7 +16,6 @@ import net.minecraft.world.level.ItemLike;
 
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
-import net.swedz.tesseract.neoforge.compat.mi.material.part.MIMaterialParts;
 import net.swedz.tesseract.neoforge.compat.mi.recipe.MIMachineRecipeBuilder;
 import net.swedz.tesseract.neoforge.compat.vanilla.recipe.ShapedRecipeBuilder;
 import net.swedz.tesseract.neoforge.compat.vanilla.recipe.ShapelessRecipeBuilder;
@@ -26,7 +24,9 @@ import net.swedz.tesseract.neoforge.compat.vanilla.recipe.StonecutterRecipeBuild
 import java.util.function.Consumer;
 
 public class CommonRecipesServerDatagenProvider extends RecipesServerDatagenProvider {
-    public CommonRecipesServerDatagenProvider(GatherDataEvent event) { super(event); }
+    public CommonRecipesServerDatagenProvider(GatherDataEvent event) {
+        super(event);
+    }
 
     private static void addBasicCraftingRecipes(
             String path, String name,
@@ -40,7 +40,7 @@ public class CommonRecipesServerDatagenProvider extends RecipesServerDatagenProv
         shapedRecipeBuilder.output(result, resultCount);
         shapedRecipeBuilder.offerTo(output, MIPP.id(path + "/craft/" + name));
 
-        if(assembler) {
+        if (assembler) {
             MIMachineRecipeBuilder.fromShapedToAssembler(shapedRecipeBuilder).offerTo(output, MIPP.id(path + "/assembler/" + name));
         }
     }
@@ -90,22 +90,6 @@ public class CommonRecipesServerDatagenProvider extends RecipesServerDatagenProv
 
     private static void tools(RecipeOutput output) {
         addBasicCraftingRecipes(
-                "tools", "electric_prospector", true,
-                MIPPItems.ELECTRIC_PROSPECTOR.asItem(), 1,
-                r -> r
-                        .define('G', Items.GLOWSTONE_DUST)
-                        .define('I', "#c:plates/iron")
-                        .define('B', MI.id("analog_circuit"))
-                        .define('c', MI.id("capacitor"))
-                        .define('i', MI.id("inductor"))
-                        .define('r', MI.id("resistor"))
-                        .pattern(" G ")
-                        .pattern("IBI")
-                        .pattern("cri"),
-                output
-        );
-
-        addBasicCraftingRecipes(
                 "tools", "pipe_network_analyzer", true,
                 MIPPItems.PIPE_NETWORK_ANALYZER.asItem(), 1,
                 r -> r
@@ -121,7 +105,7 @@ public class CommonRecipesServerDatagenProvider extends RecipesServerDatagenProv
         );
 
         addBasicCraftingRecipes(
-                "tools", "industrialists_toolbox", true,
+                "tools", "engineers_toolbox", true,
                 MIPPItems.TOOLBOX.asItem(), 1,
                 r -> r
                         .define('b', MI.id("iron_bolt"))

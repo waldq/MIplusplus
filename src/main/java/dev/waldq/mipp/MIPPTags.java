@@ -1,6 +1,7 @@
 package dev.waldq.mipp;
 
 import com.google.common.collect.Maps;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -17,15 +18,14 @@ import java.util.Map;
 public final class MIPPTags {
     private static final Map<TagKey<Item>, String> TRANSLATIONS = Maps.newHashMap();
 
-    public static Map<TagKey<Item>, String> translations()
-    {
+    public static Map<TagKey<Item>, String> translations() {
         return Collections.unmodifiableMap(TRANSLATIONS);
     }
 
     public interface Items {
-        TagKey<Item> CASINGS         = item("casings");
-        TagKey<Item> CASINGS_BASE    = item("casings/base");
-        TagKey<Item> CASINGS_PIPE    = item("casings/pipe");
+        TagKey<Item> CASINGS = item("casings");
+        TagKey<Item> CASINGS_BASE = item("casings/base");
+        TagKey<Item> CASINGS_PIPE = item("casings/pipe");
         TagKey<Item> CASINGS_SPECIAL = item("casings/special");
 
         TagKey<Item> TOOLBOX_TICKING = item("toolbox_ticking");
@@ -33,14 +33,11 @@ public final class MIPPTags {
 
     public interface Blocks {
 
-        TagKey<Block> STONES             = block("stones");
-        TagKey<Block> NETHER_REPLACEABLE = block("nether_replaceable");
-        TagKey<Block> SUPPORTS_SAMPLE    = block("supports_sample");
-        TagKey<Block> CASINGS            = block("casings");
-        TagKey<Block> CASINGS_BASE       = block("casings/base");
-        TagKey<Block> CASINGS_PIPE       = block("casings/pipe");
-        TagKey<Block> CASINGS_SPECIAL    = block("casings/special");
-        TagKey<Block> CASINGS_COLOR      = block("casings/color");
+        TagKey<Block> CASINGS = block("casings");
+        TagKey<Block> CASINGS_BASE = block("casings/base");
+        TagKey<Block> CASINGS_PIPE = block("casings/pipe");
+        TagKey<Block> CASINGS_SPECIAL = block("casings/special");
+        TagKey<Block> CASINGS_COLOR = block("casings/color");
 
         static TagKey<Block> casingColor(String color) {
             return block("casings/color/" + color);

@@ -5,6 +5,7 @@ import aztech.modern_industrialization.machines.MachineBlockEntity;
 import aztech.modern_industrialization.machines.components.CasingComponent;
 
 import dev.waldq.mipp.item.debugjournal.GlobalJournal;
+import dev.waldq.mipp.item.debugjournal.JournalEntry;
 
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -32,7 +33,7 @@ public abstract class CasingComponentMixin {
         var byPos = GlobalJournal.JOURNAL.get(level.dimension());
         if (byPos == null || byPos.isEmpty()) return;
 
-        var entry = byPos.get(be.getBlockPos().asLong());
+        JournalEntry entry = byPos.get(be.getBlockPos().asLong());
         if (entry == null || !entry.isValid) return;
 
         entry.setCableTier(currentTier);

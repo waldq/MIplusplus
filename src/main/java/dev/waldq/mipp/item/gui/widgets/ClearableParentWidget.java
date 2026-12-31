@@ -5,7 +5,7 @@ import brachy.modularui.widget.ParentWidget;
 
 public class ClearableParentWidget extends ParentWidget<ClearableParentWidget> {
     public boolean clear() {
-        var result = removeAll();
+        boolean result = removeAll();
         scheduleResize();
         return result;
     }

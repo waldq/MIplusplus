@@ -5,11 +5,10 @@ import aztech.modern_industrialization.client.machines.multiblocks.MultiblockMac
 import aztech.modern_industrialization.machines.MachineBlock;
 import aztech.modern_industrialization.machines.multiblocks.MultiblockMachineBlockEntity;
 
-import dev.waldq.mipp.client.MIPPItemProperties;
 import dev.waldq.mipp.item.debugjournal.gui.JournalPaletteLoader;
 import dev.waldq.mipp.item.pipenetworkanalyzer.PipeNetworkAnalyzerItem;
-import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 import dev.waldq.mipp.item.toolbox.gui.screens.ToolboxInventoryScreen;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 import dev.waldq.mipp.network.packet.toolbox.ToolboxSelectPacket;
 
 import net.minecraft.client.Minecraft;
@@ -51,7 +50,7 @@ public final class MIPPClient {
         MIPPKeybinds.init(bus);
 
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> {
-            for (var bind : MIPPKeybinds.Registry.getMappings()) {
+            for (MIPPKeybinds.Keybind bind : MIPPKeybinds.Registry.getMappings()) {
                 while (bind.holder().get().consumeClick()) {
                     bind.action().run();
                 }
@@ -59,7 +58,7 @@ public final class MIPPClient {
         });
 
         NeoForge.EVENT_BUS.addListener(InputEvent.MouseScrollingEvent.class, event -> {
-            if(Screen.hasShiftDown()) {
+            if (Screen.hasShiftDown()) {
                 Minecraft mc = Minecraft.getInstance();
                 var player = mc.player;
 
@@ -67,7 +66,7 @@ public final class MIPPClient {
                 if (mc.screen != null) return;
                 if (!PipeNetworkAnalyzerItem.isHolding(player)) return;
 
-                var delta = event.getScrollDeltaY();
+                double delta = event.getScrollDeltaY();
                 if (delta == 0) return;
 
                 double newDist = PipeNetworkAnalyzerItem.adjustDistance(Math.signum(delta));
@@ -87,8 +86,8 @@ public final class MIPPClient {
 
     @SubscribeEvent
     private static void registerBlockEntityRenderers(FMLClientSetupEvent event) {
-        for(var blockDef : MIPPBlocks.Registry.BLOCKS.getEntries()) {
-            if(blockDef.get() instanceof MachineBlock machine) {
+        for (var blockDef : MIPPBlocks.Registry.BLOCKS.getEntries()) {
+            if (blockDef.get() instanceof MachineBlock machine) {
                 try {
                     var blockEntity = machine.getBlockEntityInstance();
                     var type = blockEntity.getType();
@@ -98,17 +97,11 @@ public final class MIPPClient {
                         default -> MachineBlockEntityRenderer::new;
                     };
                     BlockEntityRenderers.register(type, provider);
-                }
-                catch (Exception ex) {
+                } catch (Exception ex) {
                     throw new RuntimeException("Failed to register BER for %s".formatted(blockDef.getId()), ex);
                 }
             }
         }
-    }
-
-    @SubscribeEvent
-    public static void registerItemProperties(FMLClientSetupEvent event) {
-        event.enqueueWork(MIPPItemProperties::register);
     }
 
     @SubscribeEvent
@@ -147,7 +140,7 @@ public final class MIPPClient {
         var hit = mc.hitResult;
         if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) return;
 
-        var selected = ToolboxUtils.getPrioritySlotOrSelf(stack, player.level(), blockHit);
+        int selected = ToolboxUtils.getPrioritySlotOrSelf(stack, player.level(), blockHit);
         new ToolboxSelectPacket(selected).sendToServer();
     }
 

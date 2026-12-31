@@ -85,8 +85,8 @@ public abstract class GeneratorMachineBlockEntityMixin {
         if (!(level instanceof ServerLevel serverLevel)) return;
 
         var pos = machine.getBlockPos();
-        var longpos = pos.asLong();
-        var currentTick = serverLevel.getGameTime();
+        long longpos = pos.asLong();
+        long currentTick = serverLevel.getGameTime();
 
         JournalEntry entry = mipp$entry;
         if (entry == null || !entry.isValid) {

@@ -9,8 +9,8 @@ import brachy.modularui.theme.WidgetTheme;
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.MIPPClient;
 import dev.waldq.mipp.item.debugjournal.MachineState;
-
 import dev.waldq.mipp.item.debugjournal.gui.JournalPaletteLoader;
+
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
@@ -63,8 +63,8 @@ public class HistoryBarDrawable implements IDrawable {
     }
 
     private void updateStateWithCounts() {
-        var history = historySupplier.get();
-        var workTicks = workTicksSupplier.get();
+        byte[] history = historySupplier.get();
+        short[] workTicks = workTicksSupplier.get();
         if (history.length != workTicks.length) return;
 
         int n = Math.min(history.length, MIPPClient.config().debugJournal().maxBucketsShown());
@@ -75,7 +75,7 @@ public class HistoryBarDrawable implements IDrawable {
         statesWithCounts.clear();
 
         for (int i = 0; i < n; i++) {
-            var state = MachineState.values[history[start + i]];
+            MachineState state = MachineState.values[history[start + i]];
             statesWithCounts.merge(state, (int) workTicks[start + i], Integer::sum);
         }
     }

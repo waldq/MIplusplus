@@ -3,6 +3,7 @@ package dev.waldq.mipp.item;
 import aztech.modern_industrialization.MIComponents;
 
 import dev.technici4n.grandpower.api.ISimpleEnergyItem;
+
 import dev.waldq.mipp.MIPPComponents;
 
 import net.minecraft.core.component.DataComponentType;
@@ -34,13 +35,19 @@ public class ElectricItem extends Item implements ISimpleEnergyItem {
     }
 
     @Override
-    public int getBarColor(ItemStack stack) { return 0xFF0000; }
+    public int getBarColor(ItemStack stack) {
+        return 0xFF0000;
+    }
 
     @Override
-    public boolean isEnchantable(ItemStack stack) { return false; }
+    public boolean isEnchantable(ItemStack stack) {
+        return false;
+    }
 
     @Override
-    public DataComponentType<Long> getEnergyComponent() { return MIComponents.ENERGY.get(); }
+    public DataComponentType<Long> getEnergyComponent() {
+        return MIComponents.ENERGY.get();
+    }
 
     @Override
     public long getEnergyCapacity(ItemStack stack) {

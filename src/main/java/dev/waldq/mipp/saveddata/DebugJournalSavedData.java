@@ -72,7 +72,7 @@ public final class DebugJournalSavedData extends SavedData {
     }
 
     public BindingResult bindOrUnbind(UUID journalUUID, GlobalPos pos, int limit) {
-        var bindings = journalBindings.computeIfAbsent(
+        Bindings bindings = journalBindings.computeIfAbsent(
                 journalUUID,
                 id -> new Bindings(new LinkedHashSet<>(), System.currentTimeMillis())
         );
@@ -84,7 +84,7 @@ public final class DebugJournalSavedData extends SavedData {
     }
 
     public BindingResult bind(UUID journalUUID, GlobalPos pos, int limit) {
-        var bindings = journalBindings.computeIfAbsent(
+        Bindings bindings = journalBindings.computeIfAbsent(
                 journalUUID,
                 id -> new Bindings(new LinkedHashSet<>(), System.currentTimeMillis())
         );
@@ -100,7 +100,7 @@ public final class DebugJournalSavedData extends SavedData {
     }
 
     public BindingResult unbind(UUID journalUUID, GlobalPos pos) {
-        var bindings = journalBindings.get(journalUUID);
+        Bindings bindings = journalBindings.get(journalUUID);
         if (bindings == null) return BindingResult.UNKNOWN;
         if (bindings.machines.remove(pos)) setDirty();
         bindings.touch();
@@ -108,7 +108,7 @@ public final class DebugJournalSavedData extends SavedData {
     }
 
     public List<GlobalPos> getMachines(UUID journalUUID) {
-        var bindings = journalBindings.get(journalUUID);
+        Bindings bindings = journalBindings.get(journalUUID);
         if (bindings == null) return List.of();
         bindings.touch();
         setDirty();

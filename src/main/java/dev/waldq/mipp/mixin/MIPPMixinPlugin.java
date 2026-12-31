@@ -1,6 +1,7 @@
 package dev.waldq.mipp.mixin;
 
 import net.neoforged.fml.loading.FMLEnvironment;
+
 import net.swedz.tesseract.neoforge.compat.ModLoadedHelper;
 import net.swedz.tesseract.neoforge.conditionalmixins.SimpleConditionalMixinPlugin;
 

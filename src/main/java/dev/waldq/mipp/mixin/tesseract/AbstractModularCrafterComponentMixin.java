@@ -18,10 +18,12 @@ import dev.waldq.mipp.item.debugjournal.MachineState;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 import net.minecraft.world.level.ChunkPos;
+
 import net.swedz.tesseract.neoforge.compat.mi.component.craft.AbstractModularCrafterComponent;
 import net.swedz.tesseract.neoforge.compat.mi.component.craft.ModularCrafterAccessBehavior;
 
@@ -153,8 +155,8 @@ public abstract class AbstractModularCrafterComponentMixin {
         if (level == null) return original;
 
         var pos = mipp$machine.getBlockPos();
-        var longpos = pos.asLong();
-        var currentTick = level.getGameTime();
+        long longpos = pos.asLong();
+        long currentTick = level.getGameTime();
         var recipe = (RecipeHolder<MachineRecipe>) activeRecipe;
 
         JournalEntry entry = mipp$entry;
@@ -205,7 +207,7 @@ public abstract class AbstractModularCrafterComponentMixin {
             state = MachineState.NO_ENERGY.byteOrdinal();
         } else if (matchesMultipleRecipes) {
             state = MachineState.MULTIPLE_RECIPES.byteOrdinal();
-        }  else if (!mipp$anyInputsMatch && mipp$triedToStartRecipe) {
+        } else if (!mipp$anyInputsMatch && mipp$triedToStartRecipe) {
             state = MachineState.NO_INPUTS.byteOrdinal();
         } else if (!mipp$anyOutputsMatch && mipp$triedToStartRecipe) {
             state = MachineState.OUTPUT_FULL.byteOrdinal();

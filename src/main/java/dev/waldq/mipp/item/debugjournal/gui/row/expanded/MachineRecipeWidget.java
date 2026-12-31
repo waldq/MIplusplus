@@ -2,6 +2,7 @@ package dev.waldq.mipp.item.debugjournal.gui.row.expanded;
 
 import aztech.modern_industrialization.compat.rei.machines.MachineCategoryParams;
 import aztech.modern_industrialization.inventory.SlotPositions;
+import aztech.modern_industrialization.machines.guicomponents.ProgressBar;
 import aztech.modern_industrialization.machines.recipe.MachineRecipe;
 
 import brachy.modularui.drawable.UITexture;
@@ -19,7 +20,7 @@ import java.util.function.Supplier;
 public class MachineRecipeWidget extends ParentWidget<MachineRecipeWidget> {
 
     public MachineRecipeWidget(RecipeHolder<MachineRecipe> holder, MachineCategoryParams params, MachineCategoryParams.Dimensions dimensions) {
-        var recipe = holder.value();
+        MachineRecipe recipe = holder.value();
 
         itemSlots(
                 recipe.itemInputs.size(),
@@ -53,9 +54,9 @@ public class MachineRecipeWidget extends ParentWidget<MachineRecipeWidget> {
                 GuiUtils::emptyFluidSlot
         );
 
-        var bar = params.progressBarParams;
+        ProgressBar.Params bar = params.progressBarParams;
 
-        var texture = UITexture.builder()
+        UITexture texture = UITexture.builder()
                 .location(bar.getTextureId())
                 .imageSize(bar.width(), bar.textureHeight())
                 .subAreaXYWH(0, 0, bar.width(), bar.height())

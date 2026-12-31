@@ -19,35 +19,50 @@ import net.swedz.tesseract.neoforge.registry.holder.ItemHolder;
 @MIHookEntrypoint
 public final class MIPPMIHookRegistry implements MIHookRegistry {
     @Override
-    public DeferredRegister.Blocks blockRegistry() { return MIPPBlocks.Registry.BLOCKS; }
+    public DeferredRegister.Blocks blockRegistry() {
+        return MIPPBlocks.Registry.BLOCKS;
+    }
 
     @Override
-    public DeferredRegister<BlockEntityType<?>> blockEntityRegistry() { return MIPPBlocks.Registry.BLOCK_ENTITIES; }
+    public DeferredRegister<BlockEntityType<?>> blockEntityRegistry() {
+        return MIPPBlocks.Registry.BLOCK_ENTITIES;
+    }
 
     @Override
-    public DeferredRegister.Items itemRegistry() { return MIPPItems.Registry.ITEMS; }
+    public DeferredRegister.Items itemRegistry() {
+        return MIPPItems.Registry.ITEMS;
+    }
 
     @Override
-    public DeferredRegister<RecipeSerializer<?>> recipeSerializerRegistry() {return MIPPRecipeTypes.RECIPE_SERIALIZERS; }
+    public DeferredRegister<RecipeSerializer<?>> recipeSerializerRegistry() {
+        return MIPPRecipeTypes.RECIPE_SERIALIZERS;
+    }
 
     @Override
-    public DeferredRegister<RecipeType<?>> recipeTypeRegistry()
-    {
+    public DeferredRegister<RecipeType<?>> recipeTypeRegistry() {
         return MIPPRecipeTypes.RECIPE_TYPES;
     }
 
     @Override
-    public void onBlockRegister(BlockHolder blockHolder) { MIPPBlocks.Registry.include(blockHolder); }
+    public void onBlockRegister(BlockHolder blockHolder) {
+        MIPPBlocks.Registry.include(blockHolder);
+    }
 
     @Override
-    public void onBlockEntityRegister(BlockEntityType<?> blockEntityType) {}
+    public void onBlockEntityRegister(BlockEntityType<?> blockEntityType) {
+    }
 
     @Override
-    public void onItemRegister(ItemHolder itemHolder) { MIPPItems.Registry.include(itemHolder); }
+    public void onItemRegister(ItemHolder itemHolder) {
+        MIPPItems.Registry.include(itemHolder);
+    }
 
     @Override
-    public void onMachineRecipeTypeRegister(MachineRecipeType machineRecipeType) {}
+    public void onMachineRecipeTypeRegister(MachineRecipeType machineRecipeType) {
+    }
 
     @Override
-    public SortOrder sortOrderMachines() { return MIPPCreativeTab.Order.MACHINES; }
+    public SortOrder sortOrderMachines() {
+        return MIPPCreativeTab.Order.MACHINES;
+    }
 }

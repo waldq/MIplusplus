@@ -57,10 +57,11 @@ public class ToolboxWheelScreen extends Screen {
     public ToolboxWheelScreen(ItemStack toolbox) {
         super(toolbox.getHoverName());
 
-        if (!(toolbox.getItem() instanceof ToolboxItem) || toolbox.get(DataComponents.CONTAINER) == null) throw new IllegalStateException("Opened toolbox wheel without a toolbox");
+        if (!(toolbox.getItem() instanceof ToolboxItem) || toolbox.get(DataComponents.CONTAINER) == null)
+            throw new IllegalStateException("Opened toolbox wheel without a toolbox");
         var contents = toolbox.get(DataComponents.CONTAINER);
         this.toolbox = toolbox;
-        var slots = NonNullList.withSize(ToolboxUtils.TOTAL_SLOTS, ItemStack.EMPTY);
+        NonNullList<ItemStack> slots = NonNullList.withSize(ToolboxUtils.TOTAL_SLOTS, ItemStack.EMPTY);
         contents.copyInto(slots);
         this.stacks = slots;
     }
@@ -98,7 +99,7 @@ public class ToolboxWheelScreen extends Screen {
 
         for (int i = 0; i <= ToolboxUtils.TOTAL_SLOTS; i++) {
             if (i == hovered) continue;
-            var stack = stackForSector(i);
+            ItemStack stack = stackForSector(i);
             if (!stack.isEmpty()) renderItem(graphics, stack, i);
         }
 
@@ -106,7 +107,7 @@ public class ToolboxWheelScreen extends Screen {
 
         if (hovered < 0) return;
 
-        var stack = stackForSector(hovered);
+        ItemStack stack = stackForSector(hovered);
         pose.pushPose();
         pose.translate(0, 0, 1);
         buf = graphics.bufferSource().getBuffer(RenderType.gui());
@@ -175,7 +176,7 @@ public class ToolboxWheelScreen extends Screen {
         if (ToolboxScreenTypes.WHEEL.mouseClicked(mouseX, mouseY, button, tabLeft, tabTop, toolbox)) return true;
 
         if (button == 0) {
-            var hovered = getHoveredSlotAt(mouseX, mouseY);
+            int hovered = getHoveredSlotAt(mouseX, mouseY);
             if (hovered >= 0 && (hovered == ToolboxUtils.TOTAL_SLOTS || !stacks.get(hovered).isEmpty())) {
                 new ToolboxSelectPacket(hovered).sendToServer();
                 this.onClose();

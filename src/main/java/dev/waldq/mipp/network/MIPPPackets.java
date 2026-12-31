@@ -21,8 +21,7 @@ public class MIPPPackets {
         return REGISTRY.getType(packetClass);
     }
 
-    public static void init(RegisterPayloadHandlersEvent event)
-    {
+    public static void init(RegisterPayloadHandlersEvent event) {
         REGISTRY.registerAll(event);
     }
 

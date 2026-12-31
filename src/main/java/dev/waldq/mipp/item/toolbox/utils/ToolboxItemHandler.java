@@ -1,11 +1,15 @@
 package dev.waldq.mipp.item.toolbox.utils;
 
+import dev.waldq.mipp.item.debugjournal.DebugJournalItem;
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
+
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
+
 import net.neoforged.neoforge.items.ComponentItemHandler;
 
-import static dev.waldq.mipp.item.toolbox.utils.ToolboxUtils.*;
+import static dev.waldq.mipp.item.toolbox.utils.ToolboxUtils.TOOL_SLOTS;
+import static dev.waldq.mipp.item.toolbox.utils.ToolboxUtils.TOTAL_SLOTS;
 
 public class ToolboxItemHandler extends ComponentItemHandler {
 
@@ -22,9 +26,10 @@ public class ToolboxItemHandler extends ComponentItemHandler {
     public boolean isItemValid(int slot, ItemStack stack) {
         return stack.isEmpty()
                 || (
-                        super.isItemValid(slot, stack)
-                                && (slot >= TOOL_SLOTS || stack.getMaxStackSize() == 1)
-                                && !(stack.getItem() instanceof ToolboxItem));
+                super.isItemValid(slot, stack)
+                        && (slot >= TOOL_SLOTS || stack.getMaxStackSize() == 1)
+                        && !(stack.getItem() instanceof ToolboxItem)
+                        && !(stack.getItem() instanceof DebugJournalItem)); // TODO remove when I come up with a better solution or when I move to vanilla screens
     }
 
     @Override

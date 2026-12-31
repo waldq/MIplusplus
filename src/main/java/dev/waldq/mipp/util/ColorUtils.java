@@ -5,7 +5,7 @@ import net.minecraft.world.level.material.MapColor;
 public class ColorUtils {
     public record ColorEntry(String id, String englishName, MapColor mapColor, int hex) {}
 
-    public static final ColorEntry[] COLORS = new ColorEntry[] {
+    public static final ColorEntry[] COLORS = new ColorEntry[]{
             new ColorEntry("white", "White", MapColor.SNOW, 0xF9FFFE),
             new ColorEntry("light_gray", "Light Gray", MapColor.COLOR_LIGHT_GRAY, 0x9D9D97),
             new ColorEntry("gray", "Gray", MapColor.COLOR_GRAY, 0x474F52),

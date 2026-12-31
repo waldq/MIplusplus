@@ -7,6 +7,7 @@ import aztech.modern_industrialization.machines.components.UpgradeComponent;
 import aztech.modern_industrialization.machines.recipe.MachineRecipe;
 
 import aztech.modern_industrialization.util.Simulation;
+
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -17,9 +18,11 @@ import dev.waldq.mipp.item.debugjournal.MachineState;
 
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.ChunkPos;
+
 import org.jspecify.annotations.Nullable;
 
 import org.spongepowered.asm.mixin.*;
@@ -154,8 +157,8 @@ public abstract class CrafterComponentMixin {
         if (level == null) return original;
 
         var pos = mipp$machine.getBlockPos();
-        var longpos = pos.asLong();
-        var currentTick = level.getGameTime();
+        long longpos = pos.asLong();
+        long currentTick = level.getGameTime();
 
         JournalEntry entry = mipp$entry;
         if (entry == null || !entry.isValid) {
@@ -204,7 +207,7 @@ public abstract class CrafterComponentMixin {
             state = MachineState.NO_ENERGY.byteOrdinal();
         } else if (matchesMultipleRecipes) {
             state = MachineState.MULTIPLE_RECIPES.byteOrdinal();
-        }  else if (!mipp$anyInputsMatch && mipp$triedToStartRecipe) {
+        } else if (!mipp$anyInputsMatch && mipp$triedToStartRecipe) {
             state = MachineState.NO_INPUTS.byteOrdinal();
         } else if (!mipp$anyOutputsMatch && mipp$triedToStartRecipe) {
             state = MachineState.OUTPUT_FULL.byteOrdinal();

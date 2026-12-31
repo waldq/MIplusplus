@@ -1,11 +1,11 @@
 package dev.waldq.mipp;
 
 import aztech.modern_industrialization.api.energy.CableTier;
+
 import com.google.common.collect.Sets;
 
 import dev.waldq.mipp.item.debugjournal.DebugJournalItem;
 import dev.waldq.mipp.item.pipenetworkanalyzer.PipeNetworkAnalyzerItem;
-import dev.waldq.mipp.item.pospector.ProspectorItemBehavior;
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
 import dev.waldq.mipp.item.toolbox.utils.ToolboxEnergyStorage;
 import dev.waldq.mipp.item.toolbox.utils.ToolboxItemHandler;
@@ -30,12 +30,18 @@ public final class MIPPItems {
         public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MIPP.ID);
         private static final Set<ItemHolder> HOLDERS = Sets.newHashSet();
 
-        private static void init(IEventBus bus) { ITEMS.register(bus); }
+        private static void init(IEventBus bus) {
+            ITEMS.register(bus);
+        }
 
-        public static void include(ItemHolder holder) { HOLDERS.add(holder); }
+        public static void include(ItemHolder holder) {
+            HOLDERS.add(holder);
+        }
     }
 
-    public static Set<ItemHolder> values() { return Set.copyOf(Registry.HOLDERS); }
+    public static Set<ItemHolder> values() {
+        return Set.copyOf(Registry.HOLDERS);
+    }
 
     public static ItemHolder valueOf(String id) {
         return MIPPItems.Registry.HOLDERS.stream()
@@ -44,19 +50,15 @@ public final class MIPPItems {
                 .orElseThrow();
     }
 
-    public static void init(IEventBus bus) { Registry.init(bus); }
+    public static void init(IEventBus bus) {
+        Registry.init(bus);
+    }
 
     public static <Type extends Item> ItemHolder<Type> create(String id, String englishName, Function<Item.Properties, Type> creator, SortOrder sortOrder) {
         ItemHolder<Type> holder = new ItemHolder<>(MIPP.id(id), englishName, Registry.ITEMS, creator).sorted(sortOrder);
         Registry.include(holder);
         return holder;
     }
-
-    public static final ItemHolder<ProspectorItemBehavior> ELECTRIC_PROSPECTOR = create(
-            "electric_prospector", "Electric Prospector", p -> new ProspectorItemBehavior(p, 3200L),
-            MIPPCreativeTab.Order.TOOLS)
-            .withCapabilities(MICommonCapabitilies::simpleEnergyItem)
-            .register();
 
     public static final ItemHolder<PipeNetworkAnalyzerItem> PIPE_NETWORK_ANALYZER = create(
             "pipe_network_analyzer", "Pipe Network Analyzer", PipeNetworkAnalyzerItem::new,
@@ -72,7 +74,7 @@ public final class MIPPItems {
             .register();
 
     public static final ItemHolder<ToolboxItem> TOOLBOX = create(
-            "industrialists_toolbox", "Industrialist's Toolbox", ToolboxItem::new,
+            "engineers_toolbox", "Engineer's Toolbox", ToolboxItem::new,
             MIPPCreativeTab.Order.TOOLS)
             .tag(ItemTags.DYEABLE)
             .withProperties(p -> p.stacksTo(1))
@@ -85,7 +87,7 @@ public final class MIPPItems {
             )
             .withCapabilities(ToolboxEnergyStorage::create)
             .withModelBuilder(holder -> CommonModelBuilders.generatedOverlayed(
-                    holder, "toolbox/industrialists_toolbox"
+                    holder, "toolbox/engineers_toolbox"
             ))
             .register();
 

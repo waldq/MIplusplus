@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mipp:item/toolbox/industrialists_toolbox",
-    "layer1": "mipp:item/toolbox/industrialists_toolbox_overlay"
-  }
-}

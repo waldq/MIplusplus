@@ -9,17 +9,24 @@ import aztech.modern_industrialization.machines.components.EnergyComponent;
 import aztech.modern_industrialization.machines.components.FluidItemConsumerComponent;
 import aztech.modern_industrialization.machines.multiblocks.HatchBlockEntity;
 import aztech.modern_industrialization.machines.multiblocks.ShapeMatcher;
+
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+
 import dev.waldq.mipp.item.debugjournal.GlobalJournal;
 import dev.waldq.mipp.item.debugjournal.JournalEntry;
 import dev.waldq.mipp.item.debugjournal.MachineState;
+
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
-import org.spongepowered.asm.mixin.*;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -101,7 +108,7 @@ public abstract class GeneratorMultiblockBlockEntityMixin {
         int sizeBefore = list.size();
         original.call(instance, list);
         if (list.size() <= sizeBefore || !(instance instanceof CableTierHolder hatch)) return;
-        var tier = hatch.getCableTier();
+        CableTier tier = hatch.getCableTier();
         if (mipp$cableTier == null || mipp$cableTier.compareTo(tier) < 0) {
             mipp$cableTier = tier;
         }
@@ -119,8 +126,8 @@ public abstract class GeneratorMultiblockBlockEntityMixin {
         if (!(level instanceof ServerLevel serverLevel)) return;
 
         var pos = machine.getBlockPos();
-        var longpos = pos.asLong();
-        var currentTick = serverLevel.getGameTime();
+        long longpos = pos.asLong();
+        long currentTick = serverLevel.getGameTime();
 
         JournalEntry entry = mipp$entry;
         if (entry == null || !entry.isValid) {

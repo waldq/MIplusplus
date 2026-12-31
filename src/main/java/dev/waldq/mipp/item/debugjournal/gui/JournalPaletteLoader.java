@@ -1,11 +1,14 @@
 package dev.waldq.mipp.item.debugjournal.gui;
 
 import com.google.gson.JsonParser;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
+
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.item.debugjournal.MachineState;
 import dev.waldq.mipp.util.MIPPCodecs;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;

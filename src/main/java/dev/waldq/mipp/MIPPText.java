@@ -1,9 +1,13 @@
 package dev.waldq.mipp;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+
 import net.swedz.tesseract.neoforge.lang.annotation.*;
 
 public interface MIPPText {
@@ -21,9 +25,6 @@ public interface MIPPText {
 
     @TextSubSection
     NetworkAnalyzer networkAnalyzer();
-
-    @TextSubSection
-    Prospector prospector();
 
     @TextSubSection
     Journal journal();
@@ -52,17 +53,13 @@ public interface MIPPText {
 
     interface ProcessConditions {
         @LangKey(text = "Generates %s")
-        MutableComponent energyGenerationTooltip(@WithStyle("highlighted") Component energy);
-
-        @WithStyle("gray")
-        @LangKey(text = "Requires vein below machine: %s")
-        MutableComponent veinUnderneathTooltip(@WithStyle("highlighted") Component veinName);
+        MutableComponent energyGenerationTooltip(@Parsed("eu") @WithStyle("highlighted") long energy);
     }
 
     interface ChunkLoader {
         @WithStyle("red")
         @LangKey(text = "Can't place another loader. You already have %s chunks loaded.")
-        MutableComponent tooMuch(@WithStyle("highlighted") Component amount);
+        MutableComponent tooMuch(@WithStyle("highlighted") int amount);
 
         @WithStyle("yellow")
         @LangKey(text = "Found chunk loaders:")
@@ -70,24 +67,32 @@ public interface MIPPText {
 
         @WithStyle("green")
         @LangKey(text = "----------- %s -----------")
-        MutableComponent line(@WithStyle("highlighted") Component nickname);
+        MutableComponent line(@WithStyle("highlighted") String nickname);
 
         @LangKey(text = "Dimension: %s. Coordinates: %s. Tier: %s. Chunks: %s.")
         MutableComponent info(
-                @WithStyle("highlighted") Component dimension,
+                @WithStyle("highlighted") ResourceKey<Level> dimension,
                 @WithStyle("highlighted") Component coords,
-                @WithStyle("highlighted") Component tier,
-                @WithStyle("highlighted") Component amount
+                @WithStyle("highlighted") String tier,
+                @WithStyle("highlighted") int amount
         );
 
         @LangKey(text = "%s doesn't have any loaders.")
-        MutableComponent noLoaders(@WithStyle("highlighted") Component nickname);
+        MutableComponent noLoaders(@WithStyle("highlighted") String nickname);
 
         @LangKey(text = "Click to teleport")
         MutableComponent clickToTp();
 
         @LangKey(text = "There are no chunk loaders in the world.")
         MutableComponent none();
+
+        @WithStyle("tooltip")
+        @LangKey(text = "Loads area: %sx%s")
+        MutableComponent help1(@WithStyle("highlighted") int a, @WithStyle("highlighted") int b);
+
+        @WithStyle("tooltip")
+        @LangKey(text = "Consumes: %s")
+        MutableComponent help2(@Parsed("eu_per_tick") @WithStyle("highlighted") long euPerTick);
     }
 
     interface NetworkAnalyzer {
@@ -136,48 +141,6 @@ public interface MIPPText {
         MutableComponent emptyNetwork();
     }
 
-    interface Prospector {
-        @LangKey(text = "- Press %s to search for nearby ore veins. Click a chat message to set it as a target.")
-        @WithStyle("tooltip")
-        MutableComponent help1(
-                @Parsed("keybind") @WithStyle("highlighted") String keybind1
-        );
-
-        @LangKey(text = "- Press %s + %s to open the ore vein map.")
-        @WithStyle("tooltip")
-        MutableComponent help2(
-                @Parsed("keybind") @WithStyle("highlighted") String keybind1,
-                @Parsed("keybind") @WithStyle("highlighted") String keybind2
-        );
-
-        @LangKey(text = "- Press %s again to clear selected target.")
-        @WithStyle("tooltip")
-        MutableComponent help3(
-                @Parsed("keybind") @WithStyle("highlighted") String keybind1
-        );
-
-        @WithStyle("red")
-        @LangKey(text = "Not enough energy. Requires %s to scan.")
-        MutableComponent energyNotice(Component energy);
-
-        @WithStyle("yellow")
-        @LangKey(text = "=== Searching for nearby ore veins ===")
-        MutableComponent searchingLarge();
-
-        @LangKey(text = "Searching for nearby ore veins.")
-        MutableComponent searchingLocal();
-
-        @LangKey(text = "Found %s approximately %s blocks away.")
-        MutableComponent foundVein(@WithStyle("highlighted") Component veinString, @WithStyle("highlighted") Component distance);
-
-        @WithStyle("red")
-        @LangKey(text = "There are no ore veins nearby!")
-        MutableComponent noVeins();
-
-        @LangKey(text = "All resources")
-        MutableComponent allRes();
-    }
-
     interface Journal {
         @TextSubSection
         State state();
@@ -202,7 +165,7 @@ public interface MIPPText {
 
         @WithStyle("red")
         @LangKey(text = "Not enough energy. Requires %s to show data.")
-        MutableComponent energyNotice(Component energy);
+        MutableComponent energyNotice(@Parsed("eu") long energy);
 
         @WithStyle("red")
         @LangKey(text = "No machines to display.")
@@ -212,7 +175,7 @@ public interface MIPPText {
         MutableComponent workTime(Component time);
 
         @LangKey(text = "Machines: %s")
-        MutableComponent machinesAmount(Component amount);
+        MutableComponent machinesAmount(int amount);
 
         interface State {
             @LangKey(text = "Tick-crafting")
@@ -305,10 +268,10 @@ public interface MIPPText {
 
         interface Expanded {
             @LangKey(text = "XYZ: %s")
-            MutableComponent position(Component position);
+            MutableComponent position(BlockPos position);
 
             @LangKey(text = "Dimension: %s")
-            MutableComponent dimension(Component dimension);
+            MutableComponent dimension(ResourceKey<Level> dimension);
 
             @LangKey(text = "Cable tier: %s")
             MutableComponent cableTier(Component tier);
@@ -331,15 +294,15 @@ public interface MIPPText {
         interface Bindings {
             @WithStyle("green")
             @LangKey(text = "Machine bound at %s in %s.")
-            MutableComponent bound(Component pos, Component dim);
+            MutableComponent bound(BlockPos pos, ResourceKey<Level> dim);
 
             @WithStyle("red")
             @LangKey(text = "Machine unbound at %s in %s.")
-            MutableComponent unbound(Component pos, Component dim);
+            MutableComponent unbound(BlockPos pos, ResourceKey<Level> dim);
 
             @WithStyle("yellow")
             @LangKey(text = "Machine bound at %s in %s. Oldest binding removed.")
-            MutableComponent boundAndRemoved(Component pos, Component dim);
+            MutableComponent boundAndRemoved(BlockPos pos, ResourceKey<Level> dim);
         }
     }
 

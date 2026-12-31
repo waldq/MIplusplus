@@ -76,7 +76,7 @@ public final class GuiUtils {
             @Override
             public void drawForeground(ModularGuiContext ctx) {
                 if (!isHovering() || !ctx.isMouseItemEmpty() || ctx.getUISettings().drawTooltipExternally()) return;
-                var stack = value.getOrDefault(ItemStack.EMPTY);
+                ItemStack stack = value.getOrDefault(ItemStack.EMPTY);
                 if (stack.isEmpty()) return;
                 ctx.getGraphics().renderTooltip(
                         ctx.getFont(), getItemTooltipLines(stack, probability, input), stack.getTooltipImage(), stack, ctx.getAbsMouseX(), ctx.getAbsMouseY()
@@ -87,7 +87,7 @@ public final class GuiUtils {
                 .displayAmount(true)
                 .tooltipAutoUpdate(true)
                 .tooltipDynamic(t -> {
-                    var stack = value.getOrDefault(ItemStack.EMPTY);
+                    ItemStack stack = value.getOrDefault(ItemStack.EMPTY);
                     getItemTooltipLines(stack, probability, input).forEach(t::addLine);
                 });
     }
@@ -101,7 +101,7 @@ public final class GuiUtils {
     }
 
     public static FluidDisplayWidget fluidSlot(MachineRecipe.FluidOutput output) {
-        var stack = new FluidStack(output.fluid(), Math.toIntExact(output.amount()));
+        FluidStack stack = new FluidStack(output.fluid(), Math.toIntExact(output.amount()));
         return fluidSlot(new ObjectValue<>(FluidStack.class, stack), output.probability(), false);
     }
 
@@ -118,7 +118,7 @@ public final class GuiUtils {
             @Override
             public void drawForeground(ModularGuiContext ctx) {
                 if (!isHovering() || !ctx.isMouseItemEmpty() || ctx.getUISettings().drawTooltipExternally()) return;
-                var stack = value.getOrDefault(FluidStack.EMPTY);
+                FluidStack stack = value.getOrDefault(FluidStack.EMPTY);
                 if (stack.isEmpty()) return;
                 ctx.getGraphics().renderComponentTooltip(
                         ctx.getFont(), getFluidTooltipLines(stack, probability, input), ctx.getAbsMouseX(), ctx.getAbsMouseY()
@@ -182,13 +182,13 @@ public final class GuiUtils {
     }
 
     private static void addChance(List<Component> lines, float probability, boolean input) {
-        var chance = TextHelper.getProbabilityTooltip(probability, input);
+        Component chance = TextHelper.getProbabilityTooltip(probability, input);
         if (chance != null) lines.add(chance.copy().withStyle(ChatFormatting.GOLD));
     }
 
     private static List<Component> getItemTooltipLines(ItemStack stack, float probability, boolean input) {
         if (stack.isEmpty()) return List.of();
-        var lines = new ArrayList<>(Screen.getTooltipFromItem(Minecraft.getInstance(), stack));
+        List<Component> lines = new ArrayList<>(Screen.getTooltipFromItem(Minecraft.getInstance(), stack));
         addChance(lines, probability, input);
         return lines;
     }
@@ -196,7 +196,7 @@ public final class GuiUtils {
     private static List<Component> getFluidTooltipLines(FluidStack stack, float probability, boolean input) {
         if (stack.isEmpty()) return List.of();
 
-        var lines = new ArrayList<Component>();
+        List<Component> lines = new ArrayList<Component>();
         lines.add(stack.getHoverName());
         lines.add(FluidHelper.getFluidAmount(stack.getAmount()).withStyle(ChatFormatting.GRAY));
         addChance(lines, probability, input);

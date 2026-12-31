@@ -1,5 +1,6 @@
 package dev.waldq.mipp.item.debugjournal.gui.row.expanded;
 
+import aztech.modern_industrialization.compat.rei.machines.MachineCategoryParams;
 import aztech.modern_industrialization.compat.rei.machines.ReiMachineRecipes;
 import aztech.modern_industrialization.machines.recipe.MachineRecipe;
 
@@ -12,9 +13,8 @@ import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.item.debugjournal.utils.MachineRow;
 import dev.waldq.mipp.item.gui.GuiUtils;
 import dev.waldq.mipp.util.CableTierUtils;
-import dev.waldq.mipp.util.GeneralUtils;
 
-import net.minecraft.network.chat.Component;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
@@ -30,12 +30,12 @@ public class ExpandedInfoWidget extends Flow {
 
         var exp = MIPP.text().journal().expanded();
 
-        var left = Flow.col()
+        Flow left = Flow.col()
                 .width(180)
                 .coverChildrenHeight()
                 .crossAxisAlignment(Alignment.CrossAxis.START)
                 .childPadding(2);
-        var right = Flow.col()
+        Flow right = Flow.col()
                 .expanded()
                 .coverChildrenHeight()
                 .crossAxisAlignment(Alignment.CrossAxis.START)
@@ -43,13 +43,13 @@ public class ExpandedInfoWidget extends Flow {
 
 
         left.child(Text.comp(
-                        exp.position(Component.literal(GeneralUtils.formatBlockPos(row.pos())))
-                ).asWidget()
+                                exp.position(BlockPos.of(row.pos()))
+                        ).asWidget()
                         .height(18)
                         .textAlign(Alignment.CenterLeft))
                 .child(Text.comp(
-                        exp.dimension(Component.literal(row.dimension().location().toString()))
-                ).asWidget()
+                                exp.dimension(row.dimension())
+                        ).asWidget()
                         .height(18))
                 .childIf(row.cableTier() != null,
                         () -> Flow.row()
@@ -71,13 +71,13 @@ public class ExpandedInfoWidget extends Flow {
                 );
 
         right.child(Text.comp(
-                            exp.overdrive(
-                                    row.isOverdriving()
-                                            ? MIPP.text().general().yes()
-                                            : MIPP.text().general().no()
-                            )
-                        ).asWidget()
-                );
+                        exp.overdrive(
+                                row.isOverdriving()
+                                        ? MIPP.text().general().yes()
+                                        : MIPP.text().general().no()
+                        )
+                ).asWidget()
+        );
 
         if (row.recipe() != null) addRecipe(right::child, row.recipe());
 
@@ -86,8 +86,8 @@ public class ExpandedInfoWidget extends Flow {
     }
 
     private static void addRecipe(Consumer<MachineRecipeWidget> consumer, RecipeHolder<MachineRecipe> holder) {
-        var recipe = holder.value();
-        for (var params : ReiMachineRecipes.categories.values()) {
+        MachineRecipe recipe = holder.value();
+        for (MachineCategoryParams params : ReiMachineRecipes.categories.values()) {
             if (params.recipeType == recipe.getType() && params.recipePredicate.test(recipe)) {
                 consumer.accept(new MachineRecipeWidget(holder, params, params.calculateDimensions()));
                 break;

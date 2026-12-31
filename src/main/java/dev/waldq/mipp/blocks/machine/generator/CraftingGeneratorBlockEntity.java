@@ -106,7 +106,7 @@ public class CraftingGeneratorBlockEntity extends AbstractCraftingMachineBlockEn
             MachineInventoryComponent inventory,
             EnergyBar.Params energyBarParams,
             MachineTier tier
-            ) {
+    ) {
         super(
                 bep,
                 recipeType,
@@ -138,7 +138,9 @@ public class CraftingGeneratorBlockEntity extends AbstractCraftingMachineBlockEn
     }
 
     @Override
-    public long consumeEu(long max, Simulation simulation) { return max; }
+    public long consumeEu(long max, Simulation simulation) {
+        return max;
+    }
 
     @Override
     public MachineModelClientData getMachineModelData() {
@@ -179,7 +181,7 @@ public class CraftingGeneratorBlockEntity extends AbstractCraftingMachineBlockEn
 
     @Override
     protected ItemInteractionResult useItemOn(Player player, InteractionHand hand, Direction face) {
-        var result = super.useItemOn(player, hand, face);
+        ItemInteractionResult result = super.useItemOn(player, hand, face);
         if (!result.consumesAction()) {
             result = redstoneControl.onUse(this, player, hand);
         }
@@ -188,7 +190,7 @@ public class CraftingGeneratorBlockEntity extends AbstractCraftingMachineBlockEn
 
     @Override
     public long getMaxRecipeEu() {
-        return  1L;
+        return 1L;
     }
 
     @Override

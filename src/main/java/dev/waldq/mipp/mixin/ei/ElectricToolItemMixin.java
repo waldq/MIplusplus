@@ -9,6 +9,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import net.neoforged.neoforge.items.ItemHandlerCopySlot;
+
 import net.swedz.extended_industrialization.item.ElectricToolItem;
 
 import org.spongepowered.asm.mixin.Mixin;

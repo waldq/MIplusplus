@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mipp:item/toolbox/engineers_toolbox",
+    "layer1": "mipp:item/toolbox/engineers_toolbox_overlay"
+  }
+}

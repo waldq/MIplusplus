@@ -3,15 +3,20 @@ package dev.waldq.mipp.item.toolbox.utils;
 import dev.waldq.mipp.MIPPComponents;
 
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
+
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
+
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import java.util.List;
@@ -30,13 +35,13 @@ public class ToolboxUtils {
         int limit = Math.min(contents.getSlots(), TOOL_SLOTS);
 
         var priorities = toolbox.get(MIPPComponents.TOOLBOX_PRIORITIES);
-        var pr = priorities == null || priorities.priorities() == null
-                ? List.<ResourceLocation>of()
+        List<ResourceLocation> pr = priorities == null || priorities.priorities() == null
+                ? List.of()
                 : priorities.priorities().getOrDefault(TargetType.getTypeFor(level, hit), List.of());
 
-        for (var resloc : pr) {
+        for (ResourceLocation resloc : pr) {
             for (int i = 0; i < limit; i++) {
-                var stack = contents.getStackInSlot(i);
+                ItemStack stack = contents.getStackInSlot(i);
                 if (!stack.isEmpty() && resloc.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()))) {
                     return i;
                 }
@@ -67,7 +72,7 @@ public class ToolboxUtils {
     }
 
     public static ItemStack getSelectedStackOrSelf(ItemStack toolbox) {
-        var selected = getSelectedStackOrEmpty(toolbox);
+        ItemStack selected = getSelectedStackOrEmpty(toolbox);
         return selected.isEmpty() ? toolbox : selected;
     }
 
@@ -94,20 +99,20 @@ public class ToolboxUtils {
         }
 
         private static <T> T run(Player player, InteractionHand hand, Supplier<T> action, boolean write) {
-            var inventory = player.getInventory();
+            Inventory inventory = player.getInventory();
             boolean isMainHand = hand == InteractionHand.MAIN_HAND;
 
-            var stacks = isMainHand ? inventory.items : inventory.offhand;
-            var index = isMainHand ? inventory.selected : 0;
+            NonNullList<ItemStack> stacks = isMainHand ? inventory.items : inventory.offhand;
+            int index = isMainHand ? inventory.selected : 0;
 
-            var toolbox = stacks.get(index);
-            var selected = getSelectedStackOrEmpty(toolbox);
+            ItemStack toolbox = stacks.get(index);
+            ItemStack selected = getSelectedStackOrEmpty(toolbox);
             if (selected.isEmpty()) return action.get();
 
             int slot = toolbox.get(MIPPComponents.TOOLBOX_SELECTED_SLOT);
-            var before = write ? selected.copy() : ItemStack.EMPTY;
+            ItemStack before = write ? selected.copy() : ItemStack.EMPTY;
 
-            var menu = player instanceof ServerPlayer serverPlayer ? serverPlayer.containerMenu : null;
+            AbstractContainerMenu menu = player instanceof ServerPlayer serverPlayer ? serverPlayer.containerMenu : null;
             boolean pausedHere = menu != null && !menu.suppressRemoteUpdates;
             if (pausedHere) menu.suppressRemoteUpdates();
 
@@ -117,7 +122,7 @@ public class ToolboxUtils {
                 try {
                     return action.get();
                 } finally {
-                    var after = stacks.set(index, toolbox); // place the toolbox back and update the used item
+                    ItemStack after = stacks.set(index, toolbox); // place the toolbox back and update the used item
                     if (write && after != toolbox && !ItemStack.matches(before, after)) {
                         var handler = new ToolboxItemHandler(toolbox);
                         if (after.isEmpty() || (handler.isItemValid(slot, after)

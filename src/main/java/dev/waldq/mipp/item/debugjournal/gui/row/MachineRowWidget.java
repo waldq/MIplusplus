@@ -57,7 +57,7 @@ public class MachineRowWidget extends ParentWidget<MachineRowWidget> {
         content.child(rowExpandedWidget);
         onUpdateListener(widget -> {
             if (expandedRow == null) return;
-            var row = rowSupplier.get();
+            MachineRow row = rowSupplier.get();
             if (row == null || !row.partialEquals(expandedRow)) {
                 showExpanded(row);
             }
@@ -105,12 +105,12 @@ public class MachineRowWidget extends ParentWidget<MachineRowWidget> {
                                                 16
                                         ).width(160))
                                         .child(GuiUtils.namedItemLikeWidget(
-                                                stateSquare,
-                                                Text.dynamic(() -> {
-                                                    MachineRow r = rowSupplier.get();
-                                                    return r == null ? Component.empty() : MachineState.values[r.state()].text();
-                                                }),
-                                                8, 16
+                                                        stateSquare,
+                                                        Text.dynamic(() -> {
+                                                            MachineRow r = rowSupplier.get();
+                                                            return r == null ? Component.empty() : MachineState.values[r.state()].text();
+                                                        }),
+                                                        8, 16
                                                 ).width(102)
                                         )
                                         .child(history
@@ -131,7 +131,7 @@ public class MachineRowWidget extends ParentWidget<MachineRowWidget> {
                         .size(SIZE)
                         .overlay(GuiTextures.VISIBLE)
                         .onMousePressed((context, button) -> {
-                            var row = rowSupplier.get();
+                            MachineRow row = rowSupplier.get();
                             if (row == null) return false;
                             return ClientMachineOverlays.addOrRemoveMachine(row);
                         })
@@ -140,7 +140,7 @@ public class MachineRowWidget extends ParentWidget<MachineRowWidget> {
 
     private void showExpanded(MachineRow row) {
         rowExpandedWidget.clear();
-        var wasExpanded = expandedRow != null;
+        boolean wasExpanded = expandedRow != null;
         expandedRow = row;
         if (row == null) {
             rowExpandedWidget.coverChildrenHeight(-1).height(0);

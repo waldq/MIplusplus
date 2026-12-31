@@ -32,10 +32,10 @@ public abstract class MultiPlayerGameModeMixin {
         return minecraft.player == null
                 ? original.call(pos)
                 : ToolboxUtils.Actions.runWithSwappedHand(
-                        minecraft.player,
-                        InteractionHand.MAIN_HAND,
-                        () -> original.call(pos)
-                );
+                minecraft.player,
+                InteractionHand.MAIN_HAND,
+                () -> original.call(pos)
+        );
     }
 
     @WrapMethod(

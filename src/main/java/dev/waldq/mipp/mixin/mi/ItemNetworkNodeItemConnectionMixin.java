@@ -13,8 +13,10 @@ public abstract class ItemNetworkNodeItemConnectionMixin implements ItemNetworkN
     @Shadow
     Direction direction;
 
-    @Unique int mipp$lastInserted;
-    @Unique int mipp$lastExtracted;
+    @Unique
+    int mipp$lastInserted;
+    @Unique
+    int mipp$lastExtracted;
 
     @Override
     public Direction mipp$getDirection() {
@@ -22,16 +24,24 @@ public abstract class ItemNetworkNodeItemConnectionMixin implements ItemNetworkN
     }
 
     @Override
-    public int mipp$getExtracted() { return this.mipp$lastExtracted; }
+    public int mipp$getExtracted() {
+        return this.mipp$lastExtracted;
+    }
 
     @Override
-    public void mipp$addExtracted(int amount) { this.mipp$lastExtracted += amount; }
+    public void mipp$addExtracted(int amount) {
+        this.mipp$lastExtracted += amount;
+    }
 
     @Override
-    public int mipp$getInserted() { return this.mipp$lastInserted; }
+    public int mipp$getInserted() {
+        return this.mipp$lastInserted;
+    }
 
     @Override
-    public void mipp$addInserted(int amount) { this.mipp$lastInserted += amount; }
+    public void mipp$addInserted(int amount) {
+        this.mipp$lastInserted += amount;
+    }
 
     @Override
     public void mipp$reset() {

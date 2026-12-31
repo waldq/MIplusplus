@@ -5,6 +5,7 @@ import aztech.modern_industrialization.machines.recipe.MachineRecipe;
 
 import dev.waldq.mipp.item.debugjournal.JournalEntry;
 import dev.waldq.mipp.item.debugjournal.MachineState;
+
 import io.netty.buffer.ByteBuf;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -102,27 +103,27 @@ public record MachineRow(
 
     public static final StreamCodec<RegistryFriendlyByteBuf, MachineRow> STREAM_CODEC = new StreamCodec<RegistryFriendlyByteBuf, MachineRow>() {
         @Override
-        public MachineRow decode(RegistryFriendlyByteBuf  buf) {
-            var dimension        = ResourceKey.streamCodec(Registries.DIMENSION).decode(buf);
-            var pos              = ByteBufCodecs.VAR_LONG.decode(buf);
-            var block            = ByteBufCodecs.idMapper(BuiltInRegistries.BLOCK).decode(buf);
-            var tier             = CABLE_TIER_STREAM_CODEC.decode(buf);
-            var isOverdriving    = ByteBufCodecs.BOOL.decode(buf);
-            var hasRecipe        = ByteBufCodecs.BOOL.decode(buf);
+        public MachineRow decode(RegistryFriendlyByteBuf buf) {
+            ResourceKey<Level> dimension = ResourceKey.streamCodec(Registries.DIMENSION).decode(buf);
+            long pos                     = ByteBufCodecs.VAR_LONG.decode(buf);
+            Block block                  = ByteBufCodecs.idMapper(BuiltInRegistries.BLOCK).decode(buf);
+            CableTier tier               = CABLE_TIER_STREAM_CODEC.decode(buf);
+            boolean isOverdriving        = ByteBufCodecs.BOOL.decode(buf);
+            boolean hasRecipe            = ByteBufCodecs.BOOL.decode(buf);
             RecipeHolder<MachineRecipe> machineRecipe;
             if (hasRecipe) {
-                var recipe = RecipeHolder.STREAM_CODEC.decode(buf);
-                machineRecipe = recipe.value() instanceof MachineRecipe r
-                        ? new RecipeHolder<MachineRecipe>(recipe.id(), r) : null;
+                RecipeHolder<?> holder = RecipeHolder.STREAM_CODEC.decode(buf);
+                machineRecipe = holder.value() instanceof MachineRecipe r
+                        ? new RecipeHolder<MachineRecipe>(holder.id(), r) : null;
             } else {
                 machineRecipe = null;
             }
-            var upgrade          = ByteBufCodecs.idMapper(BuiltInRegistries.ITEM).decode(buf);
-            var upgradeCount     = ByteBufCodecs.VAR_INT.decode(buf);
-            var state            = ByteBufCodecs.BYTE.decode(buf);
-            var history          = ByteBufCodecs.BYTE_ARRAY.decode(buf);
-            var mainHistoryState = ByteBufCodecs.BYTE.decode(buf);
-            var workTicks        = SHORT_ARRAY_STREAM_CODEC.decode(buf);
+            Item upgrade          = ByteBufCodecs.idMapper(BuiltInRegistries.ITEM).decode(buf);
+            int upgradeCount      = ByteBufCodecs.VAR_INT.decode(buf);
+            byte state            = ByteBufCodecs.BYTE.decode(buf);
+            byte[] history        = ByteBufCodecs.BYTE_ARRAY.decode(buf);
+            byte mainHistoryState = ByteBufCodecs.BYTE.decode(buf);
+            short[] workTicks     = SHORT_ARRAY_STREAM_CODEC.decode(buf);
 
             return new MachineRow(
                     dimension,

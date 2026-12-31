@@ -24,9 +24,9 @@ public class ClientPipeScan {
 
         List<Label> list = new ArrayList<>(packet.entries().size());
 
-        for (var entry : packet.entries()) {
-            var inserted = entry.inserted();
-            var extracted = entry.extracted();
+        for (PipeScanPacket.PipeScanEntry entry : packet.entries()) {
+            int inserted = entry.inserted();
+            int extracted = entry.extracted();
 
             String line = null;
 
@@ -40,7 +40,7 @@ public class ClientPipeScan {
 
             ThroughputColor color = ThroughputColor.fromValue(extracted, inserted);
 
-            list.add(new Label(entry.pos(), color,  line != null ? Component.literal(line) : Component.literal("")));
+            list.add(new Label(entry.pos(), color, line != null ? Component.literal(line) : Component.literal("")));
         }
         labels = list;
         dimension = dim;

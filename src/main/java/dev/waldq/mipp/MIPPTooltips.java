@@ -6,7 +6,11 @@ import aztech.modern_industrialization.api.energy.EnergyApi;
 
 import dev.technici4n.grandpower.api.ILongEnergyStorage;
 
+import dev.waldq.mipp.blocks.machine.chunkloader.ChunkLoaderBlock;
+import dev.waldq.mipp.util.CableTierUtils;
+
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.BlockItem;
 
 import net.swedz.tesseract.neoforge.tooltip.Parser;
 import net.swedz.tesseract.neoforge.tooltip.TooltipAttachment;
@@ -21,12 +25,9 @@ public final class MIPPTooltips {
 
     public static final Parser<String> KEYBIND_PARSER = (key) ->
     {
-        if(key.equals("alt"))
-        {
+        if (key.equals("alt")) {
             return MIPP.text().binds().keyAlt();
-        }
-        else if(key.equals("mouse_scroll"))
-        {
+        } else if (key.equals("mouse_scroll")) {
             return MIPP.text().binds().keyMouseScroll();
         }
         return Parser.KEYBIND.parse(key);
@@ -46,6 +47,20 @@ public final class MIPPTooltips {
             }
     ).noShiftRequired();
 
+    public static final TooltipAttachment CHUNK_LOADER = TooltipAttachment.multilinesOptional(
+            BlockItem.class,
+            (flags, context, stack, item) -> {
+                if (!(item.getBlock() instanceof ChunkLoaderBlock loader)) return Optional.empty();
+
+                var text = MIPP.text().chunkLoader();
+                int d = loader.getChunkDiameter();
+                return Optional.of(List.of(
+                        text.help1(d, d),
+                        text.help2(CableTierUtils.CableNumbers.get(loader.getCableTier()).cost())
+                ));
+            }
+    );
+
     public static final TooltipAttachment PIPE_NETWORK_ANALYZER = TooltipAttachment.multilines(
             MIPPItems.PIPE_NETWORK_ANALYZER,
             List.of(
@@ -53,16 +68,6 @@ public final class MIPPTooltips {
                     MIPP.text().networkAnalyzer().help2("sneak", "use"),
                     MIPP.text().networkAnalyzer().help3("sneak", "mouse_scroll"),
                     MIPP.text().networkAnalyzer().help4("sneak", "use")
-            )
-    );
-
-    public static final TooltipAttachment ELECTRIC_PROSPECTOR = TooltipAttachment.multilines(
-            MIPPItems.ELECTRIC_PROSPECTOR,
-            List.of(
-                    MIPP.text().prospector().help1("use"),
-                    MIPP.text().prospector().help2("sneak", "use"),
-                    MIPP.text().prospector().help3("use")
-
             )
     );
 

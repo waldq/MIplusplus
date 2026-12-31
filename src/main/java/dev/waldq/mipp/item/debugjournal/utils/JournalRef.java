@@ -26,7 +26,7 @@ public record JournalRef(ResourceKey<Level> dimension, long pos, @Nullable Journ
     }
 
     public static boolean areRefsEmpty(ServerLevel level, Player player, UUID journalUUID, boolean allowAllMine) {
-        var bound = getRefs(level, player, journalUUID, false).isEmpty();
+        boolean bound = getRefs(level, player, journalUUID, false).isEmpty();
         return allowAllMine ? getRefs(level, player, journalUUID, true).isEmpty() && bound : bound;
     }
 
@@ -34,7 +34,7 @@ public record JournalRef(ResourceKey<Level> dimension, long pos, @Nullable Journ
         List<JournalRef> refs = new ArrayList<>();
         List<GlobalPos> dead = new ArrayList<>();
 
-        var data = DebugJournalSavedData.get(level);
+        DebugJournalSavedData data = DebugJournalSavedData.get(level);
 
         if (allMine) {
             GlobalJournal.JOURNAL.forEach((dim, byPos) -> {
@@ -49,9 +49,9 @@ public record JournalRef(ResourceKey<Level> dimension, long pos, @Nullable Journ
                 });
             });
         } else {
-            var bindings = data.getMachines(journalUUID);
+            List<GlobalPos> bindings = data.getMachines(journalUUID);
 
-            for (var pos : bindings) {
+            for (GlobalPos pos : bindings) {
                 var machines = GlobalJournal.JOURNAL.get(pos.dimension());
                 JournalEntry entry = null;
                 if (machines != null) {
@@ -67,7 +67,7 @@ public record JournalRef(ResourceKey<Level> dimension, long pos, @Nullable Journ
                     continue;
                 }
 
-                var dimLevel = level.getServer().getLevel(pos.dimension());
+                ServerLevel dimLevel = level.getServer().getLevel(pos.dimension());
                 if (dimLevel == null || !dimLevel.isLoaded(pos.pos())) {
                     refs.add(new JournalRef(pos.dimension(), pos.pos().asLong(), entry));
                     continue;
@@ -79,7 +79,7 @@ public record JournalRef(ResourceKey<Level> dimension, long pos, @Nullable Journ
                 dead.add(pos);
             }
         }
-        for (var pos : dead) {
+        for (GlobalPos pos : dead) {
             data.unbind(journalUUID, pos);
         }
         return refs;

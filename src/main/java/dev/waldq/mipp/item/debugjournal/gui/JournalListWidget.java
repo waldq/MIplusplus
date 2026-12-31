@@ -155,7 +155,7 @@ public final class JournalListWidget extends ParentWidget<JournalListWidget> {
     }
 
     public void closeExpandedRows() {
-        for (var row : list.getTypeChildren()) {
+        for (MachineRowWidget row : list.getTypeChildren()) {
             row.closeExpanded();
         }
     }

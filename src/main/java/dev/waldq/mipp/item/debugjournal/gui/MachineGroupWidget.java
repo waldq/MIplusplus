@@ -14,10 +14,9 @@ import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.client.ClientMachineOverlays;
 import dev.waldq.mipp.item.debugjournal.utils.MachineRow;
 import dev.waldq.mipp.item.debugjournal.utils.session.GroupMode;
-
 import dev.waldq.mipp.item.gui.widgets.ClearableParentWidget;
+
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -76,11 +75,8 @@ public class MachineGroupWidget extends ParentWidget<MachineGroupWidget> impleme
                         .child(Flow.row()
                                 .child(header)
                                 .child(
-                                        Text.dynamic(() -> MIPP.text().journal().machinesAmount(
-                                                Component.literal(
-                                                        String.valueOf(indicesSupplier.get().size())
-                                                )
-                                        )).asWidget()
+                                        Text.dynamic(() -> MIPP.text().journal().machinesAmount(indicesSupplier.get().size()))
+                                                .asWidget()
                                 )
                         )
                         .onMousePressed((ctx, btn) -> {
@@ -89,7 +85,7 @@ public class MachineGroupWidget extends ParentWidget<MachineGroupWidget> impleme
                                 clearableList.child(list.widthRel(0.99f).right(0));
                                 clearableList.coverChildrenHeight();
                             } else {
-                            closeExpandedRows();
+                                closeExpandedRows();
                                 clearableList.clear();
                                 clearableList.coverChildrenHeight(-1).height(0);
                                 list = null;

@@ -53,7 +53,7 @@ public final class JournalSession {
 
     public List<MachineRow> getRows() {
         if (!(player instanceof ServerPlayer serverPlayer)) return List.of();
-        var level = serverPlayer.serverLevel();
+        ServerLevel level = serverPlayer.serverLevel();
 
         if (!paused && (dirty || level.getGameTime() - lastUpdated >= 200)) update(level);
         return refs.stream()

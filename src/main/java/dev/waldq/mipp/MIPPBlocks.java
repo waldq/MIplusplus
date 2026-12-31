@@ -2,9 +2,8 @@ package dev.waldq.mipp;
 
 import aztech.modern_industrialization.util.TagHelper;
 
-
 import com.google.common.collect.Sets;
-import dev.waldq.mipp.blocks.samples.SampleBlock;
+
 import dev.waldq.mipp.util.ColorUtils;
 
 import net.minecraft.core.registries.Registries;
@@ -33,9 +32,9 @@ import java.util.stream.Collectors;
 
 public final class MIPPBlocks {
     public static final class Registry {
-        public static final  DeferredRegister.Blocks              BLOCKS         = DeferredRegister.createBlocks(MIPP.ID);
-        public static final  DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MIPP.ID);
-        private static final Set<BlockHolder>                     HOLDERS        = Sets.newHashSet();
+        public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MIPP.ID);
+        public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MIPP.ID);
+        private static final Set<BlockHolder> HOLDERS = Sets.newHashSet();
 
         private static void init(IEventBus bus) {
             BLOCKS.register(bus);
@@ -50,12 +49,6 @@ public final class MIPPBlocks {
     public static void init(IEventBus bus) {
         Registry.init(bus);
     }
-
-    public static final BlockHolder<SampleBlock> SAMPLE_BLOCK = create("sample", "Sample", SampleBlock::new)
-            .withProperties(p -> SampleBlock.createProperties())
-            .withLootTable(CommonLootTableBuilders::self)
-            .withModel(CommonModelBuilders::blockstateOnly)
-            .register();
 
     public static final Map<String, BlockHolder<Block>> COLORED_CASINGS = registerCasings("%s_machine_casing", "%s Machine Casing");
 

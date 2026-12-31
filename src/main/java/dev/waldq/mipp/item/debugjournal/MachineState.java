@@ -1,7 +1,9 @@
 package dev.waldq.mipp.item.debugjournal;
 
 import com.mojang.serialization.Codec;
+
 import dev.waldq.mipp.MIPP;
+
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.StringRepresentable;
 
@@ -9,7 +11,7 @@ public enum MachineState implements StringRepresentable {
     TICK_CRAFTING       (0xff1FD056,"tick_crafting",      MIPP.text().journal().state().tickCrafting()    ),
     WORKING             (0xff289930,"working",            MIPP.text().journal().state().working()         ),
     LOW_ENERGY          (0xff9ed85b,"low_energy",         MIPP.text().journal().state().lowEnergy()       ),
-    OVERDRIVING_IDLE    (0xffe67b0f,"overdriving_idle",  MIPP.text().journal().state().overdriveIdle()   ),
+    OVERDRIVING_IDLE    (0xffe67b0f,"overdriving_idle",   MIPP.text().journal().state().overdriveIdle()   ),
     REDSTONE            (0xff870808,"redstone",           MIPP.text().journal().state().redstone()        ),
     MULTIPLE_RECIPES    (0xffaf60c8,"multiple_recipes",   MIPP.text().journal().state().multipleRecipes() ),
     NO_ENERGY           (0xffcc3824,"no_energy",          MIPP.text().journal().state().noEnergy()        ),
@@ -45,12 +47,13 @@ public enum MachineState implements StringRepresentable {
     }
 
     public boolean isWorking() {
-        return this == WORKING || this == LOW_ENERGY || this == TICK_CRAFTING;
+        return this == TICK_CRAFTING || this == WORKING || this == LOW_ENERGY || this == PRODUCING_ENERGY;
     }
 
     public boolean isProblem() {
         return switch (this) {
-            case LOW_ENERGY, OVERDRIVING_IDLE, REDSTONE, MULTIPLE_RECIPES, NO_ENERGY, NO_INPUTS, OUTPUT_FULL, CONDITION, NO_RECIPE -> true;
+            case LOW_ENERGY, OVERDRIVING_IDLE, REDSTONE, MULTIPLE_RECIPES, NO_ENERGY,
+                 NO_INPUTS, OUTPUT_FULL, CONDITION, NO_RECIPE, INVALID_SHAPE, ENERGY_OUTPUT_FULL -> true;
             default -> false;
         };
     }

@@ -4,7 +4,6 @@ import aztech.modern_industrialization.api.energy.CableTier;
 import aztech.modern_industrialization.machines.MachineBlock;
 import aztech.modern_industrialization.machines.MachineBlockEntity;
 
-import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.blocks.machine.component.ChunkLoaderComponent;
 import dev.waldq.mipp.saveddata.ChunkLoaderSavedData;
 import dev.waldq.mipp.util.CableTierUtils;
@@ -46,7 +45,11 @@ public class ChunkLoaderBlock extends MachineBlock {
         return CableTierUtils.CableNumbers.get(cableTier).fullChunkAmount();
     }
 
-    public int getMaxChunksAmount() {
-        return MIPP.config().maxChunksPerPlayer();
+    public int getChunkDiameter() {
+        return 2 * chunkRadius + 1;
+    }
+
+    public CableTier getCableTier() {
+        return cableTier;
     }
 }
