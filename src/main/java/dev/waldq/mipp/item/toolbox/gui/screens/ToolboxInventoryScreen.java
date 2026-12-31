@@ -9,6 +9,8 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 
 public class ToolboxInventoryScreen extends AbstractContainerScreen<ToolboxMenu> {
     private static final ResourceLocation SLOT_ATLAS = MI.id("textures/gui/container/slot_atlas.png");
@@ -44,7 +46,8 @@ public class ToolboxInventoryScreen extends AbstractContainerScreen<ToolboxMenu>
 
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        var toolbox = minecraft.player.getInventory().getItem(menu.toolboxSlotIndex);
+        ItemStack toolbox = minecraft.player.getInventory().getItem(menu.toolboxSlotIndex);
+
         ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.INVENTORY, true, tabLeft, tabTop, toolbox);
         graphics.blit(BACKGROUND, leftPos, topPos + 4,
                 0, 256 - imageHeight + 4, 176, imageHeight - 4);
@@ -52,7 +55,7 @@ public class ToolboxInventoryScreen extends AbstractContainerScreen<ToolboxMenu>
         ToolboxScreenTypes.renderTabs(graphics, ToolboxScreenTypes.INVENTORY, false, tabLeft, tabTop, toolbox);
 
         for (int i = 0; i < 18; i++) {
-            var slot = menu.slots.get(i);
+            Slot slot = menu.slots.get(i);
             graphics.blit(SLOT_ATLAS, leftPos + slot.x - 1, topPos + slot.y - 1,
                     0, 0, 18, 18);
         }

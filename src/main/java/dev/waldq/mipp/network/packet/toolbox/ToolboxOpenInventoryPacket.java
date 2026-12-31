@@ -9,6 +9,8 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 
 import net.swedz.tesseract.neoforge.packet.PacketContext;
 
@@ -18,10 +20,10 @@ public record ToolboxOpenInventoryPacket() implements MIPPCustomPacket {
     @Override
     public void handle(PacketContext context) {
         context.assertServerbound();
-        var player = context.getPlayer();
-        var inv = player.getInventory();
+        Player player = context.getPlayer();
+        Inventory inv = player.getInventory();
         int slot = inv.selected;
-        var toolbox = inv.getItem(slot);
+        ItemStack toolbox = inv.getItem(slot);
 
         if (!(toolbox.getItem() instanceof ToolboxItem)) {
             slot = Inventory.SLOT_OFFHAND;
@@ -29,7 +31,7 @@ public record ToolboxOpenInventoryPacket() implements MIPPCustomPacket {
             if (!(toolbox.getItem() instanceof ToolboxItem)) return;
         }
 
-        final var actualToolbox = toolbox;
+        final ItemStack actualToolbox = toolbox;
         final int actualSlot = slot;
 
         player.openMenu(new SimpleMenuProvider(

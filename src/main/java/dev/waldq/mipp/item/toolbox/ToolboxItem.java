@@ -56,66 +56,66 @@ public class ToolboxItem extends Item implements DynamicDyedItem {
 
     @Override
     public float getDestroySpeed(@NonNull ItemStack stack, @NonNull BlockState state) {
-        var selected = getSelectedStackOrEmpty(stack);
+        ItemStack selected = getSelectedStackOrEmpty(stack);
         return selected.isEmpty() ? super.getDestroySpeed(stack, state) : selected.getDestroySpeed(state);
     }
 
     @Override
     public boolean isCorrectToolForDrops(@NonNull ItemStack stack, @NonNull BlockState state) {
-        var selected = getSelectedStackOrEmpty(stack);
+        ItemStack selected = getSelectedStackOrEmpty(stack);
         return selected.isEmpty() ? super.isCorrectToolForDrops(stack, state) : selected.isCorrectToolForDrops(state);
     }
 
     @Override
     public int getEnchantmentLevel(@NonNull ItemStack stack, @NonNull Holder<Enchantment> enchantment) {
-        var selected = getSelectedStackOrEmpty(stack);
+        ItemStack selected = getSelectedStackOrEmpty(stack);
         return selected.isEmpty() ? super.getEnchantmentLevel(stack, enchantment) : selected.getEnchantmentLevel(enchantment);
     }
 
     @Override
     @NonNull
     public ItemEnchantments getAllEnchantments(@NonNull ItemStack stack, HolderLookup.@NonNull RegistryLookup<Enchantment> lookup) {
-        var selected = getSelectedStackOrEmpty(stack);
+        ItemStack selected = getSelectedStackOrEmpty(stack);
         return selected.isEmpty() ? super.getAllEnchantments(stack, lookup) : selected.getAllEnchantments(lookup);
     }
 
     @Override
     public boolean canDisableShield(@NonNull ItemStack stack, @NonNull ItemStack shield, @NonNull LivingEntity entity, @NonNull LivingEntity attacker) {
-        var selected = getSelectedStackOrEmpty(stack);
+        ItemStack selected = getSelectedStackOrEmpty(stack);
         return selected.isEmpty() ? super.canDisableShield(stack, shield, entity, attacker) : selected.canDisableShield(shield, entity, attacker);
     }
 
     @Override
     public boolean canPerformAction(@NonNull ItemStack stack, @NonNull ItemAbility action) {
-        var selected = getSelectedStackOrEmpty(stack);
+        ItemStack selected = getSelectedStackOrEmpty(stack);
         return selected.isEmpty() ? super.canPerformAction(stack, action) : selected.canPerformAction(action);
     }
 
     @Override
     public int getBarColor(@NonNull ItemStack stack) {
-        var selected = getSelectedStackOrEmpty(stack);
+        ItemStack selected = getSelectedStackOrEmpty(stack);
         return selected.isEmpty() ? super.getBarColor(stack) : selected.getBarColor();
     }
 
     @Override
     public int getBarWidth(@NonNull ItemStack stack) {
-        var selected = getSelectedStackOrEmpty(stack);
+        ItemStack selected = getSelectedStackOrEmpty(stack);
         return selected.isEmpty() ? super.getBarWidth(stack) : selected.getBarWidth();
     }
 
     @Override
     public boolean isBarVisible(@NonNull ItemStack stack) {
-        var selected = getSelectedStackOrEmpty(stack);
+        ItemStack selected = getSelectedStackOrEmpty(stack);
         return !selected.isEmpty() && selected.isBarVisible();
     }
 
     @Override
     public boolean hurtEnemy(@NonNull ItemStack stack, @NonNull LivingEntity target, @NonNull LivingEntity attacker) {
-        var tool = getSelectedStackOrEmpty(stack);
+        ItemStack tool = getSelectedStackOrEmpty(stack);
         if (tool.isEmpty()) return super.hurtEnemy(stack, target, attacker);
 
         int slot = getSelectedIndexOrSelf(stack);
-        var before = tool.copy();
+        ItemStack before = tool.copy();
         boolean result = tool.getItem().hurtEnemy(tool, target, attacker);
         saveChanged(stack, slot, before, tool, attacker);
         return result;
@@ -123,13 +123,13 @@ public class ToolboxItem extends Item implements DynamicDyedItem {
 
     @Override
     public void postHurtEnemy(@NonNull ItemStack stack, @NonNull LivingEntity target, @NonNull LivingEntity attacker) {
-        var tool = getSelectedStackOrEmpty(stack);
+        ItemStack tool = getSelectedStackOrEmpty(stack);
         if (tool.isEmpty()) {
             super.postHurtEnemy(stack, target, attacker);
             return;
         }
         int slot = getSelectedIndexOrSelf(stack);
-        var before = tool.copy();
+        ItemStack before = tool.copy();
         tool.getItem().postHurtEnemy(tool, target, attacker);
         saveChanged(stack, slot, before, tool, attacker);
     }
@@ -137,12 +137,12 @@ public class ToolboxItem extends Item implements DynamicDyedItem {
     @Override
     @NonNull
     public InteractionResult interactLivingEntity(@NonNull ItemStack stack, @NonNull Player player, @NonNull LivingEntity target, @NonNull InteractionHand hand) {
-        var tool = getSelectedStackOrEmpty(stack);
+        ItemStack tool = getSelectedStackOrEmpty(stack);
         if (tool.isEmpty()) return super.interactLivingEntity(stack, player, target, hand);
 
         int slot = getSelectedIndexOrSelf(stack);
-        var before = tool.copy();
-        var result = tool.interactLivingEntity(player, target, hand);
+        ItemStack before = tool.copy();
+        InteractionResult result = tool.interactLivingEntity(player, target, hand);
         saveChanged(stack, slot, before, tool, player);
         return result;
     }
@@ -151,7 +151,7 @@ public class ToolboxItem extends Item implements DynamicDyedItem {
     public void inventoryTick(@NonNull ItemStack stack, @NonNull Level level, @NonNull Entity entity, int slot, boolean held) {
         if (level.isClientSide()) return;
 
-        var contents = stack.get(DataComponents.CONTAINER);
+        ItemContainerContents contents = stack.get(DataComponents.CONTAINER);
         if (contents == null) return;
 
         List<ItemStack> items = null;
@@ -160,11 +160,11 @@ public class ToolboxItem extends Item implements DynamicDyedItem {
         int limit = Math.min(contents.getSlots(), ToolboxUtils.TOTAL_SLOTS);
 
         for (int i = 0; i < limit; i++) {
-            var tool = contents.getStackInSlot(i);
+            ItemStack tool = contents.getStackInSlot(i);
             if (tool.isEmpty() || !tool.is(MIPPTags.Items.TOOLBOX_TICKING) || tool.getItem() instanceof ToolboxItem)
                 continue;
 
-            var before = tool.copy();
+            ItemStack before = tool.copy();
             tool.inventoryTick(level, entity, slot, held && i == index);
             if (!ItemStack.matches(before, tool)) {
                 if (items == null) items = contents.stream().collect(Collectors.toCollection(ArrayList::new));
@@ -187,10 +187,10 @@ public class ToolboxItem extends Item implements DynamicDyedItem {
     @Override
     @NonNull
     public ItemAttributeModifiers getDefaultAttributeModifiers(@NonNull ItemStack stack) {
-        var selected = getSelectedStackOrEmpty(stack);
+        ItemStack selected = getSelectedStackOrEmpty(stack);
         if (selected.isEmpty()) return super.getDefaultAttributeModifiers(stack);
 
-        var modifiers = selected.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+        ItemAttributeModifiers modifiers = selected.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
         return modifiers.modifiers().isEmpty() ? selected.getItem().getDefaultAttributeModifiers(selected) : modifiers;
     }
 
@@ -208,8 +208,8 @@ public class ToolboxItem extends Item implements DynamicDyedItem {
 
         if (getSelectedIndexOrSelf(oldStack) != getSelectedIndexOrSelf(newStack)) return true;
 
-        var oldSelected = getSelectedStackOrEmpty(oldStack);
-        var newSelected = getSelectedStackOrEmpty(newStack);
+        ItemStack oldSelected = getSelectedStackOrEmpty(oldStack);
+        ItemStack newSelected = getSelectedStackOrEmpty(newStack);
         if (oldSelected.isEmpty() || newSelected.isEmpty()) return oldSelected.isEmpty() != newSelected.isEmpty();
 
         return oldSelected.shouldCauseBlockBreakReset(newSelected);
@@ -232,7 +232,7 @@ public class ToolboxItem extends Item implements DynamicDyedItem {
 
     @Override
     public void appendHoverText(@NonNull ItemStack stack, @NonNull TooltipContext context, @NonNull List<Component> tooltip, @NonNull TooltipFlag flag) {
-        var selected = getSelectedStackOrEmpty(stack);
+        ItemStack selected = getSelectedStackOrEmpty(stack);
         if (!selected.isEmpty()) {
             tooltip.add(MIPP.text().toolbox().selected(selected));
         }

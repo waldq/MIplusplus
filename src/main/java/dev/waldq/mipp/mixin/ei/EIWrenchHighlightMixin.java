@@ -34,7 +34,7 @@ public abstract class EIWrenchHighlightMixin {
     )
     private static ItemStack mipp$getHeldWrench(ItemStack stack) {
         if (!(stack.getItem() instanceof ToolboxItem)) return stack;
-        var selected = ToolboxUtils.getSelectedStackOrEmpty(stack);
+        ItemStack selected = ToolboxUtils.getSelectedStackOrEmpty(stack);
         return selected.is(MITags.WRENCHES) ? selected : stack;
     }
 }

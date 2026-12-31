@@ -13,6 +13,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 import net.swedz.tesseract.neoforge.compat.mi.helper.ChargeInventoryHelper;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
 
@@ -40,7 +41,7 @@ public final class ToolboxEnergyStorage implements ILongEnergyStorage {
 
     @Override
     public long receive(long maxReceive, boolean simulate) {
-        var stacks = toolbox.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).stream().toList();
+        List<ItemStack> stacks = toolbox.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).stream().toList();
         long received = ChargeInventoryHelper.charge(stacks, maxReceive, simulate);
 
         if (!simulate && received > 0) {

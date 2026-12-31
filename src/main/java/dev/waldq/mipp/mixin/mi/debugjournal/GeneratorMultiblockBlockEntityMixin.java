@@ -108,7 +108,7 @@ public abstract class GeneratorMultiblockBlockEntityMixin {
         int sizeBefore = list.size();
         original.call(instance, list);
         if (list.size() <= sizeBefore || !(instance instanceof CableTierHolder hatch)) return;
-        var tier = hatch.getCableTier();
+        CableTier tier = hatch.getCableTier();
         if (mipp$cableTier == null || mipp$cableTier.compareTo(tier) < 0) {
             mipp$cableTier = tier;
         }
@@ -126,8 +126,8 @@ public abstract class GeneratorMultiblockBlockEntityMixin {
         if (!(level instanceof ServerLevel serverLevel)) return;
 
         var pos = machine.getBlockPos();
-        var longpos = pos.asLong();
-        var currentTick = serverLevel.getGameTime();
+        long longpos = pos.asLong();
+        long currentTick = serverLevel.getGameTime();
 
         JournalEntry entry = mipp$entry;
         if (entry == null || !entry.isValid) {

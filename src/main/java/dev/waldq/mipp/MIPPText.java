@@ -53,7 +53,7 @@ public interface MIPPText {
 
     interface ProcessConditions {
         @LangKey(text = "Generates %s")
-        MutableComponent energyGenerationTooltip(@WithStyle("highlighted") Component energy);
+        MutableComponent energyGenerationTooltip(@Parsed("eu") @WithStyle("highlighted") long energy);
     }
 
     interface ChunkLoader {
@@ -165,7 +165,7 @@ public interface MIPPText {
 
         @WithStyle("red")
         @LangKey(text = "Not enough energy. Requires %s to show data.")
-        MutableComponent energyNotice(Component energy);
+        MutableComponent energyNotice(@Parsed("eu") long energy);
 
         @WithStyle("red")
         @LangKey(text = "No machines to display.")

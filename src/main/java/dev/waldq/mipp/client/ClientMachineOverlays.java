@@ -42,14 +42,14 @@ public class ClientMachineOverlays {
             dimension = row.dimension();
         }
         Set<Overlay> o = new HashSet<>(overlays);
-        var overlay = new Overlay(BlockPos.of(row.pos()), MachineState.values[row.state()]);
+        Overlay overlay = new Overlay(BlockPos.of(row.pos()), MachineState.values[row.state()]);
 
         if (o.contains(overlay)) {
-            var res = o.remove(overlay);
+            boolean res = o.remove(overlay);
             overlays = o;
             return res;
         }
-        var res = o.add(overlay);
+        boolean res = o.add(overlay);
         overlays = o;
         return res;
     }
@@ -59,7 +59,7 @@ public class ClientMachineOverlays {
         if (level == null) return false;
 
         var dim = level.dimension();
-        var currentOverlays = rows.stream()
+        List<Overlay> currentOverlays = rows.stream()
                 .filter(row -> row.dimension().equals(dim))
                 .map(row ->
                         new Overlay(

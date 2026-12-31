@@ -157,8 +157,8 @@ public abstract class CrafterComponentMixin {
         if (level == null) return original;
 
         var pos = mipp$machine.getBlockPos();
-        var longpos = pos.asLong();
-        var currentTick = level.getGameTime();
+        long longpos = pos.asLong();
+        long currentTick = level.getGameTime();
 
         JournalEntry entry = mipp$entry;
         if (entry == null || !entry.isValid) {

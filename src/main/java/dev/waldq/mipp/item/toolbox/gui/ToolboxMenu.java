@@ -61,10 +61,10 @@ public class ToolboxMenu extends PlayerInventoryContainerMenu {
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
-        var slot = this.slots.get(index);
+        Slot slot = this.slots.get(index);
         if (slot.hasItem() && slot.mayPickup(player)) {
-            var before = slot.getItem().copy();
-            var rest = before.copy();
+            ItemStack before = slot.getItem().copy();
+            ItemStack rest = before.copy();
 
             boolean fromToolbox = index < ToolboxUtils.TOTAL_SLOTS;
             int start = fromToolbox ? ToolboxUtils.TOTAL_SLOTS : 0;
@@ -81,7 +81,7 @@ public class ToolboxMenu extends PlayerInventoryContainerMenu {
     @Override
     public boolean stillValid(Player player) {
         if (player.level().isClientSide()) return true;
-        var current = player.getInventory().getItem(toolboxSlotIndex);
+        ItemStack current = player.getInventory().getItem(toolboxSlotIndex);
         return !current.isEmpty() && current == toolbox;
     }
 }

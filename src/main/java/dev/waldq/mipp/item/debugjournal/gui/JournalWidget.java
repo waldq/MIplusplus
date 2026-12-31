@@ -65,7 +65,7 @@ public class JournalWidget extends ParentWidget<JournalWidget> implements Intera
             renderedGroupMode = newGroupMode;
 
             if (renderedGroupMode == GroupMode.NONE) {
-                var list = new JournalListWidget(
+                JournalListWidget list = new JournalListWidget(
                         this::changeExpanded,
                         rowHandler,
                         () -> ungroupedIndices,
@@ -93,7 +93,7 @@ public class JournalWidget extends ParentWidget<JournalWidget> implements Intera
         List<Object> nextKeys = new ArrayList<>(rows.size());
         boolean changed = rows.size() != lastGroupKeys.size();
         for (int i = 0; i < rows.size(); i++) {
-            var key = renderedGroupMode.function.apply(rows.get(i));
+            Object key = renderedGroupMode.function.apply(rows.get(i));
             nextKeys.add(key);
 
             if (!changed && !Objects.equals(lastGroupKeys.get(i), key)) {
@@ -112,7 +112,7 @@ public class JournalWidget extends ParentWidget<JournalWidget> implements Intera
             var entry = iterator.next();
 
             if (!nextIndices.containsKey(entry.getKey())) {
-                var w = entry.getValue().widget;
+                MachineGroupWidget w = entry.getValue().widget;
                 w.closeExpandedRows();
                 groupedList.remove(w);
                 iterator.remove();
@@ -121,8 +121,8 @@ public class JournalWidget extends ParentWidget<JournalWidget> implements Intera
 
         List<MachineGroupWidget> orderedGroups = new ArrayList<>(nextIndices.size());
         for (var entry : nextIndices.entrySet()) {
-            var key = entry.getKey();
-            var indices = entry.getValue();
+            Object key = entry.getKey();
+            List<Integer> indices = entry.getValue();
 
             Group group = groups.get(key);
 

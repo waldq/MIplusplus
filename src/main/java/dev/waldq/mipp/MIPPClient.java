@@ -50,7 +50,7 @@ public final class MIPPClient {
         MIPPKeybinds.init(bus);
 
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> {
-            for (var bind : MIPPKeybinds.Registry.getMappings()) {
+            for (MIPPKeybinds.Keybind bind : MIPPKeybinds.Registry.getMappings()) {
                 while (bind.holder().get().consumeClick()) {
                     bind.action().run();
                 }
@@ -66,7 +66,7 @@ public final class MIPPClient {
                 if (mc.screen != null) return;
                 if (!PipeNetworkAnalyzerItem.isHolding(player)) return;
 
-                var delta = event.getScrollDeltaY();
+                double delta = event.getScrollDeltaY();
                 if (delta == 0) return;
 
                 double newDist = PipeNetworkAnalyzerItem.adjustDistance(Math.signum(delta));
@@ -140,7 +140,7 @@ public final class MIPPClient {
         var hit = mc.hitResult;
         if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) return;
 
-        var selected = ToolboxUtils.getPrioritySlotOrSelf(stack, player.level(), blockHit);
+        int selected = ToolboxUtils.getPrioritySlotOrSelf(stack, player.level(), blockHit);
         new ToolboxSelectPacket(selected).sendToServer();
     }
 

@@ -1,5 +1,6 @@
 package dev.waldq.mipp.item.debugjournal.gui.row.expanded;
 
+import aztech.modern_industrialization.compat.rei.machines.MachineCategoryParams;
 import aztech.modern_industrialization.compat.rei.machines.ReiMachineRecipes;
 import aztech.modern_industrialization.machines.recipe.MachineRecipe;
 
@@ -29,12 +30,12 @@ public class ExpandedInfoWidget extends Flow {
 
         var exp = MIPP.text().journal().expanded();
 
-        var left = Flow.col()
+        Flow left = Flow.col()
                 .width(180)
                 .coverChildrenHeight()
                 .crossAxisAlignment(Alignment.CrossAxis.START)
                 .childPadding(2);
-        var right = Flow.col()
+        Flow right = Flow.col()
                 .expanded()
                 .coverChildrenHeight()
                 .crossAxisAlignment(Alignment.CrossAxis.START)
@@ -85,8 +86,8 @@ public class ExpandedInfoWidget extends Flow {
     }
 
     private static void addRecipe(Consumer<MachineRecipeWidget> consumer, RecipeHolder<MachineRecipe> holder) {
-        var recipe = holder.value();
-        for (var params : ReiMachineRecipes.categories.values()) {
+        MachineRecipe recipe = holder.value();
+        for (MachineCategoryParams params : ReiMachineRecipes.categories.values()) {
             if (params.recipeType == recipe.getType() && params.recipePredicate.test(recipe)) {
                 consumer.accept(new MachineRecipeWidget(holder, params, params.calculateDimensions()));
                 break;

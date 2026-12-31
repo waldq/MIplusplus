@@ -72,7 +72,7 @@ public final class MIPPCommands {
         int combined = 0;
         source.sendSuccess(() -> MIPP.text().chunkLoader().found(), false);
         for (GameProfile profile : players) {
-            var playerLoaders = ChunkLoaderSavedData.get(source.getLevel()).getLoadersByPlayer(profile.getId());
+            List<ChunkLoaderSavedData.LoaderInfo> playerLoaders = ChunkLoaderSavedData.get(source.getLevel()).getLoadersByPlayer(profile.getId());
             combined += playerLoaders.size();
             showLoaderStats(source, playerLoaders, profile.getName());
         }
@@ -86,7 +86,7 @@ public final class MIPPCommands {
         }
         source.sendSuccess(() -> MIPP.text().chunkLoader().line(nickname), false);
 
-        for (var info : loaders) {
+        for (ChunkLoaderSavedData.LoaderInfo info : loaders) {
             source.sendSuccess(() -> MIPP.text().chunkLoader().info(
                     info.pos().dimension(),
                     wrap(info.pos().dimension().location().toString(), info.pos().pos()),

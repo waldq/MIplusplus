@@ -82,8 +82,7 @@ public class DebugJournalItem extends ElectricItem implements IUIHolder<PlayerIn
 
         if (!player.isCreative() && getStoredEnergy(stack) < cost) {
             if (!level.isClientSide()) {
-                var amount = TextHelper.getAmount(cost);
-                player.displayClientMessage(MIPP.text().journal().energyNotice(MIText.Eu.text(amount.digit(), amount.unit())), true);
+                player.displayClientMessage(MIPP.text().journal().energyNotice(cost), true);
             }
             return InteractionResultHolder.fail(stack);
         }
@@ -91,9 +90,9 @@ public class DebugJournalItem extends ElectricItem implements IUIHolder<PlayerIn
             return InteractionResultHolder.consume(stack);
         }
 
-        var journalUUID = getItemStackUUID(stack);
+        UUID journalUUID = getItemStackUUID(stack);
 
-        var noRefs = JournalRef.areRefsEmpty(serverLevel, player, journalUUID, allowAllMine);
+        boolean noRefs = JournalRef.areRefsEmpty(serverLevel, player, journalUUID, allowAllMine);
         if (noRefs) {
             player.displayClientMessage(MIPP.text().journal().noMachines(), true);
             return InteractionResultHolder.pass(stack);
@@ -118,8 +117,8 @@ public class DebugJournalItem extends ElectricItem implements IUIHolder<PlayerIn
         if (be instanceof MachineBlockEntity) {
             if (player.isShiftKeyDown()) {
                 if (level instanceof ServerLevel serverLevel) {
-                    var data = DebugJournalSavedData.get(serverLevel);
-                    var journalUUID = getItemStackUUID(stack);
+                    DebugJournalSavedData data = DebugJournalSavedData.get(serverLevel);
+                    UUID journalUUID = getItemStackUUID(stack);
                     var result = data.bindOrUnbind(
                             journalUUID,
                             new GlobalPos(serverLevel.dimension(), pos),
@@ -158,8 +157,8 @@ public class DebugJournalItem extends ElectricItem implements IUIHolder<PlayerIn
     @Override
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         if (!slotChanged && oldStack.is(newStack.getItem())) {
-            var oldCopy = oldStack.copy();
-            var newCopy = newStack.copy();
+            ItemStack oldCopy = oldStack.copy();
+            ItemStack newCopy = newStack.copy();
 
             oldCopy.remove(MIPPComponents.JOURNAL_PREFERENCES.get());
             newCopy.remove(MIPPComponents.JOURNAL_PREFERENCES.get());
@@ -330,7 +329,7 @@ public class DebugJournalItem extends ElectricItem implements IUIHolder<PlayerIn
                     .build();
             if (syncManager.isClient()) {
                 rowValue.changeListener(() -> {
-                    var newRow = rowValue.getValue();
+                    MachineRow newRow = rowValue.getValue();
                     if (newRow.state() == MachineState.NO_DATA.byteOrdinal()) {
                         expanded.clear();
                         expandedRow.row = null;
@@ -351,7 +350,7 @@ public class DebugJournalItem extends ElectricItem implements IUIHolder<PlayerIn
             };
 
             var name = Text.dynamic(() -> {
-                var row = rowValue.getValue();
+                MachineRow row = rowValue.getValue();
                 return row.state() == MachineState.NO_DATA.byteOrdinal()
                         ? MachineState.NO_DATA.text()
                         : row.machine().getName();
@@ -362,7 +361,7 @@ public class DebugJournalItem extends ElectricItem implements IUIHolder<PlayerIn
             };
 
             var state = Text.dynamic(() -> {
-                var row = rowValue.getValue();
+                MachineRow row = rowValue.getValue();
                 return row.state() == MachineState.NO_DATA.ordinal()
                         ? Component.empty()
                         : MachineState.values[row.state()].text();

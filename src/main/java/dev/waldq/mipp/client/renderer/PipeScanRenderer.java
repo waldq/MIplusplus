@@ -19,7 +19,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
 
 import net.neoforged.api.distmarker.Dist;
@@ -71,7 +74,7 @@ public final class PipeScanRenderer {
 
         double maxDistSq = distance * distance;
         List<Visible> result = new ArrayList<>();
-        for (var label : labels) {
+        for (ClientPipeScan.Label label : labels) {
             double dx = label.pos().getX() + 0.5 - camPos.x;
             double dy = label.pos().getY() + 0.5 - camPos.y;
             double dz = label.pos().getZ() + 0.5 - camPos.z;
@@ -115,7 +118,7 @@ public final class PipeScanRenderer {
         matrices.mulPose(event.getModelViewMatrix());
 
         for (Visible v : visible) {
-            var pos = v.label().pos();
+            BlockPos pos = v.label().pos();
             ThroughputColor color = v.label().color();
 
             matrices.pushPose();
@@ -126,7 +129,7 @@ public final class PipeScanRenderer {
             matrices.translate(0.002, 0.002, 0.002);
             matrices.scale(0.996f, 0.996f, 0.996f);
 
-            var renderType = MIPPClient.config().pipeNetworkAnalyzer().useFullBlockOverlay() ? CubeOverlayRenderHelper.CUBE_OVERLAY : CubeOverlayRenderHelper.CUBE_OUTLINE;
+            RenderType renderType = MIPPClient.config().pipeNetworkAnalyzer().useFullBlockOverlay() ? CubeOverlayRenderHelper.CUBE_OVERLAY : CubeOverlayRenderHelper.CUBE_OUTLINE;
 
             CubeOverlayRenderHelper.render(matrices, IMMEDIATE, renderType, color.rf(), color.gf(), color.bf(), color.af(), OverlayTexture.NO_OVERLAY);
 
@@ -150,8 +153,8 @@ public final class PipeScanRenderer {
         ps.mulPose(event.getModelViewMatrix());
 
         for (Visible v : visible) {
-            var pos = v.label().pos();
-            var line = v.label().line();
+            BlockPos pos = v.label().pos();
+            Component line = v.label().line();
             int color = 0xFFFFFFFF;
 
             ps.pushPose();

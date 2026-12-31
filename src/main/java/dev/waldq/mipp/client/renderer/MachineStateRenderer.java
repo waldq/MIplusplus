@@ -19,7 +19,9 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
 
 import net.neoforged.api.distmarker.Dist;
@@ -59,7 +61,7 @@ public class MachineStateRenderer {
     }
 
     private static List<Visible> collect(Vec3 camPos) {
-        var overlays = ClientMachineOverlays.overlays;
+        Set<ClientMachineOverlays.Overlay> overlays = ClientMachineOverlays.overlays;
         double distance = 500;
         int maxOverlays = 200; //TODO
 
@@ -70,7 +72,7 @@ public class MachineStateRenderer {
 
         double maxDistSq = distance * distance;
         List<Visible> result = new ArrayList<>();
-        for (var overlay : overlays) {
+        for (ClientMachineOverlays.Overlay overlay : overlays) {
             double dx = overlay.pos.getX() + 0.5 - camPos.x;
             double dy = overlay.pos.getY() + 0.5 - camPos.y;
             double dz = overlay.pos.getZ() + 0.5 - camPos.z;
@@ -111,10 +113,10 @@ public class MachineStateRenderer {
         PoseStack matrices = event.getPoseStack();
         matrices.pushPose();
         matrices.mulPose(event.getModelViewMatrix());
-        var renderType = MIPPClient.config().debugJournal().useFullBlockOverlay() ? CubeOverlayRenderHelper.CUBE_OVERLAY : CubeOverlayRenderHelper.CUBE_OUTLINE;
+        RenderType renderType = MIPPClient.config().debugJournal().useFullBlockOverlay() ? CubeOverlayRenderHelper.CUBE_OVERLAY : CubeOverlayRenderHelper.CUBE_OUTLINE;
 
         for (Visible v : visible) {
-            var pos = v.overlay().pos;
+            BlockPos pos = v.overlay().pos;
             int color = JournalPaletteLoader.getColorFor(v.overlay.state) & 0x80FFFFFF;
             float af = Color.getAlphaF(color);
             float rf = Color.getRedF(color);

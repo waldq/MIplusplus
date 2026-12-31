@@ -63,7 +63,7 @@ public enum GroupMode implements ITextHolder {
                 yield Flow.row().child(Text.comp(Component.literal(String.valueOf(key))).asWidget());
             }
             case STATE -> {
-                var state = (MachineState) key;
+                MachineState state = (MachineState) key;
                 yield Flow.row()
                         .sizeRel(1f)
                         .childPadding(4)
@@ -73,12 +73,12 @@ public enum GroupMode implements ITextHolder {
                         .child(Text.dynamic(state::text).asWidget());
             }
             case BLOCK -> {
-                var block = (Block) key;
+                Block block = (Block) key;
                 yield GuiUtils.namedItemLikeWidget(block, block.getName());
             }
             case CABLETIER -> {
-                var optional = (Optional<?>) key;
-                var tier = (CableTier) optional.orElse(null);
+                Optional<?> optional = (Optional<?>) key;
+                CableTier tier = (CableTier) optional.orElse(null);
                 if (tier != null) {
                     yield GuiUtils.namedItemLikeWidget(CableTierUtils.casingBlock(tier), tier.shortEnglishName());
                 } else {

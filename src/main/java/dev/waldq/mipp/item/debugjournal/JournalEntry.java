@@ -17,7 +17,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.Arrays;
 import java.util.UUID;
 
-public class JournalEntry {
+public final class JournalEntry {
     private static final int BUCKET_LENGTH = 600;
     private static final int HISTORY_LENGTH = MIPP.config().debugJournal().historyLength();
 

@@ -3,6 +3,7 @@ package dev.waldq.mipp.item.toolbox.utils;
 import aztech.modern_industrialization.machines.MachineBlockEntity;
 import aztech.modern_industrialization.pipes.impl.PipeBlock;
 import aztech.modern_industrialization.pipes.impl.PipeBlockEntity;
+import aztech.modern_industrialization.pipes.impl.PipeVoxelShape;
 
 import com.mojang.serialization.Codec;
 
@@ -39,7 +40,7 @@ public enum TargetType {
         var be = level.getBlockEntity(pos);
 
         if (be instanceof PipeBlockEntity) {
-            var pipeHitPart = PipeBlock.getHitPart(level, pos, hitResult);
+            PipeVoxelShape pipeHitPart = PipeBlock.getHitPart(level, pos, hitResult);
             if (pipeHitPart != null) {
                 return pipeHitPart.direction == null ? PIPE_CENTER : PIPE_CONNECTION;
             }

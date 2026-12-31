@@ -12,6 +12,8 @@ import net.neoforged.neoforge.network.IContainerFactory;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.function.Supplier;
+
 public final class MIPPMenuTypes {
     public static final class Registry {
         public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(BuiltInRegistries.MENU, MIPP.ID);
@@ -31,7 +33,7 @@ public final class MIPPMenuTypes {
         return Registry.MENUS.register(name, () -> IMenuTypeExtension.create(factory));
     }
 
-    public static final DeferredHolder<MenuType<?>, MenuType<ToolboxMenu>> TOOLBOX_MENU = register(
+    public static final Supplier<MenuType<ToolboxMenu>> TOOLBOX_MENU = register(
             "toolbox_menu", ToolboxMenu::new
     );
 }

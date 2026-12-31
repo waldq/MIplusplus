@@ -6,6 +6,9 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 
 import dev.waldq.mipp.item.debugjournal.GlobalJournal;
+import dev.waldq.mipp.item.debugjournal.JournalEntry;
+
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -37,14 +40,14 @@ public abstract class MachineBlockMixin {
             long longPos = pos.asLong();
             var map = GlobalJournal.JOURNAL.get(level.dimension());
             if (map != null) {
-                var entry = map.remove(longPos);
+                JournalEntry entry = map.remove(longPos);
                 if (entry != null) entry.isValid = false;
                 if (map.isEmpty()) GlobalJournal.JOURNAL.remove(level.dimension());
             }
 
             var key = new GlobalJournal.GlobalLongChunkPos(
                     level.dimension(), ChunkPos.asLong(pos));
-            var chunk = GlobalJournal.CHUNK_BLOCKS.get(key);
+            LongOpenHashSet chunk = GlobalJournal.CHUNK_BLOCKS.get(key);
             if (chunk != null) {
                 chunk.remove(longPos);
                 if (chunk.isEmpty()) GlobalJournal.CHUNK_BLOCKS.remove(key);

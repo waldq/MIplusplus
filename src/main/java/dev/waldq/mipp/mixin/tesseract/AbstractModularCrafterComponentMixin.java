@@ -155,8 +155,8 @@ public abstract class AbstractModularCrafterComponentMixin {
         if (level == null) return original;
 
         var pos = mipp$machine.getBlockPos();
-        var longpos = pos.asLong();
-        var currentTick = level.getGameTime();
+        long longpos = pos.asLong();
+        long currentTick = level.getGameTime();
         var recipe = (RecipeHolder<MachineRecipe>) activeRecipe;
 
         JournalEntry entry = mipp$entry;

@@ -1,12 +1,11 @@
 package dev.waldq.mipp.blocks.machine.processcondition;
 
-import aztech.modern_industrialization.MIText;
+import aztech.modern_industrialization.api.machine.component.EnergyAccess;
 import aztech.modern_industrialization.api.machine.holder.EnergyComponentHolder;
 import aztech.modern_industrialization.api.machine.holder.EnergyListComponentHolder;
 import aztech.modern_industrialization.machines.recipe.MachineRecipe;
 import aztech.modern_industrialization.machines.recipe.condition.MachineProcessCondition;
 import aztech.modern_industrialization.util.MIExtraCodecs;
-import aztech.modern_industrialization.util.TextHelper;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -48,13 +47,13 @@ public record EnergyGenerationCondition(long amount) implements MachineProcessCo
         long remainingSpace = 0L;
 
         if (blockEntity instanceof EnergyListComponentHolder multiBlock) {
-            for (var component : multiBlock.getEnergyComponents()) {
+            for (EnergyAccess component : multiBlock.getEnergyComponents()) {
                 remainingSpace += component.getCapacity() - component.getEu();
             }
         }
 
         if (blockEntity instanceof EnergyComponentHolder singleBlock) {
-            var component = singleBlock.getEnergyComponent();
+            EnergyAccess component = singleBlock.getEnergyComponent();
             if (component != null) {
                 remainingSpace += component.getCapacity() - component.getEu();
             }
@@ -75,8 +74,7 @@ public record EnergyGenerationCondition(long amount) implements MachineProcessCo
 
     @Override
     public void appendDescription(List<Component> lines) {
-        var energyAmount = TextHelper.getAmount(amount);
-        lines.add(MIPP.text().processConditions().energyGenerationTooltip(MIText.Eu.text(energyAmount.digit(), energyAmount.unit())));
+        lines.add(MIPP.text().processConditions().energyGenerationTooltip(amount));
     }
 
     @Override

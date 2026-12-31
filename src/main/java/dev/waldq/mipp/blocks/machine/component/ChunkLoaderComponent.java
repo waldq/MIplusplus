@@ -35,7 +35,7 @@ public class ChunkLoaderComponent {
         ticketHelper.getBlockTickets().forEach((pos, chunks) -> {
             MIPP.LOGGER.debug("Validating {} ticking chunk tickets for {}", chunks.ticking().size(), pos);
 
-            var key = new GlobalPos(level.dimension(), pos);
+            GlobalPos key = new GlobalPos(level.dimension(), pos);
             if (!loaders.containsKey(key)) {
                 ticketHelper.removeAllTickets(pos);
                 MIPP.LOGGER.debug("Removed ({}) ticking and ({}) non-ticking chunks for block at pos ({}) in dimension ({})",

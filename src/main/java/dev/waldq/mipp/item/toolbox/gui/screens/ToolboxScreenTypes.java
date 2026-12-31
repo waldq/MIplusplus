@@ -32,11 +32,11 @@ enum ToolboxScreenTypes {
     }
 
     public static void renderTabs(GuiGraphics graphics, ToolboxScreenTypes selectedTab, boolean skipSelected, int left, int top, ItemStack stack) {
-        for (var type : VALUES) {
+        for (ToolboxScreenTypes type : VALUES) {
             if (skipSelected == (selectedTab == type)) continue;
             int l = left + type.getTabX();
             int t = top;
-            var resloc = selectedTab == type ? SELECTED_TAB : UNSELECTED_TAB;
+            ResourceLocation resloc = selectedTab == type ? SELECTED_TAB : UNSELECTED_TAB;
 
             graphics.blitSprite(resloc, l, t, 26, 32);
             graphics.pose().pushPose();
@@ -54,7 +54,7 @@ enum ToolboxScreenTypes {
     }
 
     public static void renderTabTooltip(GuiGraphics graphics, double mouseX, double mouseY, int left, int top) {
-        for (var type : VALUES) {
+        for (ToolboxScreenTypes type : VALUES) {
             int x = left + type.getTabX();
             if (mouseX <= x || mouseX > x + 26 || mouseY <= top || mouseY > top + 31) continue;
 
@@ -64,7 +64,7 @@ enum ToolboxScreenTypes {
 
     public static ToolboxScreenTypes getClickedTab(
             double mouseX, double mouseY, int left, int top) {
-        for (var tab : VALUES) {
+        for (ToolboxScreenTypes tab : VALUES) {
             int x = left + tab.getTabX();
             if (mouseX >= x && mouseX < x + 26
                     && mouseY >= top && mouseY < top + 28) {
@@ -77,7 +77,7 @@ enum ToolboxScreenTypes {
     public boolean mouseClicked(double mouseX, double mouseY, int button, int left, int top, ItemStack toolbox) {
         if (button != 0) return false;
 
-        var tab = getClickedTab(mouseX, mouseY, left, top);
+        ToolboxScreenTypes tab = getClickedTab(mouseX, mouseY, left, top);
         if (tab != null) {
             if (tab == this) return true;
             var mc = Minecraft.getInstance();

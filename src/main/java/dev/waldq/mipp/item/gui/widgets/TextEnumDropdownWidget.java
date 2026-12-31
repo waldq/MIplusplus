@@ -1,5 +1,6 @@
 package dev.waldq.mipp.item.gui.widgets;
 
+import brachy.modularui.api.widget.IWidget;
 import brachy.modularui.drawable.GuiTextures;
 import brachy.modularui.widgets.ButtonWidget;
 import brachy.modularui.widgets.menu.DropdownWidget;
@@ -35,9 +36,9 @@ public class TextEnumDropdownWidget<T extends Enum<T> & ITextHolder, W extends T
                 .width(120)
                 .background(GuiTextures.MC_BACKGROUND)
                 .padding(4);
-        var list = menu.getChildren().getFirst();
+        IWidget list = menu.getChildren().getFirst();
 
-        for (var child : list.getChildren()) {
+        for (IWidget child : list.getChildren()) {
             if (child instanceof ButtonWidget<?> button) {
                 button.background(GuiTextures.MC_BUTTON)
                         .hoverBackground(GuiTextures.MC_BUTTON_HOVERED);

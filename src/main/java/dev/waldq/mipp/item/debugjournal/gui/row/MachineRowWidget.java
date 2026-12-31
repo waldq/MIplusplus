@@ -57,7 +57,7 @@ public class MachineRowWidget extends ParentWidget<MachineRowWidget> {
         content.child(rowExpandedWidget);
         onUpdateListener(widget -> {
             if (expandedRow == null) return;
-            var row = rowSupplier.get();
+            MachineRow row = rowSupplier.get();
             if (row == null || !row.partialEquals(expandedRow)) {
                 showExpanded(row);
             }
@@ -140,7 +140,7 @@ public class MachineRowWidget extends ParentWidget<MachineRowWidget> {
 
     private void showExpanded(MachineRow row) {
         rowExpandedWidget.clear();
-        var wasExpanded = expandedRow != null;
+        boolean wasExpanded = expandedRow != null;
         expandedRow = row;
         if (row == null) {
             rowExpandedWidget.coverChildrenHeight(-1).height(0);

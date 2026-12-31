@@ -24,7 +24,7 @@ public class ClientPipeScan {
 
         List<Label> list = new ArrayList<>(packet.entries().size());
 
-        for (var entry : packet.entries()) {
+        for (PipeScanPacket.PipeScanEntry entry : packet.entries()) {
             int inserted = entry.inserted();
             int extracted = entry.extracted();
 

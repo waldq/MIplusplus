@@ -47,11 +47,11 @@ public class ToolboxPriorityScreen extends Screen {
             throw new IllegalStateException("Opened toolbox priority screen without a toolbox");
         var contents = toolbox.get(DataComponents.CONTAINER);
 
-        var pr = toolbox.get(MIPPComponents.TOOLBOX_PRIORITIES);
+        ToolboxPriorities pr = toolbox.get(MIPPComponents.TOOLBOX_PRIORITIES);
         Map<TargetType, List<ResourceLocation>> savedByType =
                 pr == null || pr.priorities() == null ? Map.of() : pr.priorities();
 
-        var entries = contents.stream()
+        List<PriorityEntry> entries = contents.stream()
                 .limit(ToolboxUtils.TOOL_SLOTS)
                 .filter(stack -> !stack.isEmpty())
                 .map(stack -> new PriorityEntry(
@@ -60,9 +60,9 @@ public class ToolboxPriorityScreen extends Screen {
 
         Map<TargetType, List<PriorityEntry>> temp = new HashMap<>();
 
-        for (var type : TargetType.VALUES) {
-            var saved = savedByType.getOrDefault(type, List.of());
-            var row = new ArrayList<>(entries);
+        for (TargetType type : TargetType.VALUES) {
+            List<ResourceLocation> saved = savedByType.getOrDefault(type, List.of());
+            List<PriorityEntry> row = new ArrayList<>(entries);
 
             row.sort(Comparator.comparingInt(entry -> {
                 int position = saved.indexOf(entry.id());
@@ -91,17 +91,17 @@ public class ToolboxPriorityScreen extends Screen {
         graphics.drawString(this.font, this.title, left + 8, top + 6, 0xff404040, false);
 
         for (int i = 0; i < TargetType.VALUES.length; i++) {
-            var slotY = slotY(i);
-            var type = TargetType.VALUES[i];
+            int slotY = slotY(i);
+            TargetType type = TargetType.VALUES[i];
             graphics.drawString(this.font, type.text, left + 8, labelY(i), 0xff404040, false);
 
-            var list = priorities.get(type);
+            List<PriorityEntry> list = priorities.get(type);
             boolean moving = dragging && i == dragRow;
             int to = moving ? getHoveredSlotIndex(mouseX, list.size()) : -1;
             if (moving && to < 0) to = dragFrom;
 
             for (int j = 0; j < ToolboxUtils.TOOL_SLOTS; j++) {
-                var slotX = slotX(j);
+                int slotX = slotX(j);
                 graphics.blit(SLOT_ATLAS, slotX, slotY, 0, 0, 18, 18);
 
                 if (j >= list.size()) continue;
@@ -121,7 +121,7 @@ public class ToolboxPriorityScreen extends Screen {
         }
 
         if (dragRow >= 0 && dragging) {
-            var row = priorities.get(TargetType.VALUES[dragRow]);
+            List<PriorityEntry> row = priorities.get(TargetType.VALUES[dragRow]);
             int slot = getHoveredSlotIndex(mouseX, row.size());
             int y = slotY(dragRow);
 
@@ -153,7 +153,7 @@ public class ToolboxPriorityScreen extends Screen {
         if (button == 0 && mouseX >= slotX(0)) {
             int col = (int) ((mouseX - slotX(0)) / 18);
             for (int i = 0; i < TargetType.VALUES.length; i++) {
-                var row = priorities.get(TargetType.VALUES[i]);
+                List<PriorityEntry> row = priorities.get(TargetType.VALUES[i]);
                 int y = slotY(i);
                 if (mouseY >= y && mouseY < y + 18 && col < row.size()) {
                     dragRow = i;
@@ -189,8 +189,8 @@ public class ToolboxPriorityScreen extends Screen {
             return super.mouseReleased(mouseX, mouseY, button);
         }
 
-        var type = TargetType.VALUES[dragRow];
-        var row = priorities.get(type);
+        TargetType type = TargetType.VALUES[dragRow];
+        List<PriorityEntry> row = priorities.get(type);
         int to = dragging ? getHoveredSlotIndex(mouseX, row.size()) : -1;
         int from = dragFrom;
         dragRow = -1;
@@ -198,7 +198,7 @@ public class ToolboxPriorityScreen extends Screen {
         dragging = false;
 
         if (to >= 0 && to != from) {
-            var entry = row.remove(from);
+            PriorityEntry entry = row.remove(from);
             row.add(to, entry);
             changedRows.add(type);
         }
@@ -209,7 +209,7 @@ public class ToolboxPriorityScreen extends Screen {
     public void removed() {
         if (!changedRows.isEmpty()) {
             var updates = new EnumMap<TargetType, List<ResourceLocation>>(TargetType.class);
-            for (var type : changedRows) {
+            for (TargetType type : changedRows) {
                 updates.put(type, priorities.get(type).stream()
                         .map(PriorityEntry::id)
                         .toList());

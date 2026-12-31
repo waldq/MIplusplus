@@ -90,8 +90,8 @@ public final class MIPPKeybinds {
 
 
     private static Keybind create(String id, String englishName, Function<String, KeyMapping> creator, Runnable action) {
-        var descriptionId = Util.makeDescriptionId("key", MIPP.id(id));
-        var keybind = new Keybind(descriptionId, englishName, Lazy.of(() -> creator.apply(descriptionId)), action);
+        String descriptionId = Util.makeDescriptionId("key", MIPP.id(id));
+        Keybind keybind = new Keybind(descriptionId, englishName, Lazy.of(() -> creator.apply(descriptionId)), action);
         Registry.include(keybind);
         return keybind;
     }
