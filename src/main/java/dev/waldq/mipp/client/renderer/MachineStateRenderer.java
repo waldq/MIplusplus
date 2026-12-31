@@ -117,7 +117,7 @@ public class MachineStateRenderer {
 
         for (Visible v : visible) {
             BlockPos pos = v.overlay().pos;
-            int color = JournalPaletteLoader.getColorFor(v.overlay.state) & 0x80FFFFFF;
+            int color = (JournalPaletteLoader.getColorFor(v.overlay.state) | 0xff000000) & 0x80FFFFFF;
             float af = Color.getAlphaF(color);
             float rf = Color.getRedF(color);
             float gf = Color.getGreenF(color);

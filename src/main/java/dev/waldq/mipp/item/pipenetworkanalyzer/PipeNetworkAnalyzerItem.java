@@ -37,16 +37,6 @@ public class PipeNetworkAnalyzerItem extends Item {
         super(properties.stacksTo(1));
     }
 
-    static boolean isTargetingItemPipe(UseOnContext ctx) {
-        BlockHitResult hitResult = new BlockHitResult(ctx.getClickLocation(), ctx.getClickedFace(), ctx.getClickedPos(), ctx.isInside());
-
-        PipeVoxelShape hitPart = PipeBlock.getHitPart(ctx.getLevel(), ctx.getClickedPos(), hitResult);
-        if (hitPart == null) return false;
-        PipeNetworkType type = hitPart.type;
-        assert type != null;
-        return type.getNodeCtor().get() instanceof ItemNetworkNode;
-    }
-
     public static boolean isHolding(Player p) {
         return p.getMainHandItem().getItem() instanceof PipeNetworkAnalyzerItem
                 || p.getOffhandItem().getItem() instanceof PipeNetworkAnalyzerItem;

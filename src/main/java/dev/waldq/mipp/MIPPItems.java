@@ -87,7 +87,7 @@ public final class MIPPItems {
             )
             .withCapabilities(ToolboxEnergyStorage::create)
             .withModelBuilder(holder -> CommonModelBuilders.generatedOverlayed(
-                    holder, "toolbox/industrialists_toolbox"
+                    holder, "toolbox/engineers_toolbox"
             ))
             .register();
 

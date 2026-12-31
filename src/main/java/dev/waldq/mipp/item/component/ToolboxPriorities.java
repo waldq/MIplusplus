@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import dev.waldq.mipp.item.toolbox.utils.TargetType;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 
 import io.netty.buffer.ByteBuf;
 
@@ -20,7 +21,7 @@ public record ToolboxPriorities(Map<TargetType, List<ResourceLocation>> prioriti
             size -> new EnumMap<>(TargetType.class),
             TargetType.STREAM_CODEC,
             ResourceLocation.STREAM_CODEC
-                    .apply(ByteBufCodecs.list())
+                    .apply(ByteBufCodecs.list(ToolboxUtils.TOOL_SLOTS))
                     .map(List::copyOf, list -> list),
             TargetType.VALUES.length
     );
@@ -28,7 +29,7 @@ public record ToolboxPriorities(Map<TargetType, List<ResourceLocation>> prioriti
     public static final Codec<ToolboxPriorities> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.unboundedMap(
                     TargetType.CODEC,
-                    ResourceLocation.CODEC.listOf()
+                    ResourceLocation.CODEC.sizeLimitedListOf(ToolboxUtils.TOOL_SLOTS)
             ).optionalFieldOf("priorities", Map.of()).forGetter(ToolboxPriorities::priorities)
     ).apply(instance, ToolboxPriorities::new));
 

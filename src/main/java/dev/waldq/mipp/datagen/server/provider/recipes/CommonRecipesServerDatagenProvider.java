@@ -105,7 +105,7 @@ public class CommonRecipesServerDatagenProvider extends RecipesServerDatagenProv
         );
 
         addBasicCraftingRecipes(
-                "tools", "industrialists_toolbox", true,
+                "tools", "engineers_toolbox", true,
                 MIPPItems.TOOLBOX.asItem(), 1,
                 r -> r
                         .define('b', MI.id("iron_bolt"))

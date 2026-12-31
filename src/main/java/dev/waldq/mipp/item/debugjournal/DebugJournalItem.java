@@ -1,9 +1,7 @@
 package dev.waldq.mipp.item.debugjournal;
 
-import aztech.modern_industrialization.MIText;
 import aztech.modern_industrialization.api.energy.CableTier;
 import aztech.modern_industrialization.machines.MachineBlockEntity;
-import aztech.modern_industrialization.util.TextHelper;
 
 import brachy.modularui.api.IUIHolder;
 import brachy.modularui.api.drawable.IDrawable;
@@ -181,7 +179,7 @@ public class DebugJournalItem extends ElectricItem implements IUIHolder<PlayerIn
         var player = data.getPlayer();
         var stack = data.getUsedItemStack();
 
-        var session = new JournalSession(player, stack.get(MIPPComponents.UUID), stack.get(MIPPComponents.JOURNAL_PREFERENCES), true); // TODO
+        var session = new JournalSession(player, stack.get(MIPPComponents.UUID), stack.get(MIPPComponents.JOURNAL_PREFERENCES), allowAllMine);
 
         if (!syncManager.isClient()) {
             syncManager.addCloseListener(p -> {

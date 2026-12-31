@@ -26,7 +26,7 @@ public class ChunkLoaderListener {
         Player player = event.getPlayer();
         if (player == null) return;
 
-        if (event.getUsePhase() == UseItemOnBlockEvent.UsePhase.ITEM_BEFORE_BLOCK
+        if (event.getUsePhase() == UseItemOnBlockEvent.UsePhase.ITEM_AFTER_BLOCK
                 && event.getUseOnContext().getItemInHand().getItem() instanceof BlockItem blockItem
                 && blockItem.getBlock() instanceof ChunkLoaderBlock clb) {
 
@@ -47,8 +47,6 @@ public class ChunkLoaderListener {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     private static void onBlockPlace(BlockEvent.EntityPlaceEvent event) {
-        if (event.getLevel().isClientSide()) return;
-
         if (event.getEntity() instanceof ServerPlayer player
                 && event.getLevel() instanceof ServerLevel level) {
             if (level.getBlockEntity(event.getPos()) instanceof ElectricChunkLoaderBlockEntity be) {
@@ -65,10 +63,8 @@ public class ChunkLoaderListener {
     @SubscribeEvent
     private static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            if (player.level() instanceof ServerLevel level) {
-                ChunkLoaderSavedData data = ChunkLoaderSavedData.get(level);
-                data.syncPlayerChunks(player.getServer(), player.getUUID());
-            }
+            ChunkLoaderSavedData data = ChunkLoaderSavedData.get(player.serverLevel());
+            data.syncPlayerChunks(player.getServer(), player.getUUID());
         }
     }
 
