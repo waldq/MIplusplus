@@ -1,5 +1,6 @@
 package dev.waldq.mipp.item.toolbox.utils;
 
+import dev.waldq.mipp.item.debugjournal.DebugJournalItem;
 import dev.waldq.mipp.item.toolbox.ToolboxItem;
 
 import net.minecraft.core.component.DataComponents;
@@ -27,7 +28,8 @@ public class ToolboxItemHandler extends ComponentItemHandler {
                 || (
                 super.isItemValid(slot, stack)
                         && (slot >= TOOL_SLOTS || stack.getMaxStackSize() == 1)
-                        && !(stack.getItem() instanceof ToolboxItem));
+                        && !(stack.getItem() instanceof ToolboxItem)
+                        && !(stack.getItem() instanceof DebugJournalItem)); // TODO remove when I come up with a better solution or when I move to vanilla screens
     }
 
     @Override

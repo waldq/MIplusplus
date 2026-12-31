@@ -74,7 +74,7 @@ public final class JournalEntry {
 
     public void update(boolean isOverdriving, RecipeHolder<MachineRecipe> recipe, byte state, long currentTick) {
         if (currentTick >= bucketEnd) {
-            var elapsed = (currentTick - bucketEnd) / BUCKET_LENGTH + 1;
+            long elapsed = (currentTick - bucketEnd) / BUCKET_LENGTH + 1;
             closeBucket();
             int toFill = (int) Math.min(elapsed - 1, HISTORY_LENGTH);
             for (int i = 0; i < toFill; i++) {
@@ -170,10 +170,13 @@ public final class JournalEntry {
     }
 
     public byte[] getHistory() {
-        return ArrayUtils.addAll(
-                Arrays.copyOfRange(history, head, history.length),
-                Arrays.copyOfRange(history, 0, head)
-        );
+        byte[] result = new byte[history.length];
+        int tail = history.length - head;
+
+        System.arraycopy(history, head, result, 0, tail);
+        System.arraycopy(history, 0, result, tail, head);
+
+        return result;
     }
 
     public byte getMainHistoryState() {
@@ -181,9 +184,12 @@ public final class JournalEntry {
     }
 
     public short[] getWorkTicks() {
-        return ArrayUtils.addAll(
-                Arrays.copyOfRange(workTicks, head, history.length),
-                Arrays.copyOfRange(workTicks, 0, head)
-        );
+        short[] result = new short[workTicks.length];
+        int tail = workTicks.length - head;
+
+        System.arraycopy(workTicks, head, result, 0, tail);
+        System.arraycopy(workTicks, 0, result, tail, head);
+
+        return result;
     }
 }

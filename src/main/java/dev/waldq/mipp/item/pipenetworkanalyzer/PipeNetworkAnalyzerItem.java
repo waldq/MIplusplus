@@ -10,6 +10,7 @@ import aztech.modern_industrialization.pipes.item.ItemNetworkNode;
 
 import dev.waldq.mipp.MIPP;
 import dev.waldq.mipp.item.pipenetworkanalyzer.helper.PipeScanner;
+import dev.waldq.mipp.item.toolbox.utils.ToolboxUtils;
 import dev.waldq.mipp.mixin.mi.PipeNetworkNodeAccessor;
 
 import net.minecraft.core.BlockPos;
@@ -38,8 +39,11 @@ public class PipeNetworkAnalyzerItem extends Item {
     }
 
     public static boolean isHolding(Player p) {
-        return p.getMainHandItem().getItem() instanceof PipeNetworkAnalyzerItem
-                || p.getOffhandItem().getItem() instanceof PipeNetworkAnalyzerItem;
+        ItemStack main = ToolboxUtils.getSelectedStackOrSelf(p.getMainHandItem());
+        ItemStack actual = main.getItem() instanceof PipeNetworkAnalyzerItem
+                ? main
+                : ToolboxUtils.getSelectedStackOrSelf(p.getOffhandItem());
+        return actual.getItem() instanceof PipeNetworkAnalyzerItem;
     }
 
     static ItemNetworkNode getItemNetworkNode(UseOnContext ctx) {
@@ -103,7 +107,12 @@ public class PipeNetworkAnalyzerItem extends Item {
             PipeScanner.clear(sPlayer);
             return InteractionResult.PASS;
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        PipeVoxelShape hitPart = PipeBlock.getHitPart(level, pos, ctx.getHitResult());
+        return hitPart == null
+                || hitPart.type == null
+                || !(hitPart.type.getNodeCtor().get() instanceof ItemNetworkNode)
+                ? InteractionResult.PASS
+                : InteractionResult.sidedSuccess(level.isClientSide());
     }
 
 
